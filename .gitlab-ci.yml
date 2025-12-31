@@ -5,7 +5,7 @@ pages:
   stage: deploy
   image: ghcr.io/quarto-dev/quarto-full:latest
   script:
-    - quarto render core
+    - quarto render
   rules:
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
   artifacts:
