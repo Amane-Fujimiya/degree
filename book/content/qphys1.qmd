@@ -1,0 +1,470 @@
+# Introductory quantum mechanics (2025)
+
+Lecture notes and stuff for *quantum mechanics* in year 3. There is nothing much to talk of. To see what the book be, read it. Again, we note that the quality of the notes are *terrible*, so many are replaced and so on. And it is still unfinished even by now. Talking about that kind of stuff... The **entirety** of this document is for only that purpose of bookkeeping, nothing more. 
+
+## Unanswerable phenomena in classical physics
+By the end of the 19th and early 20th century, with the completeness in a sense of experimental apparatus, physicists observed that, classical mechanics and so is the framework of classical physics, cannot explain certain phenomenon, such as black-body radiation, Compton effect, photoelectric effect, electromagnetic diffraction, and so on. 
+
+To solve this dilemma, proposals are made to still rely on classical physics, but adding additional assumptions and modifications, thus born the *old quantum theory*, pioneered by Neils Bohr. Or, a more radical approach is to abandon entirely the basic building blocks of classical mechanics, and build on it the new theory, that is quantum mechanics. 
+
+### Bohr's old quantum theory. 
+
+Formed from the atomic model, Bohr's old quantum theory posits that each atom has one nucleus, with electrical sign $+$, and a collection of electrons orbits in specific orbital paths around such nucleus.
+
+<figure style="text-align:center; margin: 1em 0;">
+  <img src="../attachments/bohr_nucleus.png"
+       alt="What can this be?"
+       loading="lazy"
+       style="max-width:100%;height:auto; display:inline-block;">
+  <figcaption>The Bohr model on electron configuration in atoms. Taken from Brittania (as included).</figcaption>
+</figure>
+
+Kind of like that. When changing from this orbit to another, the electron will emit or absorb photon as energy consumption or release. This *works* for a couple of classical physics phenomena, but the old quantum theory still has its drawback, such as the question of why the electron only moves around such specific orbit, and so on. 
+
+Such, means the creation of the *formal quantum theory*. Noted, the provisional yet successful theory of quantum mechanics, is born out of necessity to solve such problems. This theory abandon *almost*, but not all, of the principles in which classical physics can be. 
+
+The main key point that such theory focuses on is on the part where quantum world is so unstable, that the apparatus being used, the *measuring instrument* replaces human operator, directly affects the experiment itself. Though classical, it provides a way to observe the quantum world from classical view, but in turns change to the effective flexible system, and forgo predictability of which is replaced by uncertainty. 
+
+## Wave-particle duality
+Light was originally thought of as having the property of wave, expressed by diffraction and interference. However, it also has the property of particle, expressed in photoelectric effect,and certain angle of the reflection/refraction picture. Thus they have both, and such is called the **wave-particle duality**. 
+
+Electron is considered, as is, very small particle. Via experiments by Davisson and Germer ([Davisson-Germer experiment](https://en.wikipedia.org/wiki/Davisson%E2%80%93Germer_experiment)), electron also has the wave properties, expressed by its interference pattern. From such, De Broglie posits that any object, either big or small, will eventually have both wave and particle property. Object bigger will have more of the particle form, and the reverse is true. This unification is fairly philosophical, and the framework, in the small scale that quantum physics consider itself is in, indicates the *wavefunction* interpretation. Thus, we have any microscopic particle to be described by a wavefunction $\psi(\vec{r},t)$ for positional vector $\vec{r}$. 
+# De Broglie principle for free particle
+De Broglie posits that a free particle is identical to a flat wave, monochromatic with the form: 
+$$
+\psi(\vec{r},t)=C\exp{(-i(\omega t- \vec{k}\vec{r}))}
+$$
+where $\vec{k}$ is the wave vector, $\vec{r}$ being the positional vector, and $\omega$ is the angular frequency. The wave $(\vec{k},\vec{r})$ is analogous to the particle $(E,\vec{p})$ for $E=\hbar \omega$, and $\vec{p}=\hbar  \vec{k}$. here, we have $\hbar=h/2\pi$. From all of those, we can rewrite them as: 
+$$
+\psi(\vec{r},t) = C\exp{\left( -\frac{i}{\hbar}(Et- \vec{p} \vec{r}) \right)}
+$$
+This is in one dimension expression. 
+
+Any free particle will have the wavefunction similar to what we have talked of, as $$\psi(\vec{r},t)=C\exp{\left( -\frac{i}{\hbar}(Et-\vec{p}\cdot\vec{r}) \right)}$$
+For any more complicated particle in different setting, the wavefunction depends on such specific case. Nevertheless, usually, in quantum mechanics, we consider that to know the wavefunction that the particle is described of, then we can consider to have all information of such particle. As such, we have 
+$$
+\lvert \psi(\vec{r},t) \rvert^{2} = \psi^{*}\psi
+$$
+is the magnitude of the wave at any point $M$ of the vector $\vec{r}$. Such is then formulated that the probability of finding the particle at $M$ is just proportional to $\lvert \psi \rvert^{2}$. Thus, we have for $dW$ as the probability density, 
+$$
+dW\sim \lvert \psi(\vec{r},t) \rvert ^{2}
+$$
+
+Call $dV$ is the volumetric infinitesimal containing $M$, the probability to find the particle at such volume being: 
+$$
+dW\sim \lvert \psi(\vec{r},t) \rvert ^{2}\:dV
+$$
+The total probability to find particle inside $V$, containing $M$ is then 
+$$
+W=\int _{V}\lvert \psi(\vec{r},t) \rvert ^{2} \, dV 
+$$
+All of those formulations determines the probability of finding the particle according to certain formula (the probability density and volumetric consideration), without considering the innate restriction, the $[0,1]$ probabilistic measurement of reality, and *how many particles are there*. Thus, to achieve this and to merge two expressions, we use *normalization* to solve such mismatch. Since it lies in around $[0,1]$, we posit that: 
+$$
+\int _{V} \psi^{*}(\vec{r},t)\psi(\vec{r},t) \, dV = N
+$$
+
+for $\lvert \psi \rvert^{2}\geq 0$, and $N>0$. Here, $N$ is just the number of particle. This only happens when the wavefunction itself represents **ensembles of identical particles**, and thus one wavefunction to encode $N$ particles. In usual case, this is reduced to $N=1$. Thus, we have 
+$$
+\int _{V} \frac{\psi^{*}}{\sqrt{ N }} \frac{\psi}{\sqrt{ N }} \, dV = 1 
+$$
+This basically partition the "group of $N$ particles" back to ground zero, where there exists only the singular particle, but with similar distribution. Then, 
+$$
+\int _{V} \psi_{1}^{*}\psi_{1} \, dV=1 
+$$
+
+for $\psi_{1}^{*}=\psi^{*}/\sqrt{ N }$ and $\psi_{1}=\psi/\sqrt{ N }$.  All of those are for a single particle, so $\psi_{1}\in \{ \psi_{i} \}_{N}$ of $N$ *identical particles*. For large enough $V$ to consider the wavefunction to be essentially encapsulated in there, the normalization basically express the probability to find the particle of sufficiently large $V$, and the normalized wavefunction reduces such into a singular particle cases, or rather, a singular blob that fits the probability expression in range $[0,1]$. If not, usually, then the integral might returns $3.45$, which means there is on average $3.45$ particles that can be found in such region, either by flux (particle streams) or any type. The fact that it is fractional, means the 4th particle is going somewhere, for example. Accordingly, we have: 
+$$
+dW=\lvert \psi_{1}(\vec{r},t) \rvert ^{2} \; dV
+$$
+
+and thus at certain point, we have 
+$$
+dW=\lvert \psi_{1}(\vec{r},t) \rvert ^{2}
+$$
+
+at exactly such point, of $d(\vec{x},\vec{y},\vec{z})$. Nevertheless, it is wise to notice that this framework, while sophisticated, serves only as an approximation. Indeed, the assumption that with $dV\to 0$, quantization will equal to the deterministic view, and thus it is recognized in such a way that quantum is more 'general' than classical. However, in later section of which the material should include, Heisenberg's uncertainty principle, the epitome of quantum mechanics, speaks otherwise in such claim. 
+
+## Functions, mappings and operators
+
+Given two set, $A$ and $B$, a *mapping* is simply the rule maps $x\in A$ to $y\in B$, hence $y=f(x)$. This corresponds to many stuffs, including from set of functions to set of functions, so-called $f$ by then is called *operator* for a better name. 
+
+### Operators
+
+Operator is a rule in which maps a function $f\in\mathcal{F}$ to another $g\in\mathcal{G}$. We denote such operator being $\hat{A}$, and thus:
+$$
+\hat{A}f(x)=g(x)
+$$
+
+Extension of such to formula encapsulating $\mathbb{R}^{3}$ and time, then $\hat{A}f(x,y,z,t)=g(x,y,z,t)$. Two operators are *equal* if 
+$$
+\hat{A}=\hat{B}\iff \hat{A}f=\hat{B}f
+$$
+Basic operations are also nicely defined, of which 
+$$
+(\hat{A}+\hat{B})f=\hat{A}f+\hat{B}f, \quad (\hat{A}\hat{B})f=\hat{A}(\hat{B}f),\quad (k \hat{A})f=k(\hat{A}f), k\in \mathbb{C}
+$$
+The consequence of those laws are thus 
+$$
+(k \hat{A}+l \hat{B})f=k(\hat{A}f)+l(\hat{B}f),
+$$
+so to speak.
+
+### Eigenfunction and eigenvalue of operator
+
+While if $f$ being a function we talk about its eigenvalue and eigenvector, here, the 'eigen' stuff is instead function, thus, we have the concept of an *eigenfunction* being functions such that 
+$$
+\hat{A}f=\lambda f. \quad \lambda\in\mathbb{C}
+$$
+
+Then we say $\lambda$ is the eigenvalue of such eigenfunction $f$. The task is then to determine, for any operator $\hat{A}$, its eigenfunctions and eigenvectors. For example, for $$\hat{A}=i \frac{d}{dx}$$
+we can simply apply $\hat{A}$ on arbitrary $f$, thus constraints it to $$i \frac{d}{dx}f(x)=\lambda f(x)$$
+or $$\frac{d}{dx}f=-i\lambda f$$
+Solving this gives us $f=E\exp{(-i\lambda x)}$ as the function, where $\lambda$ does not depend on $x$. 
+
+### Linear operator and Hermitian operators
+
+Operator $\hat{A}$ is called a linear operator if it has the following two properties: 
+$$
+\hat{A}(f+g)=\hat{A}f+\hat{A}g, \quad \hat{A}(kf)=k \hat{A}f
+$$
+for $k\in\mathbb{C}$. Consequently, $$\hat{A}(kf+lg)=k(\hat{A}f)+l(\hat{A}g)$$
+A **Hermitian operator** is then defined as the operator in which satisfies, for $\psi_{1}$ and $\psi_{2}$ as two wavefunctions, or rather function, then we have: 
+$$
+\int \psi_{1}^{*} \hat{A}\psi_{2} \, dV = \int \psi_{2} \left[ \hat{A}\psi_{1} \right]^{*} \, dV  
+$$
+The reason why we want Hermitian operator is that, in the theory of complex analysis, such operator's eigenvalue is real. This links to the fact that because quantum mechanics is encoded in complex number, and observations are classical, or real, then such Hermitian result of its eigenvalue is then considered the observations itself. 
+
+#### Theorem 4.1. 
+
+Eigenvalue of $\psi_{1},\psi_{2}$ eigenfunctions on Hermitian operator $\hat{A}$ are real, or $\lambda_{1},\lambda_{2}\in\mathbb{R}$. 
+
+##### Proof. 
+
+Since $\hat{A}$ is Hermitian, then 
+$$
+\int \psi_{1}^{*} \hat{A}\psi_{2} \, dx = \int \psi_{2} (\hat{A}\psi_{1})^{*} \, dV 
+$$
+The eigenvalue of $\hat{A}$ means where $\hat{A}\psi=\lambda \psi$. Thus, we can have $\hat{A}\psi_{2}=\lambda_{2}\psi_{2}$ and $\hat{A}\psi_{1}=\lambda_{1}\psi_{1}$. Thus, 
+$$
+\int \psi_{1}^{*}\lambda_{2} \psi_{2} \, dV = \int \psi_{2}(\lambda_{1}\psi_{1})^{*} \, dV  
+$$
+They both are complex, as conditioned by the eigenvalue properties. Thus, we have 
+$$
+\int \psi_{1}^{*}\lambda_{2}\psi_{2} - \psi_{2} \lambda_{1}^{*}\psi_{1}^{*}\, dV = 0 
+$$
+Simplify such, we gain: 
+$$
+\int \psi_{1}^{*}[\lambda_{2}\psi_{2}-\lambda_{1}^{*}\psi_{1}^{*}] \, dV 
+$$
+or in a more cleaner form, 
+$$
+\lambda_{2}\int \psi_{1}^{*}\psi_{2} \, dV - \lambda_{1}^{*}\int \psi_{2}\psi_{1}^{*} \, dV = 0  
+$$
+However, we see that the expression inside equals each other, only changing order, and they are not operators. Hence, we simply gain 
+$$
+(\lambda_{2}-\lambda_{1}^{*})\int \psi_{1}^{*}\psi_{2} \, dV = 0 
+$$
+
+The consequence can be as followed. If $\lambda_{1} = \lambda_{2}$ then the entire **expression** collapse to zero. if $\psi \neq 0$, then the integral must be, denoted $\langle \psi_{1},\psi_{2}\rangle>0$. Thus $\lambda_{2}-\lambda_{1}^{*}=0$, and hence $\lambda_{i}\in\mathbb{R}$. If $\lambda_{1}\neq \lambda_{2}$, then manipulation gets us $\lambda_{2}-\lambda_{1}^{*}=\lambda_{2}-\lambda_{1}$. Since now such factor is potentially non-zero, then we say that 
+$$
+\int \psi_{1}^{*}\psi_{2} \, dV=0 
+$$
+However, eigenfunctions are orthogonal to each other, so this is justified. Since the eigenfunctions are real by the argument, its eigenvalues must also, be real. If we replace the Hermitian by, say, $\langle \psi,\hat{A}\psi\rangle$, the same result follows. $\square$
+
+___
+
+A nice result that is needed to remember about operators are that, 
+$$
+\frac{d}{dx}x=1+x \frac{d}{dx}
+$$
+as an operator. You can verify it by applying $f(x)$ on, and factor out for the check of equivalence. So on, we can also verify it with the operators 
+$$
+\left( \frac{d}{dx} x \right)^{2}
+$$
+by simply either do that operation, or, in certain sense, make it out as to be with a testing function. In all, we have that: 
+$$
+\frac{d}{dx}\lambda(x)=\lambda'(x)+\lambda (x) \frac{d}{dx}
+$$
+
+#### Commutators
+
+For purposes of which we will reveal later, we have the notion of *commutator* of two operators, $A$ and $B$. Supposedly so, for those two operators, we defined the commutator $[A,B]$ as 
+$$
+[A,B]= AB - BA
+$$
+
+From such, we also have the following properties: 
+
+>  Lemma 4.1. (Properties of operators) 
+> For two operators $A,B$ and their commutator $[A,B]$, and the commutative operator $[\cdot,\cdot]$, we have: 
+> 
+> 1. $[B,A]=[A,B]$.
+> 2. $[\lambda,B]=0$. 
+> 3. $[A_{1}+A_{2},B]=[A_{1},B]+[A_{2},B]$ and $[A,B_{1}+B_{2}]=[A,B_{1}]+[A,B_{2}]$. 
+> 4. $[\lambda A,B]=\lambda[A,B]$.
+> 5. $[A,\lambda B]=\lambda[A,B]$.
+> 6. $[AB,C]=A[B,C]+[A,C]B$. 
+
+The final property requires a proof, of which we do as followed. 
+
+>  Lemma 4.2. 
+> For $A,B,C$ as operators, then $[AB,C]=A[B,C]+[A,C]B$.
+
+##### Proof
+The left-hand side can be collapsed into $$(AB)C-C(BA)$$We can add in between the terms $-ACB+ACB$ to give the pairing, then the result follows. $\square$
+
+___
+
+### Common operators in physics
+
+In physics, we encounter some operators of interest of which are detrimental to analysis. 
+
+#### Directional derivative operator
+
+It is defined by 
+$$
+\nabla=\vec{i} \frac{\partial}{\partial x}+\vec{j} \frac{\partial}{\partial y} + \vec{k} \frac{\partial}{\partial z}
+$$
+Then, the vector $\vec{V}$ is also the same, for components being $V_{x}=\partial/\partial x$ for example. It depends on the object itself if it will return scalar or not. So, $\nabla \psi$ for a dimensional wavefunction would return a vector, while the divergence, i.e. the term
+$$
+\mathrm{div}\:(\vec{V})=\nabla (\nabla \vec{r})=\left( \vec{i} \frac{\partial}{\partial x}+ \vec{j} \frac{\partial}{\partial y}+\vec{k} \frac{\partial}{\partial z}\right)(V_{x}\vec{i}+V_{y}\vec{j}+V_{z}\vec{k})
+$$
+is scalar because of the nature of the operator itself of which returns the scalar value. 
+
+#### Energy operator
+
+The energy operator is essentially:
+$$
+\hat{H}=\hat{T}+\hat{U}
+$$
+for the kinetic energy operator $\hat{T}$ defined by
+$$
+\hat{T}=-\frac{\hbar^{2}}{2m}\Delta=-\frac{\hbar^{2}}{2m}\nabla \cdot\nabla=-\frac{\hbar^{2}}{2m}\left( \frac{\partial^{2}}{\partial x^{2}} + \frac{\partial^{2}}{\partial y^{2}}  + \frac{\partial^{2}}{\partial z^{2}}  \right)
+$$
+and the potential energy operator $\hat{U}=\hat{U}(\vec{r},t)$ depends on the configuration of the potential system. 
+
+#### Momentum operator
+
+The momentum operator can be defined as: 
+$$
+\vec{p}= -i\hbar \nabla=-i\hbar \left( \vec{i} \frac{\partial}{\partial x}+\vec{j} \frac{\partial}{\partial y} + \vec{k} \frac{\partial}{\partial z} \right)
+$$
+Each successive terms then would be:
+$$
+\hat{p}_{x}=-i\hbar \frac{\partial}{\partial x}, \hat{p}_{y}=-i\hbar \frac{\partial}{\partial y}, \hat{p}_{z}= -i\hbar \frac{\partial}{\partial z}
+$$
+
+#### Angular momentum operator
+So, the angular momentum of circular motion is
+$$
+\vec{L} = \vec{r}\times \vec{p}
+$$
+Thus, we have: 
+
+$$
+\vec{L} = 
+\det 
+\begin{bmatrix}
+    \vec{i}  & \vec{j} & \vec{k} \\
+    \hat{x} & \hat{y} & \hat{z} \\
+    \hat{p_{x}} & \hat{p_{y}} & \hat{p_{z}}
+\end{bmatrix}
+$$
+
+for better shorthand notation. 
+
+#### Positional operator
+
+The positional operator is just *that*. I mean: 
+$$
+M(\vec{r})=\vec{r}
+$$
+So for Cartesian coordinate, $\hat{x}=x$ and so on. 
+
+### Hermitian, and the quantum justification
+
+Consider the case where we have the Hermitian operator $\hat{F}$. The discrete spectral case, is where our wavefunctions have finite, $n$ amounts of special states, denoted $\psi_{n}$, such that 
+$$
+\hat{F}\psi_{n}=F\psi_{n}
+$$
+for $F\in\mathbb{R}$, so, we are certain that it will gives out just that value. Those are what we called *observable values* for extraction of properties from operator $\hat{F}$, on the wavefunction $\psi$. Any of those $\psi_{n}$ will gives concretely those values, and if not, then, the observables $F'$ in such case would be representative to the combinations, at least per probability, of all those eigenvalues. Or, 
+$$\psi=\sum^{n}_{i=1}\lambda_{i}\psi_{i}$$
+You will have to ask if $F'$ can be expressed the same. The answer is *no*. Why? Because we assume that, when we see observations, it will always land on those values in which we call $\psi_{n}$. Either one of them. So, usually, we would say $$\hat{F}\psi_{n}=F_{n}\psi_{n}$$
+to express such. Since $F'$ must be either one of them, only the probability can be so. That is, $F'$ takes up the probability of having certain amount of any of those states. Such is $$F'\sim \{ P(F_{1}) ,P(F_{2}),\dots , P(F_{n}) \}$$or sampled probabilistically from those observations. Thereby, you cannot express $F'$ in terms of other $F_{i}$, but their probabilities measure only. Those probability will have the values accordingly of $\lvert \lambda_{n} \rvert^{2}$. 
+
+___
+
+Now, we can discuss of what to do in those cases. We can, obviously, reveal the way of which it can be said to be *orthonormal*, which is, firstly, 
+$$
+\int \psi^{*}_{m}\hat{F}\psi_{n} \, dV 
+$$
+for integral on $dV$ and multiply by another eigenstate conjugate, for $m\neq n$. Then, 
+$$
+\int \psi^{*}_{m}\hat{F}\psi_{n} \, dV=\int F_{n}\psi^{*}_{m}\psi_{n} \, dV=F_{n}\int \psi^{*}_{m}\psi_{n} \, dV
+$$
+If we switch to the case $m=n$, then 
+$$
+\hat{F}\psi_{m}=F_{m}\psi_{m}
+$$
+so we have also 
+$$
+\int \psi_{n}(\hat{F}\psi_{m})^{*} \, dV = \int \psi_{n}F_{m}^{*}\psi_{m}^{*} \, dV=\int \psi_{n}F_{m}\psi_{m}^{*} \, dV=F_{m}\int \psi_{n}\psi_{m}^{*} \, dV
+$$
+Then, we say that, they are essentially *equal*, taking into account the Hermitian properties of the integral. Which basically is that $$F_{n}\int \psi^{*}_{m}\psi_{n} \, dV = F_{m}\int \psi^{*}_{m}\psi_{n} \, dV$$
+Or 
+$$
+(F_{n}-F_{m})\int \psi^{*}_{m}\psi_{n} \, dV=0
+$$
+Since $n\neq m$, $F_{n}\neq F_{m}$. So the condition would have to be that 
+$$
+\int \psi^{*}_{m}\psi_{n} \, dV=0
+$$
+In math, such system $\{ \psi_{n} \}$ is called to be orthogonal. If we can also normalize it by certain constant, so that 
+$$
+\int \psi^{*}_{m}\psi_{n} \, dV=1
+$$
+Then it is called **orthonormal**. Such is then where 
+$$
+\int \psi^{*}_{m}\psi_{n} \, dV=\delta_{mn}
+$$
+where $\delta_{mn}$ is the Kronecker delta on $m,n$. Next, in the same argument and discussion, the probability of the quantity $F$ is calculated by the formula on expectation, or: 
+$$
+\bar{F}=\mathbb{E}[F]=\langle F\rangle =\int \psi^{*}\hat{F}\psi \, dV 
+$$
+We can prove this, if we want to. Or maybe absolutely so. For $\psi$ being the eigenfunction basis of operator $\hat{F}$, then 
+$$
+\psi=\sum_{n=1}a_{n}\psi_{n}=\sum_{m=1}a_{m}\psi_{m}
+$$
+So. we have 
+$$
+\psi^{*}=\sum_{m=1}a^{*}_{m}\psi^{*}_{m}
+$$
+Thus, we obtain 
+$$
+\hat{F}=\int \sum_{m=1}a^{8}_{m}\psi^{*}_{m} \hat{F} \sum_{n=1}a_{n}\psi_{n} \, dV 
+$$
+Which is equal to simply 
+$$
+\int \sum_{m,n=1}a^{*}_{m}\psi_{m}^{*} a_{n} F_{n}\psi_{n} \, dV = \sum_{m,n=1}a^{*}_{m}a_{n}F_{n}\int \psi_{m}^{*}\psi_{n} \, dV=\sum_{n}a^{*}_{n}a_{n}F_{n} = \sum_{n}\lvert a_{n} \rvert ^{2}F_{n}
+$$
+To understand the meaning of this, we note that for normalized $\psi$, then 
+$$1=\sum_{n}\lvert a_{n} \rvert ^{2}
+$$
+Thus, it means that each norm $\lvert a_{i} \rvert^{2}$ contains probability of obtaining $F_{i}$. Thus, the sum of them in normalized basis contains the basis of probability. 
+
+### Hermitian self-adjoint of a given operator
+The Hermitian operator of an operator $\hat{F}$, denoted $\hat{F}^{+}$, defined by the following notation: $$\int \psi_{1}^{*}\hat{F}\psi_{2} \, dV=\int \psi_{2}(\hat{F}^{+}\psi_{1})^{*} \, dV  $$
+for arbitrary $\psi_{1},\psi_{2}$. 
+
+#### Properties
+
+The easily derived properties can be as said,
+
+1. If $\hat{F}=\hat{F}^{+}$ then $\hat{F}$ is self-adjoint. 
+2. $(\hat{F},\hat{G})^{+}=\hat{G}^{+}\hat{F}^{+}$. 
+We can prove this. Firstly, $$\int \psi_{2}\left[(\hat{F}\hat{G})^{+}\psi_{1}\right]^{*} \, dV = \int \psi_{1}^{*}(\hat{F}\hat{G})\psi_{2} \, dV  $$
+Further down, this equals $$\int (\hat{G}\psi_{2})(\hat{F}^{+}\psi_{1})^{*} \, dV = \int (\hat{F}^{+}\psi_{1})(\hat{G}\psi_{2}) \, dV= \int \psi_{2}(\hat{G}^{+}\hat{F}^{+}\psi_{1})^{*} \, dV  $$
+This means $(\hat{F}\hat{G})^{+}=\hat{G}^{+}\hat{F}^{+}$. 
+3. $(\hat{F}+\hat{G})^{+}=F^{+}+\hat{G}^{+}$. Thus, $(\lambda \hat{F}+\mu \hat{G})^{+}=\lambda^{*}\hat{F}^{+}+\mu^{*}\hat{G}^{+}$. 
+4. $(\hat{F}^{+})^{+}=\hat{F}$. 
+
+To prove an operator is Hermitian, or self-adjoint, we need to prove that, accordingly, $\hat{F}^{+}=\hat{F}$, then $\hat{F}$ will self-adjoint itself. Usually, all operators on physical quantities are self-adjoint. 
+
+### Determinism on two simultaneous quantities
+
+What if you want to determine two quantities in a go? Well, because of the uncertainty we encounter, somehow, we gain the basic principle, of which posits as the following:
+
+> **Principle 8.1.**
+> The condition required for $F$ and $G$ to be determined identically at the same time, $$[\hat{F},\hat{G}]=\hat{F}\hat{G}-\hat{G}\hat{F}=0$$
+
+#### Necessary condition
+
+Suppose that two physical quantities, $F$ and $G$ can be determined simultaneously from $\psi$. Then, $\psi_{n}$ individually of the observed state is eigenfunction of $\hat{F}$ and $\hat{G}$. That means 
+$$
+\hat{G}\hat{F}\psi_{n}=\hat{G}F_{n}\psi_{n}=F_{n}\hat{G}\psi_{n}=F_{n}G_{n}\psi_{n}
+$$
+And so is the reverse, such that 
+$$
+\hat{F}\hat{G}\psi_{n}=G_{n}F_{n}\psi_{n}
+$$
+Thus, we have: 
+$$
+\hat{F}\hat{G}\psi_{n}=\hat{G}\hat{F}\psi_{n}
+$$
+for any individual $\phi$, such that $\phi=\sum_{i}b_{i}\psi_{i}$, then the same applies: 
+$$
+\hat{F}\hat{G}\phi=\hat{F}\hat{G}\left( \sum_{i}b_{i}\psi_{i} \right)=\sum_{i}b_{i}\hat{F}\hat{G}\psi=\sum_{i}b_{i}\hat{G}\hat{F}\psi
+$$
+Then, we say that for arbitrary $\phi$, such to be determined means that 
+$$
+\hat{F}\hat{G}\phi=\hat{G}\hat{F}\phi
+$$
+or 
+$$
+\hat{F}\hat{G}-\hat{G}\hat{F}=0
+$$
+
+#### Sufficient condition
+Similarly, suppose $\hat{F},\hat{G}$ are operators of which can be determined simultaneously. Choose $\psi \equiv \psi_{n}$, for $\psi_{n}$ the eigenfunction of $\hat{F}$. Then, $$\hat{F}\psi_{n}=F_{n}\psi_{n}$$
+from this, we also have: $$\hat{G}(\hat{F}\psi_{n})=\hat{G}F_{n}\psi_{n}=F_{n}\hat{G}\psi_{n}$$
+Since we have $\hat{G}\hat{F}=\hat{F}\hat{G}$, then 
+$$
+\hat{F}(\hat{G}\psi_{n})=F_{n}(\hat{G}\psi_{n})
+$$
+
+So, $\hat{G}\psi_{n}$ is the eigenfunction of $\hat{F}$, corresponding to $F_{n}$ eigenvalue. $\hat{G}F_{n}=\lambda \psi_{n}$ is then as a result, so $\psi_{n}$ is also the eigenfunction of $\hat{F}$, corresponding to eigenvalue $F_{n}$. In conclusion, at state $\psi$, we can determine physical properties $F$ and $G$ with eigenvalues $F_{n}$ and $G_{n}=\lambda$ when choosing $\psi \equiv \psi_{n}$ of special eigenfunctions corresponding to both $\hat{F}$ and $\hat{G}$. 
+
+## Superposition
+
+One of the most important aspect in the postulate of quantum mechanics, is the superposition principle. As such, we need to discover the essence in which what it means. 
+
+
+Basically speaking, wavefunctions $\psi(\vec{r},t)$ and $C\psi(\vec{r},t)$ determines the **same** state. If a particle is already at certain state, determined by $\psi_{1}$, and $\psi_{2}$, then it can be positioned as a superposition of the two, i.e. 
+$$
+\psi=c_{1}\psi_{1}+c_{2}\psi_{2}
+$$
+
+The consequence, is that particles can be in an undetermined state of energy or momentum. Secondly, suppose the particle is at state 
+$$
+\psi_{1}=C_{1}\exp{-\frac{1}{\hbar}(E_{1}t-\vec{p}_{1}\vec{r})}
+$$
+The second state governed of 
+$$
+\psi_{2}=C_{2}\exp{-\frac{i}{\hbar}(E_{2}t-\vec{p}_{2}\vec{r})}
+$$
+By superposition per meaning formalized, then it implies 
+$$
+\psi=\psi_{1}+\psi_{2}=C_{1}\exp{-\frac{1}{\hbar}(E_{1}t-\vec{p}_{1}\vec{r})}+C_{1}\exp{-\frac{1}{\hbar}(E_{2}t-\vec{p}_{2}\vec{r})}
+$$
+of which cannot be determined separately. 
+
+#### Heisenberg uncertainty theorem
+
+Consider two physical quantity, $F$ and $G$ respective of $\hat{F}$ and $\hat{G}$. Then, there happens to be two cases, where 
+
+1. $[\hat{F},\hat{G}]=0$ thus $\hat{F}\hat{G}=\hat{G}\hat{F}$. 
+2. $[\hat{F},\hat{G}]\neq 0$ and thus for it being $i\hat{M}$, $\hat{M}$ is Hermitian. 
+
+Consider the integral 
+$$
+I(\alpha)=\int \lvert (\alpha \Delta \hat{F} -i \Delta \hat{G})\psi\rvert^{2} \, dV 
+$$
+
+in which the inner term is larger than zero for all $\alpha$. Then, by results of the first exercise, the expression expansion is larger or equal to zero. But, we also have
+$$
+\bar{F}=\int \psi^{*}\hat{F}\psi \, dV 
+$$
+and also $[\Delta F,\Delta G]=i\hat{M}$. Thus, we have: 
+$$
+\alpha^{2}\bar{(\Delta \hat{F})^{2}}-i \bar{\hat{M}} + \bar{(\Delta \hat{G})^{2}}\geq 0
+$$
+This is reduced to 
+$$
+\langle (\Delta \hat{F})^{2}\rangle \langle (\Delta \hat{G})^{2}\rangle\geq \frac{1}{4}(\langle ( \hat{M})^{2}\rangle)
+$$
+or 
+$$
+\langle (\Delta x)^{2}\rangle \langle (\Delta p_{x})^{2}\rangle\geq \frac{1}{4} \hbar^{2} 
+$$
+
+thus those two physical quantities *cannot be determined at once*, with such inequality governing their accuracy. This is part of the way to derive on Robertson-Schrodinger formalism on Heisenberg uncertainty theorem. The way this formulation is formed is rather difficult to truly capture what the heck is going on. 

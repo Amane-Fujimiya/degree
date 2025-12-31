@@ -1,0 +1,185 @@
+# Newtonian, and Lagrangian
+
+It is arguably then, one of the greatest strength of Lagrangian approach, is that it can handle systems that are constrained so that they cannot move arbitrarily in the space that they occupy. This is most illustrated in the example of the *plane pendulum*, or the more difficult variation called the *double plane pendulum*. Working this out, it is perhaps then our interest to investigate those systems in earnest, to see the way or, *how long of an expression* can Newtonian formalism makes instead of Lagrangian. 
+
+We then give the very, perhaps nominally famous example of the pendulum and double pendulum. The double pendulum consists of two masses $m_{1}$ and $m_{2}$, connected by rigid weightless rods of length $l_{1}$ and $l_{2}$, subject to gravity forces, and constrained by the hinges in the rods to move in a plane. We choose a coordinate system with the origin at the top suspension point, the $x$-axis as a horizontal axis in the plane of motion, and the $y$-axis pointing down (so that gravity forces have positive components). The single plane pendulum, a simpler case, has a single particle hanging from a rigid rod, hence the component $m,l$. 
+
+## Setting up the system
+
+For the *constraints*, in the simple pendulum system, we have a single particle with position vector $\mathbf{r}=(x,y,z)$. There are two constraints present: oscillation in the $(x,y)$-plane, and it is always at a fixed distance from the suspension point. Mathematically, 
+
+$$
+z=0, \quad \lvert \mathbf{r} \rvert = l
+$$
+
+Usually, we would not consider the suspension point to be specified of coordinate. However, in certain setting like *plane pendulum with moving support* (or suspension), then it is then detrimental to at least specify the direction of free motion of the suspension part. 
+
+![Single pendulum diagram](img/expreise.png){width=70%}
+
+The double pendulum, on the other hand, has two particles for $N=2$, with position vectors $\mathbf{r}_{1},\mathbf{r}_{2}$ each with components $(x_i,y_i,z_i)$. There are four constraints, up from two: each particle moving in the $(x,y)$-plane, and each rod having constant lengths. These constraints can be expressed as: 
+
+$$
+\begin{align}
+  z_{1} & = 0 \\
+  z_{2} & = 0\\
+  \lvert \mathbf{r}_{1}\rvert &= l_{1}\\
+  \lvert \mathbf{r}_{2} - \mathbf{r}_{1} \rvert &= l_{2}
+\end{align}
+$$
+
+![The double pendulum diagram](img/doublependulum.png){width=60%}
+
+These constraints are *holonomic*, that is, constraints that are only algebraic relationships between the coordinates, and do not involve any "moving part" as derivative or inequalities. This is presented in the diagram. 
+
+In the single pendulum case, we only have *one particle*, hence $N=1$, hence three component coordinates of $3N=3$. Since we now have two constraints, so $m=2$, we are left with $n=3N-m=1$, only one generalized coordinate. This is the angular position of the pendulum $\theta$, which we then can write the position vector as 
+
+$$
+  \mathbf{r} = l\cdot (\sin{\theta}, \cos{\theta},0)
+$$
+
+To not be confused, here instead of writing the entire expression, each one for $x,y,z$, we denote the entire $(\sin{\theta}, \cos{\theta},0)$ as a unit vector of such positional coordinate. Later on, kinematic and force analysis on the system of our plane pendulums can also remove $0$, since it does not matter either way.  Now, for the double pendulum again, we know that there should be only two generalized coordinates, sine there are $3N=6$ coordinates. By the number of constraints being 4, so $3N-m=2$ generalized coordinate. This is analogous to the two angular positions $\theta_{1},\theta_{2}$, which can express $\mathbf{r}_{1},\mathbf{r}_{2}$ as 
+
+$$
+\begin{align}
+  \mathbf{r}_{1} & = l_{1} (\sin{\theta_{1}}, \cos{\theta_{1}},0)\\
+  \mathbf{r}_{2} & = \mathbf{r}_{1} + l_{2} (\sin{\theta_{2}}, \cos{\theta_{2}},0)
+\end{align}
+$$
+
+With this, we can analyse two components that specify the equation of motion later on - the *kinematic* and the *force* of the system. 
+
+## The Newtonian way
+
+Proceeding the Newtonian way means we have to derive certain specific parameters and quantities, within the force-metric notion of motion and system consideration. This means, at least, having to *figure out the force*. And you will see why it is not ideal for large system.
+
+### Kinematic
+
+For the singular pendulum, we can express velocity and acceleration vectors in terms of generalized coordinate as
+
+$$
+\begin{align}
+  \mathbf{r} & = l(\sin{\theta},\cos{\theta},0) \\
+  \dot{\mathbf{r}} = \mathbf{v} & = l\dot{\theta}(\cos{\theta},-\sin{\theta}) \\
+  \ddot{\mathbf{r}}= \mathbf{a} & = l\ddot{\theta} (\cos{\theta},-\sin{\theta}) - l \dot{\theta}^{2} (\sin{\theta},\cos{\theta}) = l \ddot{\theta} \hat{\mathbf{v}} - l \dot{\theta}^{2} \hat{\mathbf{r}}
+\end{align}
+$$
+
+for the two unit vectors. The velocity vector $\mathbf{v}$ is perpendicular to the position vector $\mathbf{r}$, which is the expression of the constraint $\lvert \mathbf{r}\rvert = l = \mathrm{const}$. For the acceleration, there is the tangential and the centripetal acceleration terms, proportional to the velocity and to the inverted radial directions, respectively. For the double pendulum, we derive the same expressions for the first particle, albeit now it is a bit messier. 
+
+$$
+\begin{align}
+    \mathbf{r}_1 &= l_1 (\sin \theta_1, \cos \theta_1) \\
+    \dot{\mathbf{r}}_1 = \mathbf{v}_1 &= l_1 \dot{\theta}_1 (\cos \theta_1, -\sin \theta_1) \\
+    \ddot{\mathbf{r}}_1 = \mathbf{a}_1 &= l_1 \ddot{\theta}_1 (\cos \theta_1, -\sin \theta_1) 
+        - l_1 \dot{\theta}_1^2 (\sin \theta_1, \cos \theta_1) \\
+        &= l_1 \ddot{\theta}_1 \hat{\mathbf{v}}_1 - l_1 \dot{\theta}_1^2 \hat{\mathbf{r}}_1
+\end{align}
+$$
+
+and the second particle as:
+
+$$
+\begin{align}
+    \mathbf{r}_2 &= \mathbf{r}_1 + l_2 (\sin \theta_2, \cos \theta_2) \\
+    \dot{\mathbf{r}}_2 = \mathbf{v}_2 &= \mathbf{v}_1 + l_2 \dot{\theta}_2 (\cos \theta_2, -\sin \theta_2) \\
+    \ddot{\mathbf{r}}_2 = \mathbf{a}_2 &= \mathbf{a}_1 + l_2 \ddot{\theta}_2 (\cos \theta_2, -\sin \theta_2) 
+        - l_2 \dot{\theta}_2^2 (\sin \theta_2, \cos \theta_2)
+\end{align}
+$$
+
+From here, we can already see the expression is very long. Combine them with forces, and we would have a lot of trouble managing all the terms - for the single simple problem. 
+
+### Force
+
+Coming to the force projection, in the single pendulum case, the forces on the particle are gravity and tension. Gravity is along the $y$-direction, or the direction of the gravitational acceleration $\mathbf{g}$, and the tension is pointing towards the origin, along the direction of $-\mathbf{r}$: 
+
+$$
+  \mathbf{F} = T \frac{-\mathbf{r}}{\lvert \mathbf{r}\rvert} + m \mathbf{g} = \frac{T}{l} \mathbf{r} + m \mathbf{g}
+$$
+
+In the double pendulum, the forces on $m_{1}$ are the tension in the two rods, and gravity. The tension in the upper rod is along the direction $-\mathbf{r}_{1}$, the tension force on $m_{1}$ due to the lower rod is along the direction $\mathbf{r}_{2}-\mathbf{r}_{1}$, so we can write the force $\mathbf{F}_{1}$ as
+
+$$
+  \begin{split}
+    \mathbf{F}_{1} &= T_{1} \frac{-\mathbf{r}_{1}}{\lvert \mathbf{r}_{1}\rvert} + T_{2} \frac{\mathbf{r}_{2}-\mathbf{r}_{1}}{\lvert \mathbf{r}_{2}-\mathbf{r}_{1}\rvert} + m_{1}\mathbf{g} \\
+    & = \frac{T_{1}}{l_{1}} \mathbf{r}_{1} + \frac{T_{2}}{l_{2}} (\mathbf{r}_{2}-\mathbf{r}_{1}) + m_{1}\mathbf{g}
+  \end{split}
+$$
+
+The forces on $m_{2}$ includes the tension in the lower rod and gravity, with the tension on $m_{2}$ being along the direction of $-(\mathbf{r}_{2}-\mathbf{r}_{1})$: 
+
+$$
+  \mathbf{F} = T_{2} \frac{-(\mathbf{r}_{2}-\mathbf{r}_{1})}{\lvert \mathbf{r}_{2}-\mathbf{r}_{1}\rvert} + m_{2}\mathbf{g} = \frac{T_{2}}{l_{2}} (\mathbf{r}_{2}-\mathbf{r}_{1}) + m_{2}\mathbf{g}
+$$
+
+### Analysis
+
+In the **single pendulum case**, Newton's law is $\mathbf{F}=m\ddot{\mathbf{r}}$. Writing the two non-trivial components, we have: 
+
+$$
+  m\ddot{\mathbf{r}} = F = -\frac{T}{l}\mathbf{r} + m\mathbf{g}
+$$
+
+This is expanded to
+
+$$
+  ml\Big( \ddot{\theta} (cos{\theta},-\sin{\theta}) - \dot{\theta}^{2}(\sin{\theta},\cos{\theta})  \Big) = -T (\sin{\theta},\cos{\theta}) + mg(0,1)
+$$
+
+We thus have two equations: 
+$$
+\begin{align}
+  ml\Big(\ddot{\theta}\cos{\theta}-\dot{\theta}^{2}\sin{\theta}\Big) & = -T\sin{\theta}\\
+  -ml \Big(\ddot{\theta}\sin{\theta}+ \dot{\theta}^{2}\cos{\theta}\Big) & = -T\cos{\theta} + mg
+\end{align}
+$$
+
+Notice that although we only have one generalized coordinate $\theta$, we have two equations. That is because the equation also have the magnitude of the tension as an unknown, so we have two equations for the two unknowns, $\theta$ and $T$. One particular observation can conclude that they are nonlinear, involving trigonometric functions, which is very, very hard to solve directly. We can, though, do this the easy way and use trigonometric identities. For example, multiplying Equation~\ref{eq:eq_1_pendulum} by $\cos{\theta}$ and adding it with Equation~\ref{eq:eq_2_pendulum} multiplied by $-\sin{\theta}$, we obtain a simpler equation for $\ddot{\theta}$. Using these identities, we can write the equation as: 
+
+$$
+\begin{align}
+  l\ddot{\theta} & - -g\sin{\theta}\\
+  ml\dot{\theta}^{2} & = T
+\end{align}
+$$
+
+This **cannot** be solved analytically, though we can solve it numerically, or in small angle approximation, of which this particular differential equation would then again, be quite hard to reach with integration. 
+
+In the **double pendulum case**, we also proceed to do the same. However, by the time you increase the system dynamic up to two pendulums, the system gets insanely complex. Though the process is the same, we obtain the four equation of motions as: 
+
+$$
+\begin{align}
+l_1 \ddot{\theta}_1 & =\left(T_2 / m_1\right) \sin \left(\theta_2-\theta_1\right)-g \sin \theta_1 \\
+l_1 \dot{\theta}_1^2 & =\left(T_1 / m_1\right)-\left(T_2 / m_1\right) \cos \left(\theta_2-\theta_1\right)-g \cos \theta_1 \\
+l_2 \ddot{\theta}_2 & =-\left(T_1 / m_1\right) \sin \left(\theta_2-\theta_1\right) \\
+l_2 \dot{\theta}_2^2 & =\left(T_2 / m_2\right)+\left(T_2 / m_1\right)-\left(T_1 / m_1\right) \cos \left(\theta_2-\theta_1\right)
+\end{align}
+$$
+
+Since there are no derivatives for $T_{1},T_{2}$, the best way to cast these equations for analytical or numerical solutions is to obtain two differential equations for $\theta_{1},\theta_{2}$ without $T_{1},T_{2}$, and use their solution in expression for $T_{1},T_{2}$ in terms of $\theta_{1},\theta_{2}$. From there, we obtain: 
+
+$$
+\begin{align}
+  T_{1} & = -m_{1} \frac{l_{2} \ddot{\theta}_{2}}{\sin{(\theta_{2}-\theta_{1})}} \\
+  T_{2} &= m_{1} \frac{l_{1}\ddot{\theta}_{1}+ g\sin{\theta_{1}}}{\sin{(\theta_{2}-\theta_{1})}}
+\end{align}
+$$
+
+We can now finally use these to obtain the form of our equations: 
+
+$$
+\begin{align}
+  l_{1} \dot{\theta}_{1}^{2} & = -\frac{l_{2} \ddot{\theta}_{2}}{\sin{(\theta_{2}-\theta_{1})}} - \frac{l_{1}\ddot{\theta}_{1}+ g\sin{\theta_{1}}}{\sin{(\theta_{2}-\theta_{1})}}\cos{(\theta_{2}-\theta_{1})} - g\cos{\theta_{1}}\\
+  - l_{1} \dot{\theta}_{1}^{2} \sin{(\theta_{2}-\theta_{1})} & = l_{2}\ddot{\theta}_{2} + l_{1} \ddot{\theta}_{1} \cos{(\theta_{2}-\theta_{1})} + g\sin{\theta_{2}}
+\end{align}
+$$
+
+It took a while for us to get to this point. 
+
+## Lagrangian analysis
+
+As we have been observing of the Newtonian analysis for both single pendulum and double pendulum, it is very long, complex and cumbersome, especially when it comes to counting forces and factors. Even more, the Newtonian solutions are usually approximation, as the system itself cannot be dissected in any reasonable analytical way. So let us see what can be done using Lagrangian instead (mind you, it will still be very long, but at least it is very much tidier than you might suggest)
+
+In the *single pendulum* case, there is only one generalized coordinate, $\theta$, so we want to write the Lagrangian in terms of $\theta,\dot{\theta}$ and then derive the equation of motion as $\theta$ from the Lagrangian. 
+
+**TBH** (I will write it down soon)

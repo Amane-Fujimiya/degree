@@ -1,0 +1,15 @@
+#  Introduction {.unnumbered .unlisted}
+
+
+This is the repository of which all the contents that I can take from the physics degree, studied at Vietnam National University, which is already bad enough and suck as it is. Most of them are taken from textbooks, in which I should take time to fully integrate citation of such into the corpus, but for now it is as it is. The topics covered do not include quantum physics, at least in the formal sense, though it focuses on the application of such theory and different classical theory together, as that is my mode of operation. The main website, is again, [this](https://amane-fujimiya.github.io/).
+
+## Modules
+
+For now, we are migrating to this website which means more contents are to be added, but it will include: 
+
+1. *Theoretical mechanics* (2nd year, first semester). 
+2. *Particle physics* (3rd year, first semester). 
+3. *Quantum physics* (3rd year, first semester). 
+4. *Numerical analysis* (2nd year, second semester).
+
+Note that the most troublesome thing that we can use here is the quantum mechanics. It is messy, disorganized, and totally unattainable of knowledge from that kind of low-quality lecture note of the professor. So, it will survive. Just that is enough for its existence. This comes around for almost *all lectures* and materials from Hanoi University of Science. 

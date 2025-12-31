@@ -1,0 +1,143 @@
+# Calculus of variations
+
+Given the two points in a plane, what is the shortest path between them? While the answer is a straight line, there are probably no proofs. Except if we can use calculus of variation. The problem is illustrated by two points, $(x_{1},y_{1})$ and $(x_{2},y_{2})$, and a path, $y=y(x)$ joining them. Our task is to find the path $y(x)$ that has the shortest length and to show that it is in fact a straight line. 
+
+The length of a short segment of the path is $ds=\sqrt{ dx^{2} +dy^{2}}$, which, since 
+$$
+dy=\frac{dy}{dx}dx=y'(x)dx
+$$
+
+we can rewrite it as $$ds=\sqrt{ 1+y'(x)^{2} }dx$$
+Thus the total length of the path between points 1 and 2 is $$L=\int_{1}^{2} \, ds = \int_{x_{1}}^{x_{2}} \sqrt{ 1+y'(x)^{2} } \, dx  $$
+
+
+This equation puts our problem in mathematical form. The unknown problem now is the function $y=y(x)$ for which the integral is the minimum, which, mind you, is not 0. It is interesting to contrast this with the standard minimization problem of elementary calculus, where the unknown is the value of $x$ at which a known function $f(x)$ is a minimum. Obviously, it is much more complicated than this old one. Before solving this problem, let's consider another example. 
+
+## Fermat's principle
+
+A similar problem is to find the path that light will follow between two points. If the refractive index of the medium is constant, then the path is a straight line. But if it varies, or if we interpose a mirror or lens, the path is not so obvious. Fermat discovered that the required path is the path for which the time of travel of the light is minimum, $v=c/n$ where $n$ is the refractive index. Thus, Fermat's principle says that the correct path between points 1 and 2 is the path for which the time: 
+
+$$
+\sum t = \int _{1}^{2}  \, dt = \int _{1}^{2} \frac{ds}{v} = \frac{1}{c} \int _{1}^{2} n \, ds   
+$$
+
+is a minimum. If $n$ is constant, then it can be taken outside the integral and the problem reduces to finding the shortest path between points 1 and 2 (and the answer is, of course, a straight line). In general, the refractive index can very for $n=n(x,y)$, and our problem is to find the path $y(x)$ for which the integral $$\int_{1}^{2} n(x,y) \, ds = \int _{x_{1}}^{x_{2}} n(x,y)\sqrt{ 1+y'(x)^{2} } \, dx  $$
+is minimum. 
+
+The integral that has to be minimized in connection with Fermat's principle is very similar to the integral of the length of a path; it is just a little more complicated, since the factor $n(x,y)$ introduces an extra dependence on $x$ and $y$. Similar integrals arise in many other problems. Sometimes we want the path for which an integral is a *maximum*, and sometimes we are interested in both maxima and minima. It is helpful to think about this, as to give some ideas, to the problem of finding maxima and minima of functions in elementary calculus. 
+
+There, we know that the necessary condition for a maximum or minimum of a function $f(x)$ is that its derivative vanish, $dq/dx=0$. Unfortunately, this condition is not quite enough to guarantee a maximum or minimum. As you certainly recall from introductory calculus, there are essentially three possibilities, as illustrated in a typical introductory course in elementary calculus. 
+
+A point $x_{0}$ where $df/dx$ is zero may be a maximum or a minimum, or if $d^{2}f/dx^{2}$ is also zero, it may be neither. When $df/dx=0$ at a point $x_{0}$ but we don't know which of the three possibility obtains, we say that $x_{0}$ is a **stationary point** of the function $f(x)$, since an infinitesimal displacement of $x$ from $x_{0}$ leaves $f(x)$ unchanged. 
+
+The method that is used to solve the shortest path problem, is actually to find the path that makes an integral like $L$ to be stationary, in the sense that infinitesimal variation of the path from its correct course doesn't change the value of the integral concerned. If you need to know that the integral is definitely minimum, you have to check this separately. Since our concern is how infinitesimal variations of a path change an integral, the subject is, as we might have seen this, **calculus of variation**. For the same reason, the methods we shall develop are called variational methods, and a principle like Fermat's is a variational principle. 
+
+## Euler-Lagrange formulation
+
+The two examples of the last section illustrate the general form of the so-called variational problem. We have an integral of the form 
+
+$$
+S=\int _{x_{1}}^{x_{2}}f[y(x),y'(x),x] \, dx 
+$$
+
+where $y(x)$ is an as-yet unknown curve joining $(x_{1},y_{1})$ and $(x_{2},y_{2})$, that is: 
+
+$$
+y(x_{1})=y_{1},\quad y(x_{2})=y_{2}
+$$
+
+Among all the possible curves satisfying 6.5, that is, joining points 1 and 2, we have to find the one that makes the integral $S$ a minimum, or at least stationary. Though, as for what we want, we wish for it to be a minimum. Because the integral follows the path $y=y(x)$, the integrand is actually a function of just $x$. 
+
+Let us denote the correct solution to our problem by $y=y(x)$. Then, the integral $S$ in 6.4 evaluated for $y=y(x)$ is less than for any neighbouring curve $y=Y(x)$, as sketched in Fig 6.3. It is convenient to write the *wrong* curve $Y(x)$ as $$Y(x)=y(x)+\eta(x)$$
+is the difference between the wrong $Y(x)$ and the right $y(x)$. Since $Y(x)$ must pass through the endpoints 1 and 2, $\eta(x)$ must satisfy 
+
+$$
+\eta(x_{1})=\eta(x_{2})=0\quad (6.7)
+$$
+
+
+There are infinitely many choices for the difference $\eta(x)$: for example, we could choose $\eta=(x-x_{1})(x_{2}-x)$ or some form as $\eta(x)=\sin{[\pi(x-x_{1})/(x_{2}-x_{1})]}$. The integral $S$ taken along the wrong curve $Y(x)$ must be larger than that along the right curve, no matter how close the former is to the latter. To express this requirement, we shall introduce a parameter $\alpha$ and redefine $Y(x)$ to be $$Y(x)=y(x)+\alpha \eta(x)$$
+The integral taken along the curve $Y(x)$ now depends on the parameter $\alpha$. We then call the integral for such as $S(\alpha)$. The right curve $y(x)$ is obtained by $\alpha=0$. Thus the requirement that $S$ is minimum implies that $S(\alpha)$ is minimum at $\alpha=0$. With this, we converted our problem from elementary calculus of making sure that an ordinary function has a minimum at a specified point. If we write out the integral $S(\alpha)$ in detail, it looks like:
+
+$$
+S(\alpha)=\int _{x_{1}}^{x_{2}} f(Y,Y',x) \, dx = \int _{x_{1}}^{x_{2}} f(y+\alpha \eta, y'+\alpha \eta', x) \, dx  
+$$
+
+To differentiate this with respect to $\alpha$, we note that $\alpha$ appears in the integrand $f$, so we need $\partial f/\partial \alpha$. Since $\alpha$ appears in two of the arguments of $f$, this gives two terms, namely: 
+
+$$
+\frac{\partial f(y+\alpha \eta,y'+\alpha \eta',x)}{\partial \alpha}=\frac{\eta (\partial f)}{\partial y}+ \eta' \frac{\partial f}{\partial y'}
+$$
+
+and for $dS/d\alpha$, which has to be zero, then 
+
+$$\frac{dS}{d\alpha}=\int _{x_{1}}^{x_{2}} \frac{\partial f}{\partial \alpha} \, dx = \int _{x_{1}}^{x_{2}} \left( \frac{\eta (\partial f)}{\partial y} + \eta' \frac{\partial f}{\partial y'} \right)\: dx = 0$$
+
+This condition must be true for any $\eta(x)$ satisfying (6.7), that is, for any choice of the wrong path. We can rewrite the second term on the right using integration by parts, which gives us: 
+
+$$
+\int _{x_{1}}^{x_{2}} \eta'(x) \frac{\partial f}{\partial y'} \, dx = \left[ \eta(x) \frac{\partial f}{\partial y'} \right] - \int _{x_{1}}^{x_{2}}\eta(x) \frac{d}{dx}\left( \frac{\partial f}{\partial y'} \right) \, dx 
+$$
+
+Because of the condition in (6.7), the first term on the right is zero, hence we can remove them all. Thus, 
+
+$$\int _{x_{1}}^{x_{2}} \eta'(x) \frac{\partial f}{\partial y'} \, dx =  - \int _{x_{1}}^{x_{2}}\eta(x) \frac{d}{dx}\left( \frac{\partial f}{\partial y'} \right) \, dx $$
+
+Substituting this into the equation above, we get 
+
+$$\int _{x_{1}}^{x_{2}} \eta(x) \left( \frac{\partial f}{\partial y} - \frac{d}{dx} \frac{\partial f}{\partial y'} \right) \, dx = 0 $$
+
+This condition must be satisfied for any choice of the function $\eta(x)$. Therefore, the factor in the large parentheses must be zero, that is: 
+
+$$\frac{\partial f}{\partial y}- \frac{d}{dx} \frac{\partial f}{\partial y'} = 0$$
+
+This is called the **Euler-Lagrange equation**, for all $x$ in the interval $[x_{1},x_{2}]$. This equation of Leonhard Euler and Joseph Lagrange lets us find the path for which the integral $S$ is stationary. However, before that, we need to argue why we can say that the factor in the large parentheses must be zero. 
+
+Our above equation has the form 
+
+$$
+\int \eta(x)g(x) \, dx = 0
+$$
+
+It would be not so nice to claim that this condition alone implies that $g(x)=0$ for all $x$. However, it needs to hold for all choice of $\eta(x)$, no matter how much it can be, and if the above integral is true for *any* $\eta(x)$, then we can conclude that the only actionable factor here is that $g(x)=\alpha=0$. To prove this, we must assume that all functions concerned are continuous. Now, to prove this, let us assume the contrary that $g(x)\neq 0$ in some interval between $x_{1}$ and $x_{2}$. Then, choose a function $\eta(x)$ that has the same sign as $g(x)$, that is, positive when $g(x)$ is, and negative when $g(x)$ be. Then the integrand is continuous, satisfies $\eta(x)g(x)\geq 0$, and is non-zero in at least some interval. Under these conditions, the integral *cannot be zero*, which implies there exists no minimal path. This contradiction implies that $g(x)$ is zero for all $x$. This completes the proof of the Euler-Lagrange equation. 
+
+## More than two variables
+
+So far we have considered only problems with just two variables, the independent variable (usually $x$) and the dependent (usually $y$). For most applications in mechanics, we shall find that there are several dependent variables, though through parameterization, there can be a singular independent variable, like $t$. For a simple example where there are two dependent variables, we can go back to the problem of the shortest path between two points. When we found the shortest path between two points 1 and 2, we assumed that the required path could be written in the form $y=y(x)$. Reasonable as this seems, it is easy to think of paths that cannot be written in this way, such as this:
+
+If we want to be perfectly sure we have found the shortest path among *all possible paths*, we must find a method that includes these. The way to do this is to write the path in parametric form as: $$x=x(u)\quad y=y(u)$$
+where $u$ is any convenient variable in terms of which the curve can be parameterized. The parametric form includes all the curves considered before. The length of a small segment of the path is then: 
+$$
+ds=\sqrt{ dx^{2}+ dy^{2} }=\sqrt{ x'(u)^{2}+ y'(u)^{2} }\: du
+$$
+
+Thus, the total path length is: $$L=\int _{u_{1}}^{u_{2}} \sqrt{ x'(u)^{2}+y'(u)^{2} } \, du $$
+and our job is to find the two functions $x(u)$ and $y(u)$ that the integral is minimum. for now, the problem is more complicated than before, because there are now two unknown function $x(u)$ and $y(u)$. The general problem of this type is this: Given an integral of the form $$S=\int _{u_{1}}^{u_{2}} f[x(u),y(u),x'(u),y'(u),u] \, du $$
+
+between two fixed points $[x(u_{1}),y(u_{1})]$ and $[x(u_{2}),y(u_{2})]$, to find the path $[x(u),y(u)]$ for which the integral $S$ is stationary. The solution to this problem is very similar to the one-variable case, and we will perhaps analyse it for now. The upshot is that with two dependent variables, we get two Euler-Lagrange equations. To prove this, we proceed very much as before. Let the correct path given by $$x=x(u)\quad y=y(u)$$
+
+and then consider a neighbouring "wrong" path of the form 
+$$x= x(u)+\alpha \xi(u)\quad y + y(u)+\beta \eta(u)$$
+
+The requirement that the integral $S$ be stationary for the right path is equivalent to the requirement that the integral $S(\alpha,\beta)$ satisfies $$\frac{\partial S}{\partial \alpha}=0\quad \frac{\partial S}{\partial \beta}=0\quad \alpha=\beta=0$$
+
+The Euler-Lagrange is hence: $$\frac{\partial f}{\partial x} = \frac{d}{du} \frac{\partial f}{\partial x'}\quad \quad \frac{\partial f}{\partial y}=\frac{d}{du} \frac{\partial f}{\partial y'}$$
+
+A more generalized formulation will give you the notion of **generalized coordinates** and its configuration space. 
+
+## Generalized notion
+
+The independent variable in Lagrangian mechanics is the *time* $t$. The dependent variables are coordinates that specify positions, or *configuration* of a system, denoted by $q_{1},\dots,q_{n}$. The number $n$ of coordinates depends on the nature of the system. For a single particle moving unconstrained in three dimensions then $n=3$. Not that we say about **unconstrained system**, the 'free' configuration of the system in a constrained system is smaller, as well will see. The name **generalized coordinates** is inherently because, well, there are simply too many things about it that can specify the variables. 
+
+The **goal** of Lagrangian mechanics is to find how coordinates vary with time, or to find the $n$ functions $q_{1}(t),\dots,q_{n}(t)$. This is specified from Newton's law, yes, but also equivalent to the expression of Newton's law. Sometimes, it is even easier. The integral $S$ whose stationary value determines the evolution of the system is called the *action integral*. Its integrand is called the **Lagrangian** $\mathcal{L}$ and depends on the $n$ coordinates, their derivatives, and $t$: $$\mathcal{L}=\mathcal{L}(q_{1},\dot{q_{1}},\dots,q_{n},\dot{q_{n}}, t)$$
+Notice that since the independent variable is $t$, the derivative is denoted by the $\dot{q}$ notation. The requirement for the integral $S$: 
+
+$$
+S=\int _{t_{1}}^{t_{2}} \mathcal{L}(q_{1},\dot{q_{1}},\dots,q_{n},\dot{q_{n}},t) \, dx 
+$$
+
+to be stationary implies $n$ Euler-Lagrange equations: 
+
+$$
+\frac{\partial \mathcal{L}}{\partial q_{1}}=\frac{d}{dt} \frac{\partial \mathcal{L}}{\dot{\partial}q_{1}},\quad \dots \quad , \frac{\partial \mathcal{L}}{\partial q_{n}}= \frac{d}{dt} \frac{\partial \mathcal{L}}{\dot{\partial}q_{n}}
+$$

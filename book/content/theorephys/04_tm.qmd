@@ -1,0 +1,33 @@
+# Generalized systems
+
+Consider now an arbitrary system of $N$ particles, $\alpha = 1,\dots, N$ with positions $\mathbf{r}_{\alpha}$. We say that the parameters $q_{1},\dots,q_{n}$ are a set of **generalized coordinates** for the system if each position $\mathbf{r}_{\alpha}$ can be expressed as a function of $q_{1},\dots,q_{n}$, and possibly the time $t$, that is
+
+$$
+  \mathbf{r}_{\alpha} = \mathbf{r}_{\alpha} (q_{1},\dots,q_{n},t)\quad [\alpha = 1,\dots,N]
+$$
+
+and conversely each $q_{i}$ can be expressed in terms of the $\mathbf{r}_{\alpha}$ and possibly $t$, 
+
+$$
+  q_{i} = q_{i} (\mathbf{r}_{1},\dots,\mathbf{r}_{N},t), \quad [i=1,\dots,n]
+$$
+
+Intuitively, this is pretty simple. In a constrained system, components is then related to each other such that their position is restricted by other generalize coordinate contributions. Conversely, the coordinate themselves can be specified, or expressed, in terms of calculating others coordinate of the system itself. An unconstrained system, will have its full coordinates (by the degree of freedom, which indicts restrictions on how many coordinates might ensue), and it will not be restricted by any means - hence effectively, all the generalized coordinate in such system is independent of each other, 
+
+$$
+  q_{i} = q_{i}(0,0,\dots, \mathbf{r}_{i},\dots,0,t)
+$$
+
+for example. Somehow, because of that, introducing degree of freedom early is somewhat unnecessary, because only now we would be using it. Nevertheless. In addition, we require that the number of the generalized coordinate $n$ is the smallest number that allows the system to be parameterized this way. In our three-dimensional world, the number $n$ of generalized coordinates for $N$ particles is certainly no more than $3N$, as established, though for constrained system the number would certainly be less. At this place, we would be required to brought up two notions about the constraints and their form. This will proceed as followed. 
+
+When the number of degree of freedom of a $N$-particle system in three dimensions is less than $3N$, then we say it is *constrained*, or by $kN$ for each dimension. If, furthermore, the number of degrees of freedom is equal to the number of generalized coordinates needed to describe the system's configuration, then is said to be **holonomic**. Holonomic systems are easier to treat than nonholonomic, and we would see why. 
+
+Though, it is nice to also notice that what we have been doing comes down to the **positional features** in the more generalized coordinate system of the *reference frame* instead. Hence, we can say that, in a lot of cases, *nonholonomic systems* are inherently more complex because they have added, non-positional features strictly to the reference frame of the object in consideration. For example, to facilitate motions in three-dimension, one would simply need to get three coordinates, and hence they are also the degree of freedom, positionally. However, consider the makeshift name of the *degree of configuration*, then if the object is a ball, and we somehow add the requirement that their motions are dictated by rolling in 3D (not sure how that is, but you can imagine that as rolling a ball with variations of a hyperplane), then there exists another configuration called the *angular configuration* that indicate its orientation. Since the ball is `rolling' in three dimensions, then it needs three more generalized coordinates of the vertical and the two plane horizontal rotating orientation - in fact, these configurations are equal to the classification of symmetry group $C_{3}$, hence brings the total of coordinate required to six. Evidently, this is a nonholonomic system for $(x,y,z)$ specifying the level set $z$-hyperplane, and $(\phi_{1},\phi_{2},\phi_{3})$ being orientation parameters.
+
+Although nonholonomic systems certainly exist, they are more complicated to analyse than holonomic system. For any holonomic system with generalized coordinates $q_{1},\dots,q_{n}$ and potential energy $U(q_{1},\dots,q_{n},t)$, which may depend on $t$ or not, the evolution in time is determined by the $n$ Lagrange equations: 
+
+$$
+  \frac{\partial \mathcal{L}}{\partial q_{i}} = \frac{d}{dt} \frac{\partial \mathcal{L}}{\partial \dot{q}_{i}}, \quad [i=1,\dots,n]
+$$
+
+where the Lagrangian $\mathcal{L}$ is defined as usual to be $\mathcal{L}=T-U$. 
