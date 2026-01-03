@@ -1,0 +1,1 @@
+{"rule":"SO_AS_TO","sentence":"^\\QWhat we must do then is pick the undetermined multiplicative factor so as to ensure that the equation on probability transition is satisfied.\\E$"}

@@ -1,0 +1,34 @@
+# The concept of determinism
+
+Determinism is one of those words over which many people get involved in disputes, partly because it is rarely defined. We will partly define this within two definition (Jean 2009).
+
+## The first definition 
+
+The first definition simply equates determinism and predictability. So, according to that definition, a process is deterministic if we, humans, can predict it, or, maybe, if we, humans, will be able to predict it in the future. One problem with that definition is that nobody who has ever defended universal determinism ever meant it to be true in that sense of the word. Everybody agrees that not everything in the world is predictable.
+
+But the main problem with that definition is best illustrated by an example. Suppose that we consider a perfectly regular, deterministic and in principle predictable mechanism, like a clock, but put it on the top of a mountain, or in a locked drawer, so that its state become inaccessible to us. This renders the system trivially unpredictable, yet it seems difficult to claim that it becomes non-deterministic. 
+
+So, one has to admit that some physical phenomena obey deterministic laws and, yet, are not predictable, possibly for “accidental” reasons. But, once this is admitted, how does one show that any unpredictable system is truly non-deterministic, and that the lack of predictability is not merely due to limitation of knowledge?
+
+## The second definition
+
+This brings us to the second definition of determinism, that tries to be independent of abilities. 
+
+Consider a physical system whose state is characterized by some numbers that change over time. Let us say that it is deterministic if there exists a function $F$ that maps the values taken by that set of variables at a given instant, say $t_{1}$, to those obtained at a later time, say $t_{2}$, and then, the latter to those at a later time, $t_{3}$. It corresponds to the idea of predictability, but 'in principle', instead. 
+
+Jean himself proposed the following definition:
+
+> **Jean Bricmont, Determinism**
+> 
+> A physical system is *deterministic* if there exists a function $F$, as described here, whenever we describe it in sufficient detail. This definition is simply to show that, if the idea of determinism is phrased in terms similar to those of Laplace, and not confused with the notion of predictability, then, it is indeed hard to see how it could be refuted. As far as we know, there exists only one world and it never occurs twice in exactly the same state (if it is described in sufficient detail).
+
+
+## The third argument
+
+So, what about me, the reader in all of this? Specifically, I think even the idea of Laplace's determinism, and the argument of there is just so happen to be rather 'trivial', simple yet inconclusive. For determinism to be defined, is for it to guarantee the existence of certain rules and patterns $F$ that gives you the explanation of the past, as well as predictability on what will perhaps happen in the future, given that the system that is used to makes such prediction is in accordance to what is considered in the rules $F$. So, the assumption must be that there are rules that governs, or at least, describe to a given boundary that the system defines, the phenomena that is present in the system. Now, $F$ is deterministic if only that if we know one state of the system, of the time $t$, then of the time $t+1$, we can deduce that by inspect $F$, giving it the first initial state, per refence point, and let it produce a conjecture of the state $t+1$. Then if $F(t)\to t+1$ is consistent with the reality $t+1$ of the system, i.e. they match within a marginally small error produced by hidden factors that is minimal from the system of description, then we say $F$ is deterministic. 
+
+Hence, the argument here would revolves around $F$. Within $F$, there would be different interpretation of it, because it only relates phenomena, not defining everything. It is also important to note that interpretations comes all to defining and deducing relations and rules from the intrinsic and natural one, of which a system, for example, the dynamical system of which is inspected, supports it. Or the contrary would happen, is that $F$ actually describes all what we can say, but we can only inspect part of it. 
+
+What would be it, for us to use this theory against the example of the clock? Obviously, this means that we do not know the system, nor the initial state. But for any initial state possible, we can still predict its movement, and evolution, or at least, conjecture its behaviour in later time step, since the existence of $F$ is guaranteed, and then also the fact that we know the mechanism of the clock, which is itself described as being of specific rules, for that is $F$. So in fact, we cannot predict it, is because we lack information. 
+
+To predict does not mean that we can conjecture the future of it anyway and anyhow. It is the ability to conjecture what would be the potential future of the system, given the knowledge of where it starts, what would it end up with in hindsight, of the time in the future, rather than such. But for us to verify such thought, then we have to see it, or in fact, verify it using measurements; which, breaks the condition. However, the system remain deterministic, the only thing that absent the ignition for the action of the theory is the lack of its reality-connecting portion - the initial state, the system description - there by the reality needed for the clock to operate. Then it would be nonsense to argue more, since there's no reality for human or any type of computable species to look into it and trying to predict it - after all, it's futile to predict something while having no knowledge of its whereabouts. But we can assure for determinism, that we will be able to predict its behaviour if we are given any initials and system. 

@@ -1,0 +1,227 @@
+# The Schrödinger equations and dynamics
+
+Quantum mechanics approaches the problem of determination of the position of a particle at any given time differently from classical physics, where $x(t)$ is figured using varied laws - the second law ($F=ma$), which is then $F=-\partial V/\partial x$m, and initial conditions. Instead, we are looking for the **wave function** $\Psi(x,t)$. This wave function is resolved by the Schrodinger equation: $$i  \hbar \frac{\partial \Psi}{\partial t}=-\frac{\hbar^{2}}{2m}\frac{\partial^{2}\psi}{\partial x^{2}}+V\Psi$$
+Solve for $\partial \Psi/\partial t$, then: 
+$$ 
+\frac{\partial \Psi}{\partial t}=-  \frac{i\hbar}{2m}\frac{\partial^{2}\psi}{\partial x^{2}}- \frac{i}{\hbar} V\Psi
+$$
+This can be shortened down to having a linear operator $\hat{H}$ acts on $\Psi(x,t)$: 
+$$
+i\hbar \frac{\partial \Psi}{\partial t} = \hat{H} \Psi
+$$
+
+where $\hat{H}$ is the Hamiltonian (or energy operator) that can act on wave function linearly. Then the function specifically let you see the wavefunction form at position $x$, at time $t$. 
+The reason for this is that, to predict the next moment's evolution of the wavefunction, the Schrodinger equation must have the first derivative to time, hence, 
+$$
+\frac{\partial \psi}{\partial t}\sim \psi(r,t)
+$$
+
+Here, $i$ is the square root of $-1$, and $\hbar$ is Planck's constant, or rather, the original constant divided by $2\pi$: 
+$$
+\hbar=\frac{h}{2\pi}=1.054573\times_{1}0^{-34}\:\mathrm{J\:s}
+$$
+
+## Properties of Quantum Theory - Linearity
+
+In physics, a theory is usually defined and described by a set of dynamical variables, under certain equations. Often, dynamical system of physics theory can be either nonlinear or linear, depends on such theory. A nonlinear theory is difficult while linear is perhaps quite simple, as such. 
+
+Linear theory affects the way that dynamical system interacts. If you have two solutions for two dynamical system, then the addition of these creates a third solution, for an additive third system. An example is Maxwell's equation system. We say that Maxwell's equations are **linear** equations. A solution of Maxwell's equation is described by an electric field $\mathbf{E}$ and magnetic field $\mathbf{B}$, a charge density $\rho$ and a current density $\mathbf{J}$, collectively: 
+$$
+M(W)=M(\mathbf{E}, \mathbf{B},\rho,\mathbf{J})
+$$
+
+This collection of fields and sources satisfy Maxwell's equations. Linearity implies that for $M(\mathbf{E}, \mathbf{B},\rho,\mathbf{J})$, then $\alpha M(W)$ is also a solution. Also, given 
+$$
+M_{1}(\mathbf{E}_{1}, \mathbf{B}_{1},\rho_{1},\mathbf{J}_{1})\quad , \quad M_{2}(\mathbf{E}_{2}, \mathbf{B}_{2},\rho_{2},\mathbf{J}_{2})
+$$
+
+We can obtain a new solution: 
+$$
+M_{S}(\mathbf{E}_{1}+\mathbf{E}_{2}, \mathbf{B}_{1}+\mathbf{B}_{2},\rho_{1}+\rho_{2},\mathbf{J}_{1}+\mathbf{J}_{2})
+$$
+
+This can be generalized within the example of the denotation by linear operator. Suppose a set of unknowns $u$ is defined. We have the following equation: 
+$$
+Lu=L(u)=c, c\in \mathbb{R}
+$$
+
+Of which $l$ acts on $u= (u_{1},\dots,u_{n})$. We have by linearity, that the behaviour of $L$ is as followed: 
+$$
+\begin{cases}
+L(u_{1}+u_{2}) = L(u_{1})+L(u_{2}), & u_{1},u_{2} \in u \\
+L(au) = aL(u), & a\in \mathbb{F} \\
+L(\alpha u_{1}+\beta u_{2})=\alpha L(u_{1})+\beta L(u_{2}), & (u_{1},u_{2}) \in u, \{ \alpha,\beta \} \subset \mathbb{F} 
+\end{cases}
+$$
+
+Quantum mechanics is a linear theory. The signature equation in this theory, the so-called Schrodinger equation is linear equation for a quantity called the **wavefunction** and it determines its time evolution. 
+
+Lastly, consider, for De Broglie wave, of which is of the form $\psi=\psi_{0}=C\exp{-i/\hbar(Et-\vec{p}\vec{r})}$, then we have essentially,
+$$
+\frac{\partial \psi_{0}}{\partial t}=C\exp{\left[ -\frac{i}{\hbar }(Et - \vec{p}\vec{r}) \right]}\left( -\frac{i}{\hbar}E \right)
+$$
+Solving such gives the general form as argued. 
+
+## Stationary argument
+
+The stationary condition of a wavefunction system is when 
+$$
+\frac{\partial \hat{H}}{\partial t}=0
+$$
+i.e. the time component is off. The task then said that we can find the solution to the Schrodinger equation, using separable solution of 
+$$
+\psi(\vec{r},t)=\psi(\vec{r})A(t)
+$$
+
+In this form, $E$ does not depend on time or space. The time-dependent part in this space gives $A(t)$ the form 
+$$
+A(t)=C\exp{\left( -\frac{i}{\hbar}Et \right)}
+$$
+For stationary state, thus $A(t)$ is replaced by knowable term as above. The space-dependent i.e. the wavefunction gives us the eigenfunction and eigenvalue of the Hamiltonian $\hat{H}$. 
+
+## Interpretations
+
+What is the nature, and the exact meaning of this "wave function" concept, and how do you got it? 
+
+The classical definition, as well as normal interpretation suggests, and indicate it previously, that particle is localized at a single point. Whereas for a wave function, it is spread out in space. How would this correlate to each other? 
+
+The answer is provided by Born's statistical interpretation, which says that $\lvert \Psi 9x,t \rvert^{2}$ gives the probability of finding the particle at point $x$, at time $t$. Continuously present, we said that 
+$$\int^{b}_{a} \lvert \Psi(x,t) \rvert ^{2} \, dx = \{ P(x(t) \in ) [a,b]\} $$
+or equal to the probability of finding the particle between $a$ and $b$, at time $t$. 
+
+The reason for it to be $\lvert \Psi(x,t) \rvert^{2}$ is that $\Psi(x,t)$ is complex. However, $\lvert \Psi \rvert^{2}=\Psi^{*} \cdot \Psi$, where $\Psi^{*}$ is the conjugate of $\Psi$, which is real and non-negative, as probability must be. 
+
+Then the problem at first hand would be rather reverse. We know that there's the probability function of which that it determines the position of a particle at certain points is $P_{r}(x,t)$, and we have to find it as such. It turns out then, 
+
+$$
+P_{r}(x,t)=\int \lvert \Psi(x,t) \rvert^{2} \, dx 
+$$
+
+for an arbitrary function descriptor $\Psi(x,t)$. 
+
+The statistical interpretation also introduces a kind of **indeterminacy** into quantum mechanics, for even if you know everything about the quantum state, still you cannot predict with certainty the outcome of a simple experiment to measure its position. One particular aspect of it is the indeterminism of measurements.
+
+Suppose I do measure the position of the particle, and I find it to be at point $C$. Where was the particle just before I made the measurement? There are a few answers to this.
+
+1. Realism (Einstein, d'Espagnat): The particle had a definite position prior to the measurement, even if that position was unknown to us.
+2. Orthodoxy (Bohr, Jordan): The particle did not possess a definite position prior to the measurement; it was the act of measurement that forced it to "take a stand", often described in terms of quantum state collapse.
+3. Agnosticism (Pauli): One refuses to answer the question, on the grounds that it is unclear what sense can be made of assertions about the status of a particle before a measurement, when the only way of testing such assertions is precisely to perform a measurement.
+
+The role of measurement in quantum mechanics, and physics more generally, is therefore critical and directly tied to the question of what precisely constitutes a measurement. A naïve view would be the kind of thing that a scientist in a white coat does in the lab, with rulers, stopwatches, Geiger counters, and so on (Griffiths).
+
+Continuing, Bell’s work shows that the assumption of both locality and pre-existing definite values leads to experimentally testable constraints that are violated by quantum phenomena. This rules out local realist descriptions, but does not uniquely select a single interpretation of quantum mechanics. As a result, the debate between realist and orthodox views remains open at the interpretational level.
+
+In this context, and in the two-consecutive-measurement example, the first measurement radically alters the wave function, so that it is now sharply peaked about $C$, to the point that a second position measurement performed immediately afterward would yield approximately the same result. We say that the wave function **collapses**, upon measurement, to a state localised around the point $C$, and subsequently spreads out again under Schrödinger evolution.
+
+## Normalization
+
+We return to the statistical interpretation of the wave function, which says that $\lvert \Psi(x,t) \rvert^{2}$ is the probability density for finding the particle at point $x$, at time $t$. It follows from the probability rule that: 
+$$\int_{-\infty}^{+\infty} \lvert \Psi(x,t) \rvert^{2} \, dx = 1 \quad (1.20)$$
+
+Without this, the statistical interpretation would be nonsense. 
+
+However, this requirement must be checked with the Schrodinger equation - to check if it is also consistent or not. Regarding this, it is revealed that if $\Psi(x,t)$ is a solution, so too is $A\Psi(x,t)$, where $A\in \mathbb{C}$. What we must do then is pick the undetermined multiplicative factor so as to ensure that the equation on probability transition is satisfied. This process is called *normalization* of the wave function. For some solutions to the Schrodinger equation, $\int \Psi(x,t) \, dx=\infty$, then there would be no factor to make it 1. So do the case $\Psi=0$. Such non-normalizable solutions cannot represent particles, and must be rejected. Physically realizable states correspond to the square-integrable solutions to Schrodinger's equation.
+
+Furthermore, Schrodinger equation has the property to automatically preserves the normalization of the wave function - to preserve the state of being normalized as $\Psi$ evolves. How do we prove this? To begin with, we have: 
+$$
+\frac{d}{dt}\int^{+\infty}_{-\infty} \lvert \Psi(x,t) \rvert^{2} \, dx = \int_{-\infty}^{\infty} \frac{\partial}{\partial t} \lvert \Psi(x,t) \rvert^{2} \, dx 
+$$
+By the product rule: 
+$$
+\frac{\partial}{\partial t} |\Psi|^{2}= \frac{\partial}{\partial t}(\Psi^{*}\Psi)=\Psi^{*}\frac{\partial}{\partial t} + \frac{\partial \Psi^{*}}{\partial t} \Psi
+$$
+The Schrodinger equation says that: 
+$$
+\begin{cases}
+\displaystyle{\frac{\partial \Psi}{\partial t}=-  \frac{i\hbar}{2m}\frac{\partial^{2}\Psi}{\partial x^{2}}- \frac{i}{\hbar} V\Psi} \\
+\displaystyle{\frac{\partial \Psi^{*}}{\partial t}=-  \frac{i\hbar}{2m}\frac{\partial^{2}\Psi^{*}}{\partial x^{2}}- \frac{i}{\hbar} V\Psi^{*}}
+\end{cases}
+$$
+
+so then, 
+$$
+\frac{\partial}{\partial t}|\Psi|^{2}= \frac{\partial}{\partial x} \left[ \frac{i\hbar}{2m}\left( \Psi^{*} \frac{\partial \Psi}{\partial x} - \frac{\partial \Psi^{*}}{\partial x} \Psi \right) \right]
+$$
+The integral in Equation 1.21 can now be evaluated as:
+
+$$
+\frac{d}{dt}\int_{-\infty}^{\infty} \lvert \Psi(x,t) \rvert^{2} \, dx =   \left[ \frac{i\hbar}{2m}\left( \Psi^{*} \frac{\partial \Psi}{\partial x} - \frac{\partial \Psi^{*}}{\partial x} \Psi \right) \right]_{-\infty}^{+\infty}$$
+
+But $\Psi(x,t)$ must go to zero as $x$ goes to $\pm \infty$, otherwise the wave function would not be normalizable. It follows that:
+
+$$
+\frac{d}{dt} \int_{-\infty}^{\infty} \lvert \Psi(x,t) \rvert^{2} \, dx = 0
+$$
+
+and hence that the integral is constant (independent of time). It $\Psi$ is normalized at $t=0$, it stays normalized for all future time. 
+
+## Momentum, and average values
+
+For a particle in state $\Psi$, the expectation value of $x$ is 
+
+$$
+\left< x \right> = \int_{-\infty}^{\infty} x\lvert \Psi(x,t) \rvert^{2} \, dx 
+$$
+
+What does this mean? It means to be the average of measurements performed on particles all in the state $\Psi$. So for experiments like this, and the quantity of expectation to be calculated, you will either need to find a way to return the particles to its original state, or prepare a whole ensemble of particles of the same state $\Psi$. $\left< x \right>$ is the average of these results. 
+
+In short, the expectation value is the average of measurements on an ensemble of identically-prepared systems. 
+
+As time goes on, $\left< x \right>$ will change, and we are interested in how fast it moves. Referring to (1.25) and (1.28), we see that: 
+
+$$
+\frac{d}{dt}\left< x \right> = \int x \frac{\partial}{\partial t} \lvert \Psi \rvert^{2} \, dx = \frac{i\hbar}{2m}\int x \frac{\partial}{\partial x} \left( \Psi^{*} \frac{\partial \Psi}{\partial x} -  \frac{\partial\Psi^{*}}{\partial x} \Psi   \right) \, dx \quad (1.29) 
+$$
+This is simplified as: 
+$$
+\frac{d\left< x \right> }{dt}=-\frac{i\hbar}{2m}\int  \Psi^{*} \frac{\partial \Psi}{\partial x} - \frac{\partial \Psi^{*}}{\partial x} \Psi \, dx 
+$$
+Performing another integration by part, we conclude that: 
+$$
+\frac{d\left< x \right> }{dt}=-\frac{i\hbar}{m}\int \Psi^{*} \frac{\partial \Psi}{\partial x} \, dx 
+$$
+Now, we are talking about the "velocity" of the expectation value of $x$, which is not the same thing as the velocity of the particle. Nothing we have seen so far would enable us to calculate the velocity of a particle. And the concept of velocity is vague - if there's no definite position, there is no definite velocity. All we could reason is the probability to gain specific value. And by this, we will soon see that for $\Psi$, then 
+
+$$
+\mathbb{E}(v)=\left< v \right> = \frac{d\left< x \right> }{dt}
+$$
+
+which is equal to the time derivative of $\mathbb{E}(x)$. 
+
+Actually, it is customary to work with momentum rather than velocity: 
+$$
+\left< p \right> = m \frac{d\left< x \right> }{dt} = -i\hbar \int  \Psi^{*} \frac{\partial \Psi}{\partial x} \, dx 
+$$
+We can see the relation better with the following comparison: 
+$$
+\begin{align}
+& \left< x \right> = \int  \Psi^{*} [x] \Psi \, dx \\
+& \left< p \right> = \int \Psi^{*} [-i\hbar (\partial/\partial x)] \Psi \, dx 
+\end{align}
+$$
+We say that the operator $x$ represents position, and the operator $-\hbar (\partial/\partial x)$ represents momentum. An operator is an instruction to do something to the function that follows: it takes one function, and spits out some other function. The position operator tells you to multiply by $x$, the momentum operators tell you to differentiate with respect to $x$, and multiply the result by $-i\hbar$. 
+
+To calculate the expectation value of any such quantity, kinetic energy or angular momentum, we simply replace every $p$ by $-i\hbar (\partial/\partial x)$, insert the result operator between $\Psi^{*}$ and $\Psi$, then integrate. Then, 
+$$
+\left< Q(x,p) \right> = \int  \Psi^{*} -i\hbar (\partial/\partial x) \Psi \, dx 
+$$ 
+for any dynamical quantity. 
+For example, in classical physics, the KE is: 
+
+$$
+T=\frac{1}{2}mv^{2}=\frac{p^{2}}{2m}
+$$
+
+We can write it in QM as: 
+
+$$
+\left< T \right> = - \frac{\hbar^{2}}{2m} \int \Psi^{*} \frac{\partial^{2} \Psi}{\partial x^{2}} \, dx 
+$$
+
+We also have the following result: 
+
+$$
+\frac{d\left< p \right> }{dt}=\left< - \frac{\partial V}{\partial x} \right> 
+$$
+
+This is an instance of Ehrenfest's theorem, which asserts that the expectation value obey the classical law. 

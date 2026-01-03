@@ -1,0 +1,5 @@
+# Introductory quantum mechanics
+
+This is the repository for notes and so on of **Introductory Quantum Mechanics** course, taken in tangent of the undergraduate study track, from VNU. It is not great, not bad, lots to promise, but overall subpar. So is to say, take it with a grain of salt. 
+
+The entire course is, in and of its on volition, encapsulated within margin of Griffith's own book, so much for a singular introductory course over a semester. Well, I guess asking for more is futile by then. 

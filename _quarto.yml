@@ -32,7 +32,10 @@ book:
         - "book/content/theorephys/04_tm.qmd"
     - part: "Quantum Physics"
       chapters: 
-        - book/content/qphys1.qmd
+        - book/content/qphys/qphys.qmd
+        - book/content/qphys/qphys1.qmd
+        - book/content/qphys/qphys2.qmd
+        - book/content/qphys/qphys2.1.qmd
     - book/references.qmd
 
 

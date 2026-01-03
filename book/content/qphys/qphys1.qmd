@@ -1,4 +1,4 @@
-# Introductory quantum mechanics (2025)
+# Beginning
 
 Lecture notes and stuff for *quantum mechanics* in year 3. There is nothing much to talk of. To see what the book be, read it. Again, we note that the quality of the notes are *terrible*, so many are replaced and so on. And it is still unfinished even by now. Talking about that kind of stuff... The **entirety** of this document is for only that purpose of bookkeeping, nothing more. 
 
@@ -12,7 +12,7 @@ To solve this dilemma, proposals are made to still rely on classical physics, bu
 Formed from the atomic model, Bohr's old quantum theory posits that each atom has one nucleus, with electrical sign $+$, and a collection of electrons orbits in specific orbital paths around such nucleus.
 
 <figure style="text-align:center; margin: 1em 0;">
-  <img src="../attachments/bohr_nucleus.png"
+  <img src="../../attachments/bohr_nucleus.png"
        alt="What can this be?"
        loading="lazy"
        style="max-width:100%;height:auto; display:inline-block;">
@@ -440,6 +440,43 @@ of which cannot be determined separately.
 
 #### Heisenberg uncertainty theorem
 
+Supplementary derivation requires: 
+1. If $\hat{F}$ and $\hat{G}$ is self-adjoint Hermitian and $[\hat{F},\hat{G}]=i\hat{M}$ then $\hat{M}$ is also Hermitian. 
+2. Call $\Delta \hat{F}=\hat{F}-\bar{F}$ where $\bar{F}$ is the expected value of $\hat{F}$. So for $\Delta \hat{G}=\hat{G}-\bar{G}$. Prove that $[\Delta \hat{F},\Delta \hat{G}]=[\hat{F},\hat{G}]=i\hat{M}$. 
+3. Prove that for $\alpha$ as real number $\mathbb{R}$, then 
+$$
+\int \lvert (\alpha \Delta \hat{F} - i \Delta \hat{G})\psi \rvert^{2}  \, dV = \int \psi^{*} [\alpha^{2}(\Delta \hat{F})^{2}- i\alpha(\Delta \hat{F},\Delta \hat{G}]+ (\Delta \hat{G})^{2})\psi \, dV  
+$$
+
+For now, those chores are meaningless, pedagogically stupid. The fact I need to write this to prevent misunderstanding is a thing, and I am too tired to rewrite this shit. What is being inferred here is the Heisenberg-Robertson derivation on formal ground of Heisenberg observation. The key idea behind the Heisenberg–Robertson uncertainty relation is to turn an abstract incompatibility of operators into a concrete statement about positivity. For any quantum state $\psi$, the norm of a vector must be non-negative, so for any real parameter $\alpha\in\mathbb{R}$ we consider
+$$
+Q(\alpha) \equiv \left\| (\alpha \Delta \hat F - i \Delta \hat G)\psi \right\|^2
+= \langle (\alpha \Delta \hat F - i \Delta \hat G)^\dagger
+(\alpha \Delta \hat F - i \Delta \hat G) \rangle \ge 0 .
+$$
+Expanding this expression yields a quadratic polynomial in α,
+$$
+Q(\alpha)
+= \alpha^2 \langle (\Delta \hat F)^2 \rangle
+- \alpha \langle \hat M \rangle
++ \langle (\Delta \hat G)^2 \rangle ,
+$$
+where the commutator relation
+$$
+[\hat F,\hat G] = i\hat M
+$$
+has been used and $\hat M$ is Hermitian, ensuring that all coefficients are real. Since $Q(\alpha) \ge 0$ for all real α, this quadratic polynomial cannot have real roots; therefore its discriminant must be non-positive. This gives the inequality
+$$
+\langle \hat M \rangle^2
+\le
+4 \langle (\Delta \hat F)^2 \rangle
+\langle (\Delta \hat G)^2 \rangle 
+$$
+
+The uncertainty principle thus follows directly from positivity in Hilbert space: non-commuting observables cannot simultaneously have arbitrarily small variances, not because of measurement disturbance, but because the geometry of the state space forbids it. We will see how stupid this is presented in later systems. 
+
+___
+
 Consider two physical quantity, $F$ and $G$ respective of $\hat{F}$ and $\hat{G}$. Then, there happens to be two cases, where 
 
 1. $[\hat{F},\hat{G}]=0$ thus $\hat{F}\hat{G}=\hat{G}\hat{F}$. 
@@ -468,3 +505,18 @@ $$
 $$
 
 thus those two physical quantities *cannot be determined at once*, with such inequality governing their accuracy. This is part of the way to derive on Robertson-Schrodinger formalism on Heisenberg uncertainty theorem. The way this formulation is formed is rather difficult to truly capture what the heck is going on. 
+
+### Alternative intuition of HUT (since that one is stupidly difficult for no reason)
+
+In wave principle, there's a tradeoff between the wave's position certainty, and its wavelength. The more its certain position, the less it is for the wavelength, and nice versa. This applies to any wave phenomenon, and hence in particular to quantum mechanical wave function. 
+
+The wavelength of $\Psi$ is related to the momentum of the particle by the **de Broglie formula**, which states that: 
+$$p=\frac{h}{\lambda}=\frac{2\pi \hbar}{\lambda}
+$$
+Thus, a spread in wavelength corresponds to a spread in momentum, and our general observation now says that the more precisely determined a particle's position is, the less precisely is its momentum. Quantitatively, 
+$$\sigma_{x}\sigma_{p} \geq \frac{\hbar}{2}
+$$
+
+Where $\sigma_{x}$ is the standard deviation in $x$, $\sigma_{p}$ is standard deviation in $p$. This is Heisenberg's famous uncertainty principle.
+
+The meaning of the word "spread" here refers to the fact that measurements made on identically prepared systems do not yield identical results. 
