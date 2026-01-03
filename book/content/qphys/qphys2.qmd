@@ -1,6 +1,44 @@
 # The Schrödinger equations and dynamics
 
-Quantum mechanics approaches the problem of determination of the position of a particle at any given time differently from classical physics, where $x(t)$ is figured using varied laws - the second law ($F=ma$), which is then $F=-\partial V/\partial x$m, and initial conditions. Instead, we are looking for the **wave function** $\Psi(x,t)$. This wave function is resolved by the Schrodinger equation: $$i  \hbar \frac{\partial \Psi}{\partial t}=-\frac{\hbar^{2}}{2m}\frac{\partial^{2}\psi}{\partial x^{2}}+V\Psi$$
+Before diving headstraight into this, we might as well infer the meaning or interpretation taken on to the concept of "states". 
+
+## The quantum and classical states
+
+There exists two fabrics in the sense of interpretation of the physical world, the actual physical space, i.e. in AET as $\mathcal{O}$, and the quantum space, or $\mathcal{Q}$. The distinction for now, as provisional, will be explored in a short manner. 
+
+### I. Quantum State - Take I
+
+A sub-microscopic system is described by a quantum state, or just *state*, which is a list of physical properties of the system that can be measured simultaneously. Thus, for a free-point particle, the state could be specified in terms of the momentum of the particle or in terms of its position but not both, since the simultaneous determination of momentum and position is forbidden by Heisenberg's uncertainty principle. That said, it is in the frame of quantum mechanics only that this is enforced. Also, for a better *phrasing*, it should be so that they cannot be prepared, per observer's inferences, into possible realization configuration state of the state space, with arbitrary small simultaneous variances. This will be clarified in later sections. 
+
+A more "diluted" explanation would be that quantum state is a mathematical description, that embodies the knowledge of a quantum system. But we will get about that later, again. What to really focus on, is the typical stance often taken in quantum physics, as to consider the quantum state as, mentioned, *configuration state*. It does not represent the physical world, but often time information-theoretic system of which physics is known in such scale, from classical measurements, and of which should be separated. Hence, the postulate is usually that quantum state encodes all reasonable properties of the system, and hence requires tool to extract them from such space. 
+
+### Physical States
+
+When we try to understand or form the definition of state, what do we actually mean by it? Turns out, there's two type of "definition" per se, as accordance to different notion and physics. We shall visit them to understand such. 
+
+### Classical States
+
+We use the word state here a bit like common sense (the word "state of affair"). What do we mean when saying this, is that the state of a world $X$ at a given time, all its object are disposed in some specific way, with perhaps some specific set of relationships between them. So, state actually just mean in fact, the current properties of consideration needed to describe objects and structure inside it, with relations defined. And because the world evolute with times, the state will change. 
+
+In classical physics, the state change is thought to be unique - that is, if the world is in one specific state $A$ at a time, then it cannot be at the state $B$ of the same time - there's no way of having two states existing simultaneously, because then what is the realization that we will choose to describe our world with that interpretation then? A man cannot both feed his dog with hand and talk with it face-to-face while travelling deep under the sea without cable or internet. This though does not exclude the case when the state $A$ and $B$ of two different time is the same - after all, we don't really prohibit such. 
+
+___
+
+### Stationary States
+
+The idea of stationary state was first introduced by Bohr as a name given to those states of a hydrogen atom for which the orbits that the electron occupied were stable. In such case, the electron remained in the same orbital state for all time, in contrast to the classical physics prediction: no orbiting electron could remain in orbit forever. It is now a term used to identify those states of a quantum system that does not change in time. 
+
+This is not to say that a stationary state is truly, static that nothing happens - there's still a rich collection of dynamic physics to be associated with such a state - but a stationary state turns out to be one for which the probabilities of outcomes of a measurement of any property of the system is the same no matter at what time the measurement is made. In the context for statistical mechanics, we can say that the macrostate of the system does not change. In fact, the expectation value of any observable $Q=Q(x,p)$ is formulated as: 
+$$\left< Q \right> = \int  \Psi^{*}(x,t) Q\left( x, \frac{\hbar}{i}, \frac{\partial}{\partial x} \right) \Psi(x,t) \, dx = \int  \psi^{*}(x)Q \psi(x) \, dx $$
+which is independent of time. It is also the solution, for the time-independent Schrodinger equation.
+
+## Schrodinger equations and formalism
+
+Quantum mechanics approaches the problem of determination of the position of a particle at any given time differently from classical physics, where $x(t)$ is figured using varied laws - the second law ($F=ma$), which is then $F=-\partial V/\partial x$m, and initial conditions. Instead, we are looking for the **wave function** $\Psi(x,t)$. This wave function is resolved by the Schrodinger equation: 
+
+$$
+i  \hbar \frac{\partial \Psi}{\partial t}=-\frac{\hbar^{2}}{2m}\frac{\partial^{2}\psi}{\partial x^{2}}+V\Psi
+$$
 Solve for $\partial \Psi/\partial t$, then: 
 $$ 
 \frac{\partial \Psi}{\partial t}=-  \frac{i\hbar}{2m}\frac{\partial^{2}\psi}{\partial x^{2}}- \frac{i}{\hbar} V\Psi
@@ -142,10 +180,12 @@ so then,
 $$
 \frac{\partial}{\partial t}|\Psi|^{2}= \frac{\partial}{\partial x} \left[ \frac{i\hbar}{2m}\left( \Psi^{*} \frac{\partial \Psi}{\partial x} - \frac{\partial \Psi^{*}}{\partial x} \Psi \right) \right]
 $$
-The integral in Equation 1.21 can now be evaluated as:
+
+The integral can now be evaluated as:
 
 $$
-\frac{d}{dt}\int_{-\infty}^{\infty} \lvert \Psi(x,t) \rvert^{2} \, dx =   \left[ \frac{i\hbar}{2m}\left( \Psi^{*} \frac{\partial \Psi}{\partial x} - \frac{\partial \Psi^{*}}{\partial x} \Psi \right) \right]_{-\infty}^{+\infty}$$
+\frac{d}{dt}\int_{-\infty}^{\infty} \lvert \Psi(x,t) \rvert^{2} \, dx =   \left[ \frac{i\hbar}{2m}\left( \Psi^{*} \frac{\partial \Psi}{\partial x} - \frac{\partial \Psi^{*}}{\partial x} \Psi \right) \right]_{-\infty}^{+\infty}
+$$
 
 But $\Psi(x,t)$ must go to zero as $x$ goes to $\pm \infty$, otherwise the wave function would not be normalizable. It follows that:
 
@@ -225,3 +265,151 @@ $$
 $$
 
 This is an instance of Ehrenfest's theorem, which asserts that the expectation value obey the classical law. 
+
+## Stationary states
+
+Previously, we have talked about the wave function, and how you use it to calculate various quantity of interest. But how do you get $\Psi(x,t)$ in the first place? 
+
+To do this, we need to solve for the Schrodinger equation, 
+
+$$
+i\hbar \frac{\partial \Psi}{\partial t} = -\frac{\hbar^{2}}{2m} \frac{\partial^{2}\Psi}{\partial x^{2}}+V \Psi
+$$
+
+for a specified potential $V(x,t)$. We shall assume for now that $V$ is independent of $t$, for it to be the potential energy function. In that case the Schrodinger equation can be solved by the method of *separation of variable*. We look for solution that are products: 
+
+$$
+\Psi(x,t)=\psi(x)\varphi(t)
+$$
+where $\psi$ (lower-case) is a function of $x$ alone, and $\varphi$ is a function of $t$ alone. For separable solutions, we have: 
+
+$$
+\frac{\partial \Psi}{\partial t}=\psi\frac{ d\varphi}{dt}
+$$
+
+and 
+$$
+\frac{\partial^{2}\Psi}{\partial x^{2}}=\frac{d^{2}\psi}{dx^{2}}\varphi
+$$
+And now the Schrodinger equation reads: 
+$$
+i\hbar \cdot \psi  \frac{d\varphi}{dt}=-  \frac{h^{2}}{2m} \frac{d^{2}\psi}{dx^{2}}\varphi + V \psi \varphi
+$$
+Dividing through $\psi \varphi$: 
+$$
+i\hbar \cdot \frac{1}{\varphi} \frac{d\varphi}{dt}=-  \frac{h^{2}}{2m} \frac{1}{\psi} \frac{d^{2}\psi}{dx^{2}} + V
+$$
+Now, the left side is a function of $t$ alone, and the other is of $x$ alone. The only way this can possibly be true is if both sides are in fact constant - otherwise, by varying $t$, I could change the left side without touching the right side, and the equal sign would be negated. For reasons that will appear in a moment, we shall call the separation constant $E$. Then, 
+$$
+i\hbar \frac{1}{\varphi} \frac{d\varphi}{dt}=E
+$$
+or 
+$$
+\frac{d\varphi}{dt}=-\frac{iE}{\hbar}\varphi\quad (2.4)
+$$
+and 
+$$
+-  \frac{h^{2}}{2m} \frac{1}{\psi} \frac{d^{2}\psi}{dx^{2}} + V=E
+$$
+or 
+$$
+-  \frac{h^{2}}{2m} \frac{d^{2}\psi}{dx^{2}} + V\psi = E\psi\quad (2.5)
+$$
+Separation of variables has turned a partial differential equation into two ordinary differential equation. The first yields such that: 
+$$
+\varphi(t)=e^{-iE/\hbar}
+$$
+The second equation ($2.5$) is called **time-independent Schrödinger equation**. Until the term $V$ is specified, we cannot proceed further. 
+
+### Implications
+
+What is so great about separable solutions? After all, most solutions to the (time dependent) Schrodinger equation do not take the form $\psi(x)\varphi(t)$ - for whatever reason that the author told me, of which we will have to verify it somehow. There're three answers of it, being given as we discover such. 
+
+Although the wave function itself, $$\Psi(x,t)=\psi(x)e^{-iEt/\hbar}$$
+does obviously depend on $t$, the probability density 
+$$
+\lvert \Psi(x,t) \rvert^{2}=\Psi^{*}\Psi=\psi^{*}e^{+iEt/\hbar}\psi e^{-iEt/\hbar}=\lvert \psi(x) \rvert^{2}
+$$
+
+does not depends on $t$ - the term cancel out. The same thing happens in calculating the expectation value of any dynamical variable, for example, 
+$$
+\left< Q(x,p) \right> = \int \psi^{*} \left[ Q\left( x,i\hbar \frac{d}{dx} \right) \right] \psi \, dx 
+$$
+Every expectation value is constant in time, we might as well drop the factor $\varphi(t)$ altogether, and simply use $\psi$ instead of $\Psi$. It is actual common to refer to $\psi$ as the wave function instead of the true wave function $\Psi$. 
+
+#### Energy states 
+
+They are the state of definite total energy. In classical mechanics, the total energy (K.E potential) is called the Hamiltonian: 
+$$
+H(x,p)=\frac{p^{2}}{2m}+V(x)
+$$
+
+The corresponding Hamiltonian operator, obtained by the canonical substitution $p\to-i\hbar(\partial/\partial x)$ is therefore: 
+$$
+\hat{H}=-\frac{\hbar^{2}}{2m}\frac{\partial^{2}}{\partial x^{2}}+V(x)$$
+Thus the time-independent Schrodinger equation can be written as: $$\hat{H}\psi=E\psi
+$$
+
+and the expectation value of total energy is: 
+$$
+\left< H \right> =\int \psi  \hat{H} \psi \, dx =E\int \lvert \Psi \rvert ^{2} \, dx = E 
+$$
+
+Moreover, 
+$$
+\hat{H}^{2}\psi=\hat{H}(\hat{H}\psi)=\hat{H}(E\psi)=E(\hat{H}\psi)=E^{2}\psi
+$$
+and hence 
+$$
+\left< H^{2} \right> = \int \psi^{*}  \hat{H} \psi \, dx = E^{2}\int \lvert \psi \rvert^{2}  \, dx = E^{2}
+$$
+So the variance of $H$ is: 
+$$
+\sigma^{2}_{H}=\left< H^{2} \right> - \left< H \right>^{2}=R^{2}-E^{2}=0
+$$
+
+If $\sigma=0$, in statistic, then every member of the sample must share the same value (the distribution has zero spread). Thereby, a separable solution has the property that every measurement of the total energy is certain to return the value $E$. 
+
+#### Linear combinations
+
+The general solution is a linear combination of separable solution, or so is given of its form in general quantum physics formulation. The time-independent Schrodinger equation yields an infinite collection of solutions $(\psi_{1}(x),\dots,\psi_{n}(x),\dots)$ which we would write as $\{ \psi_{n}(x) \}_{n\to \infty}$, each with its associated separation constant $$(E_{1},E_{2},\dots)=\{ E_{n} \}^{n}$$
+Thus there's a difference wave function for each allowed energy: 
+
+$$
+\begin{align}
+& \Psi_{1}(x,t)=\psi_{1}(x)e^{-iE_{1}t/\hbar} \\
+& \Psi_{2}(x,t)=\psi_{1}(x)e^{-iE_{2}t/\hbar} \\
+& \vdots \\
+& \Psi_{n}(x,t)=\psi_{1}(x)e^{-iE_{n}t/\hbar}
+\end{align}
+$$
+
+Now, the (time-dependent) Schrodinger equation has the property that every linear combination of solutions is itself a solution. Once we have found the separable solutions, then we can immediately construct a much more general solution of the form: 
+$$
+\Psi(x,t)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)e^{-hR_{n}t/\hbar}
+$$
+It so happens that every solution to the (time-dependent) Schrodinger equation can be written in this form - it is simply a matter of finding the right constants $c_{1},\dots c_{n},\dots$ for the application to fit the initial condition for specific problems. 
+
+___
+
+Here's the generic problem of the first section. You're given a (time-independent) potential $V(x)$, and the starting wave function $\Psi(x,0)$. Your job is to find the wave function $\Psi(x,t)$ for and subsequent time $t$. 
+
+To do this, you must solve the time-dependent Schrodinger equation. How we can do this? The strategy is first to solve the time-independent Schrodinger equation, which is simpler, and can be solved using PDE to ODE separable method. This yields in general, an infinite set of solution, $\{ \psi_{n}(x) \}$, each with its own associated energy, $\{ E_{n} \}$. To fit $\Psi(x,0)$, you write down the general linear combination of these solution $$\Psi(x,0)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)$$
+You can always match the specified initial state by appropriate choice of the constant $\{ c_{n} \}$. To construct $\Psi(x,t)$ you simply tack onto each term its characteristic time dependence, $\mathrm{\exp}(-iE_{n}t/\hbar)$: 
+$$\Psi(x,t)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)e^{-iE_{n}t/\hbar}=\sum^{\infty}_{n=1}c_{n}\Psi_{n}(x,t)$$
+The separable solution themselves, $$\Psi_{n}(x,t)=\psi_{n}(x)e^{-iE_{n}t/\hbar}$$
+are stationary states, in the sense that all probability and expectation values are independent of time, but this property is not shared by the general solution, since the energy are different, for different stationary states, and the exponential do not cancel when you construct $\lvert \Psi \rvert^{2}$. 
+
+What is the representation of $\{ c_{n} \}$ anyway? A competent measurement will always yield one of the "allowed" values, and $\lvert c_{n} \rvert^{2}$ is the probability that a measurement of the energy would return the value $E_{n}$. Of course, the sum of these probability should be 1: $$\sum^{\infty}_{n=1}\lvert c_{n} \rvert^{2}=1$$
+and so the expectation of value of the energy must be $$\left< H \right> = \sum^{\infty}_{n=1}\lvert c_{n} \rvert^{2} E_{n}$$
+Notice, finally, that because of the constants $\{ c_{n} \}$ are independent of time, so too is the probability of getting a particular energy, and, a *fortiori*, the expectation value of $H$. These are the manifestation of **energy conservation** in quantum mechanics. 
+
+___
+
+## Stationary systems - examples
+
+For now, let us try separable solutions to a few test cases, should it be?
+
+### Infinite potential well
+
+
