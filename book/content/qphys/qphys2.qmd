@@ -404,12 +404,160 @@ What is the representation of $\{ c_{n} \}$ anyway? A competent measurement will
 and so the expectation of value of the energy must be $$\left< H \right> = \sum^{\infty}_{n=1}\lvert c_{n} \rvert^{2} E_{n}$$
 Notice, finally, that because of the constants $\{ c_{n} \}$ are independent of time, so too is the probability of getting a particular energy, and, a *fortiori*, the expectation value of $H$. These are the manifestation of **energy conservation** in quantum mechanics. 
 
-___
-
 ## Stationary systems - examples
 
 For now, let us try separable solutions to a few test cases, should it be?
 
 ### Infinite potential well
 
+Suppose that the potential $V(x)$ has the form:
+$$
+V(x)=\begin{cases}
+0 & 0 \leq x \leq a \\
+\infty & \text{otherwise}
+\end{cases}
+$$
+for an infinite wall. A particle in this potential is completely free, except at the two ends where an infinite force prevents it from escaping. A classical example would be a cat on a frictionless horizontal air track, with perfectly elastic bumpers. Outside of this well, $\psi(x)=0$. Inside the well, where $V=0$, the time-independent Schrodinger equation reads
 
+$$
+- \frac{\hbar}{2m} \frac{d^{2}\psi}{dx^{2}}=E\psi
+$$
+or 
+$$
+\frac{d^{2}\psi}{dx^{2}}=-k^{2}\psi
+$$
+ where we have
+$$
+k=\frac{\sqrt{ 2mE }}{\hbar}
+$$
+The equation above is the classical harmonic oscillator equation, of which the general solution is 
+$$
+\psi(x)=A \sin{(kx)}+B \cos{(kx)}
+$$
+where $A$ and $B$ are arbitrary constants. Typically, these constants are fixed by the **boundary constant**. Ordinarily, both $\psi$ and $d\psi/dx$ are continuous, but where the potential goes to infinity, only the first of these applies. Continuity of $\psi(x)$ requires that: 
+$$
+\psi(0)=\psi(a)=0
+$$
+so $B=0$, and hence: 
+$$
+\psi(x)=A\sin{(kx)}
+$$
+Then $\psi(a)=A\sin{(ka)}$, so either $A=0$ or else $\sin{(ka)}=0$, which means that 
+$$
+ka=0, \quad \pm \pi, \pm 2\pi ,\dots
+$$
+But $k=0$ is no good, of which then we would want to have the equation to be: 
+$$
+k_{n}=\frac{n\pi}{a}, n\in \mathbb{N}
+$$
+Curiously, the boundary condition at $x=a$ does not determine the constant $A$, but rather the constant $k$, and hence the possible values of $E$: 
+$$
+E_{n}=\frac{\hbar^{2}k_{n}^{2}}{2m}=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}}
+$$
+In radical contrast to the classical case, a quantum particle in the infinite square well cannot just have any old energy, it has to be one of these allowed values. To find $A$, we normalize $\psi$: 
+$$
+\int^{a}_{0} \lvert A \rvert^{2} \sin^{2}{(kx)} \, dx =\lvert A \rvert ^{2} \frac{a}{2} =1
+$$
+so 
+$$
+\lvert A \rvert ^{2}=\frac{2}{a}
+$$
+This only determines the magnitude of $A$, but it is simplest to pick the positive real root. Inside the well, then, the solution are 
+$$
+\psi_{n}(x)=\sqrt{ \frac{2}{a} }\sin{\left( \frac{n\pi}{a}x \right)}
+$$
+As promised, the time-independent Schrodinger equation has delivered an infinite set of solutions (one for each positive integer $n$). $\psi_{1}$, the lowest energy solution, is called the **ground** state. The others whose energy increase in proportion to $n^{2}$ are called excited states. 
+
+As a collection, the function $\psi_{n}(x)$ have some interesting and important properties: 
+
+1. They are alternatively **even** and **odd**, with respect to the center of the well. $\psi_{1}$ is even, $\psi_{2}$ is odd, and so on. 
+2. As you go up in energy, each successive state has one more node (zero-crossing): $\psi_{1}$ has none, $\psi_{2}$ has one, $\psi_{3}$ has two, and so on. 
+3. They are mutually orthogonal, in the sense that $$\int  \psi_{m}(x)^{*} \psi_{n}(x) \, dx = 0 \quad (m \neq n) $$
+
+> **Proof:**
+> 
+> We have
+> $$
+> \begin{split}
+> \int \psi_{m}(x)^{*}\psi_{n}(x) \, dx & = \frac{2}{a} \int^{a}_{0} \sin{\left( \frac{m\pi}{a} x \right)} \sin{\left( \frac{n\pi}{a} x \right)}  \, dx  \\
+> & = \frac{1}{a} \int^{a}_{0} \left[ \cos{\left( \frac{m-n}{a}\pi x \right)} -\cos{\left( \frac{m+n}{a}\pi x \right)}\right]\, dx \\
+> & = \left\{  \frac{1}{(m-n)\pi} \sin{\left( \frac{m-n}{a}\pi x \right)}-\frac{1}{(m+n)\pi} \sin{\left( \frac{m+n}{a}\pi x \right)}  \right\}_{0}^{a}\\
+> & = \frac{1}{\pi} \left\{  \frac{\sin{[(m-n)\pi]}}{m-n} - \frac{\sin{[(m+n)\pi]}}{m+n} \right\} \\
+> & = 0 \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad  \square
+> \end{split}
+> $$
+Note that this argument does not work if $m=n$. When $m=n$, the entire denominator is undefined. Even then, if $m=n$, 
+$$
+\frac{2}{a}\int_{0}^{a} \sin^{2}\left( \frac{m\pi}{a}x \right) \, dx = \frac{1}{a}[x-\cos(x)\sin(x)]_{0}^{a}=1-\cos(a)\sin(a)
+$$
+Which is not zero especially when $\cos(a)\sin(a)\leq 1$ most of the time. In fact, we can combine orthogonality and normalization into a single statement: 
+$$
+\int \psi_{m}(x)^{*}\psi_{n}(x) \, dx=\delta_{mn} 
+$$
+Where $\delta_{mn}$ is the Kronecker delta, defined by
+$$
+\delta_{mn} = \begin{cases}
+0 & m \neq n \\
+1 & m = n 
+\end{cases}
+$$
+(Why it must be that the wavefunction orthogonality be complex conjugate multiplication?) We say that $\{ \psi_{i} \}_{i\leq \infty}$ is mutually orthonormal. 
+
+4. They are complete, in the sense that any other function, $f(x)$ can be expressed as a linear combination of them: 
+$$
+f(x)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)= \sqrt{ \frac{2}{a} }\sum^{\infty}_{n=1}c_{n}\sin{\left( \frac{n\pi}{a}x \right)}
+$$
+This equation is nothing but **Fourier series** for $f(x)$, and the fact that any function can be expanded in this way is called **Dirichlet's theorem**. 
+The coefficient $c_{n}$ can be evaluated for a given $f(x)$ by a method called **Fourier's trick**. Multiply both side of the above equation by $\psi_{m}(x)$, and integrate: 
+$$
+\int \psi^{*}_{m}(x)f(x) \, dx = \sum^{\infty}_{n=1}c_{n}\delta_{mn}=c_{m}
+$$
+Notice how the Kronecker delta kills every term in the sum except the one for which $n=m$. Hence, the $n$th coefficient in the expansion of $f(x)$ is: 
+$$
+c_{n}=\int \psi_{n}(x)^{*}f(x) \, dx 
+$$
+
+### Finite potential well
+
+The case of infinite well posits the inexistence of the wavefunction outside the permitted region, i.e. of where $V(x)=\infty$. However, this is not the usual case in realistic setting. Thus, in typical system, you would often see the finite square well instead. Let us continue on this part. Suppose the potential region, denoted $V(x)$, is now as 
+$$
+V(x) = 
+\begin{cases}
+    V_0 & x \leq 0 \\
+    0 & x < 0
+\end{cases}
+$$
+thus creating a two-region structures, for region $(I)$ permitted of the wavefunction, and the second region $(II)$ blocking it. Thus, the Hamiltonian in this case is expressed as 
+$$
+\hat{H} = - \frac{\hbar^2}{2m} \frac{d^2}{dx^2}+ \hat{V}
+$$
+in the operator form. Since it is the stationary state, we have the Schrodinger equation as 
+$$
+\left( - \frac{\hbar^2}{2m} \frac{d^2}{dx^2}+ \hat{V} \right)\psi = E\psi
+$$
+The potential well can be solved, by then, for two cases of two regions, i.e. in 
+$$
+-\frac{\hbar}{2m} \frac{d^{2}}{dx^{2}} \psi_{I} = E\psi_{I}, \quad \left( -\frac{\hbar}{2m} \frac{d^{2}}{dx^{2}}+V_{0} \right)\psi_{II} = E\psi_{II}
+$$
+respectively. Solving the first case is simple, since it gives you the equation, for $k_0 = \sqrt{2mE/\hbar^2}$ as followed:
+$$
+\begin{split}
+-\frac{\hbar}{2m} \frac{d^{2}}{dx^{2}} \psi_{I} &= E\psi_{I} \\
+\frac{d^{2}}{dx^{2}} \psi_{I} & = -\frac{2mE}{\hbar^{2}}\psi_{I} \\
+\frac{d^{2}}{dx^{2}} \psi_{I} + k_{0}^{2}\psi_{I} & = 0 \\
+\psi_{I}'' + k^{2}_{0} \psi_{I} &= 0
+\end{split}
+$$
+this is essentially a homogeneous second-order differential equation, and thus can be solved to give the form: 
+$$
+\psi_{I} = \exp{(ik_0 x)} + A\exp{(-ik_0 x)}
+$$
+The second case in region 2, however, is rather difficult. The energy of the system can be considered as two, one as $E>V_0$ and $E<V_0$. For the first case, we can change the constant into 
+$$
+(k_{0}')^{2} = \frac{2m}{\hbar^2}(E-V_0) , \quad k_{0}' = \sqrt{\frac{2m}{\hbar^2}(E-V_0)}
+$$
+From this, the solution that might be taken can be considered as: 
+$$
+\psi_{II} = B\exp{(ik_{1}x)} + C\exp{(-ik_{1}x)}
+$$
+But we quite haven't done here yet. 

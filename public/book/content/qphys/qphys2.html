@@ -294,6 +294,10 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#implications" id="toc-implications" class="nav-link" data-scroll-target="#implications"><span class="header-section-number">8.8.1</span> Implications</a></li>
   </ul></li>
+  <li><a href="#stationary-systems---examples" id="toc-stationary-systems---examples" class="nav-link" data-scroll-target="#stationary-systems---examples"><span class="header-section-number">8.9</span> Stationary systems - examples</a>
+  <ul class="collapse">
+  <li><a href="#infinite-potential-well" id="toc-infinite-potential-well" class="nav-link" data-scroll-target="#infinite-potential-well"><span class="header-section-number">8.9.1</span> Infinite potential well</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/edit/main/book/book/content/qphys/qphys2.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/blob/main/book/book/content/qphys/qphys2.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -567,11 +571,90 @@ H(x,p)=\frac{p^{2}}{2m}+V(x)
 <p>Now, the (time-dependent) Schrodinger equation has the property that every linear combination of solutions is itself a solution. Once we have found the separable solutions, then we can immediately construct a much more general solution of the form: <span class="math display">\[
 \Psi(x,t)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)e^{-hR_{n}t/\hbar}
 \]</span> It so happens that every solution to the (time-dependent) Schrodinger equation can be written in this form - it is simply a matter of finding the right constants <span class="math inline">\(c_{1},\dots c_{n},\dots\)</span> for the application to fit the initial condition for specific problems.</p>
+<hr>
+<p>Here’s the generic problem of the first section. You’re given a (time-independent) potential <span class="math inline">\(V(x)\)</span>, and the starting wave function <span class="math inline">\(\Psi(x,0)\)</span>. Your job is to find the wave function <span class="math inline">\(\Psi(x,t)\)</span> for and subsequent time <span class="math inline">\(t\)</span>.</p>
+<p>To do this, you must solve the time-dependent Schrodinger equation. How we can do this? The strategy is first to solve the time-independent Schrodinger equation, which is simpler, and can be solved using PDE to ODE separable method. This yields in general, an infinite set of solution, <span class="math inline">\(\{ \psi_{n}(x) \}\)</span>, each with its own associated energy, <span class="math inline">\(\{ E_{n} \}\)</span>. To fit <span class="math inline">\(\Psi(x,0)\)</span>, you write down the general linear combination of these solution <span class="math display">\[\Psi(x,0)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)\]</span> You can always match the specified initial state by appropriate choice of the constant <span class="math inline">\(\{ c_{n} \}\)</span>. To construct <span class="math inline">\(\Psi(x,t)\)</span> you simply tack onto each term its characteristic time dependence, <span class="math inline">\(\mathrm{\exp}(-iE_{n}t/\hbar)\)</span>: <span class="math display">\[\Psi(x,t)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)e^{-iE_{n}t/\hbar}=\sum^{\infty}_{n=1}c_{n}\Psi_{n}(x,t)\]</span> The separable solution themselves, <span class="math display">\[\Psi_{n}(x,t)=\psi_{n}(x)e^{-iE_{n}t/\hbar}\]</span> are stationary states, in the sense that all probability and expectation values are independent of time, but this property is not shared by the general solution, since the energy are different, for different stationary states, and the exponential do not cancel when you construct <span class="math inline">\(\lvert \Psi \rvert^{2}\)</span>.</p>
+<p>What is the representation of <span class="math inline">\(\{ c_{n} \}\)</span> anyway? A competent measurement will always yield one of the “allowed” values, and <span class="math inline">\(\lvert c_{n} \rvert^{2}\)</span> is the probability that a measurement of the energy would return the value <span class="math inline">\(E_{n}\)</span>. Of course, the sum of these probability should be 1: <span class="math display">\[\sum^{\infty}_{n=1}\lvert c_{n} \rvert^{2}=1\]</span> and so the expectation of value of the energy must be <span class="math display">\[\left&lt; H \right&gt; = \sum^{\infty}_{n=1}\lvert c_{n} \rvert^{2} E_{n}\]</span> Notice, finally, that because of the constants <span class="math inline">\(\{ c_{n} \}\)</span> are independent of time, so too is the probability of getting a particular energy, and, a <em>fortiori</em>, the expectation value of <span class="math inline">\(H\)</span>. These are the manifestation of <strong>energy conservation</strong> in quantum mechanics.</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="stationary-systems---examples" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="stationary-systems---examples"><span class="header-section-number">8.9</span> Stationary systems - examples</h2>
+<p>For now, let us try separable solutions to a few test cases, should it be?</p>
+<section id="infinite-potential-well" class="level3" data-number="8.9.1">
+<h3 data-number="8.9.1" class="anchored" data-anchor-id="infinite-potential-well"><span class="header-section-number">8.9.1</span> Infinite potential well</h3>
+<p>Suppose that the potential <span class="math inline">\(V(x)\)</span> has the form: <span class="math display">\[
+V(x)=\begin{cases}
+0 &amp; 0 \leq x \leq a \\
+\infty &amp; \text{otherwise}
+\end{cases}
+\]</span> for an infinite wall. A particle in this potential is completely free, except at the two ends where an infinite force prevents it from escaping. A classical example would be a cat on a frictionless horizontal air track, with perfectly elastic bumpers. Outside of this well, <span class="math inline">\(\psi(x)=0\)</span>. Inside the well, where <span class="math inline">\(V=0\)</span>, the time-independent Schrodinger equation reads</p>
+<p><span class="math display">\[
+- \frac{\hbar}{2m} \frac{d^{2}\psi}{dx^{2}}=E\psi
+\]</span> or <span class="math display">\[
+\frac{d^{2}\psi}{dx^{2}}=-k^{2}\psi
+\]</span> where we have <span class="math display">\[
+k=\frac{\sqrt{ 2mE }}{\hbar}
+\]</span> The equation above is the classical harmonic oscillator equation, of which the general solution is <span class="math display">\[
+\psi(x)=A \sin{(kx)}+B \cos{(kx)}
+\]</span> where <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are arbitrary constants. Typically, these constants are fixed by the <strong>boundary constant</strong>. Ordinarily, both <span class="math inline">\(\psi\)</span> and <span class="math inline">\(d\psi/dx\)</span> are continuous, but where the potential goes to infinity, only the first of these applies. Continuity of <span class="math inline">\(\psi(x)\)</span> requires that: <span class="math display">\[
+\psi(0)=\psi(a)=0
+\]</span> so <span class="math inline">\(B=0\)</span>, and hence: <span class="math display">\[
+\psi(x)=A\sin{(kx)}
+\]</span> Then <span class="math inline">\(\psi(a)=A\sin{(ka)}\)</span>, so either <span class="math inline">\(A=0\)</span> or else <span class="math inline">\(\sin{(ka)}=0\)</span>, which means that <span class="math display">\[
+ka=0, \quad \pm \pi, \pm 2\pi ,\dots
+\]</span> But <span class="math inline">\(k=0\)</span> is no good, of which then we would want to have the equation to be: <span class="math display">\[
+k_{n}=\frac{n\pi}{a}, n\in \mathbb{N}
+\]</span> Curiously, the boundary condition at <span class="math inline">\(x=a\)</span> does not determine the constant <span class="math inline">\(A\)</span>, but rather the constant <span class="math inline">\(k\)</span>, and hence the possible values of <span class="math inline">\(E\)</span>: <span class="math display">\[
+E_{n}=\frac{\hbar^{2}k_{n}^{2}}{2m}=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}}
+\]</span> In radical contrast to the classical case, a quantum particle in the infinite square well cannot just have any old energy, it has to be one of these allowed values. To find <span class="math inline">\(A\)</span>, we normalize <span class="math inline">\(\psi\)</span>: <span class="math display">\[
+\int^{a}_{0} \lvert A \rvert^{2} \sin^{2}{(kx)} \, dx =\lvert A \rvert ^{2} \frac{a}{2} =1
+\]</span> so <span class="math display">\[
+\lvert A \rvert ^{2}=\frac{2}{a}
+\]</span> This only determines the magnitude of <span class="math inline">\(A\)</span>, but it is simplest to pick the positive real root. Inside the well, then, the solution are <span class="math display">\[
+\psi_{n}(x)=\sqrt{ \frac{2}{a} }\sin{\left( \frac{n\pi}{a}x \right)}
+\]</span> As promised, the time-independent Schrodinger equation has delivered an infinite set of solutions (one for each positive integer <span class="math inline">\(n\)</span>). <span class="math inline">\(\psi_{1}\)</span>, the lowest energy solution, is called the <strong>ground</strong> state. The others whose energy increase in proportion to <span class="math inline">\(n^{2}\)</span> are called excited states.</p>
+<p>As a collection, the function <span class="math inline">\(\psi_{n}(x)\)</span> have some interesting and important properties:</p>
+<ol type="1">
+<li>They are alternatively <strong>even</strong> and <strong>odd</strong>, with respect to the center of the well. <span class="math inline">\(\psi_{1}\)</span> is even, <span class="math inline">\(\psi_{2}\)</span> is odd, and so on.</li>
+<li>As you go up in energy, each successive state has one more node (zero-crossing): <span class="math inline">\(\psi_{1}\)</span> has none, <span class="math inline">\(\psi_{2}\)</span> has one, <span class="math inline">\(\psi_{3}\)</span> has two, and so on.</li>
+<li>They are mutually orthogonal, in the sense that <span class="math display">\[\int  \psi_{m}(x)^{*} \psi_{n}(x) \, dx = 0 \quad (m \neq n) \]</span></li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Proof:</strong></p>
+<p>We have <span class="math display">\[
+\begin{split}
+\int \psi_{m}(x)^{*}\psi_{n}(x) \, dx &amp; = \frac{2}{a} \int^{a}_{0} \sin{\left( \frac{m\pi}{a} x \right)} \sin{\left( \frac{n\pi}{a} x \right)}  \, dx  \\
+&amp; = \frac{1}{a} \int^{a}_{0} \left[ \cos{\left( \frac{m-n}{a}\pi x \right)} -\cos{\left( \frac{m+n}{a}\pi x \right)}\right]\, dx \\
+&amp; = \left\{  \frac{1}{(m-n)\pi} \sin{\left( \frac{m-n}{a}\pi x \right)}-\frac{1}{(m+n)\pi} \sin{\left( \frac{m+n}{a}\pi x \right)}  \right\}_{0}^{a}\\
+&amp; = \frac{1}{\pi} \left\{  \frac{\sin{[(m-n)\pi]}}{m-n} - \frac{\sin{[(m+n)\pi]}}{m+n} \right\} \\
+&amp; = 0 \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad  \square
+\end{split}
+\]</span> Note that this argument does not work if <span class="math inline">\(m=n\)</span>. When <span class="math inline">\(m=n\)</span>, the entire denominator is undefined. Even then, if <span class="math inline">\(m=n\)</span>, <span class="math display">\[
+\frac{2}{a}\int_{0}^{a} \sin^{2}\left( \frac{m\pi}{a}x \right) \, dx = \frac{1}{a}[x-\cos(x)\sin(x)]_{0}^{a}=1-\cos(a)\sin(a)
+\]</span> Which is not zero especially when <span class="math inline">\(\cos(a)\sin(a)\leq 1\)</span> most of the time. In fact, we can combine orthogonality and normalization into a single statement: <span class="math display">\[
+\int \psi_{m}(x)^{*}\psi_{n}(x) \, dx=\delta_{mn}
+\]</span> Where <span class="math inline">\(\delta_{mn}\)</span> is the Kronecker delta, defined by <span class="math display">\[
+\delta_{mn} = \begin{cases}
+0 &amp; m \neq n \\
+1 &amp; m = n
+\end{cases}
+\]</span> (Why it must be that the wavefunction orthogonality be complex conjugate multiplication?) We say that <span class="math inline">\(\{ \psi_{i} \}_{i\leq \infty}\)</span> is mutually orthonormal.</p>
+</blockquote>
+<ol start="4" type="1">
+<li>They are complete, in the sense that any other function, <span class="math inline">\(f(x)\)</span> can be expressed as a linear combination of them: <span class="math display">\[
+f(x)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)= \sqrt{ \frac{2}{a} }\sum^{\infty}_{n=1}c_{n}\sin{\left( \frac{n\pi}{a}x \right)}
+\]</span> This equation is nothing but <strong>Fourier series</strong> for <span class="math inline">\(f(x)\)</span>, and the fact that any function can be expanded in this way is called <strong>Dirichlet’s theorem</strong>. The coefficient <span class="math inline">\(c_{n}\)</span> can be evaluated for a given <span class="math inline">\(f(x)\)</span> by a method called <strong>Fourier’s trick</strong>. Multiply both side of the above equation by <span class="math inline">\(\psi_{m}(x)\)</span>, and integrate: <span class="math display">\[
+\int \psi^{*}_{m}(x)f(x) \, dx = \sum^{\infty}_{n=1}c_{n}\delta_{mn}=c_{m}
+\]</span> Notice how the Kronecker delta kills every term in the sum except the one for which <span class="math inline">\(n=m\)</span>. Hence, the <span class="math inline">\(n\)</span>th coefficient in the expansion of <span class="math inline">\(f(x)\)</span> is: <span class="math display">\[
+c_{n}=\int \psi_{n}(x)^{*}f(x) \, dx
+\]</span></li>
+</ol>
 
 
 <!-- -->
 
-</section>
 </section>
 </section>
 
@@ -1429,7 +1512,136 @@ H(x,p)=\frac{p^{2}}{2m}+V(x)
 <span id="cb1-388"><a href="#cb1-388" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb1-389"><a href="#cb1-389" aria-hidden="true" tabindex="-1"></a>\Psi(x,t)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)e^{-hR_{n}t/\hbar}</span>
 <span id="cb1-390"><a href="#cb1-390" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-391"><a href="#cb1-391" aria-hidden="true" tabindex="-1"></a>It so happens that every solution to the (time-dependent) Schrodinger equation can be written in this form - it is simply a matter of finding the right constants $c_{1},\dots c_{n},\dots$ for the application to fit the initial condition for specific problems. </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-391"><a href="#cb1-391" aria-hidden="true" tabindex="-1"></a>It so happens that every solution to the (time-dependent) Schrodinger equation can be written in this form - it is simply a matter of finding the right constants $c_{1},\dots c_{n},\dots$ for the application to fit the initial condition for specific problems. </span>
+<span id="cb1-392"><a href="#cb1-392" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-393"><a href="#cb1-393" aria-hidden="true" tabindex="-1"></a>___</span>
+<span id="cb1-394"><a href="#cb1-394" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-395"><a href="#cb1-395" aria-hidden="true" tabindex="-1"></a>Here's the generic problem of the first section. You're given a (time-independent) potential $V(x)$, and the starting wave function $\Psi(x,0)$. Your job is to find the wave function $\Psi(x,t)$ for and subsequent time $t$. </span>
+<span id="cb1-396"><a href="#cb1-396" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-397"><a href="#cb1-397" aria-hidden="true" tabindex="-1"></a>To do this, you must solve the time-dependent Schrodinger equation. How we can do this? The strategy is first to solve the time-independent Schrodinger equation, which is simpler, and can be solved using PDE to ODE separable method. This yields in general, an infinite set of solution, $<span class="sc">\{</span> \psi_{n}(x) <span class="sc">\}</span>$, each with its own associated energy, $<span class="sc">\{</span> E_{n} <span class="sc">\}</span>$. To fit $\Psi(x,0)$, you write down the general linear combination of these solution $$\Psi(x,0)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)$$</span>
+<span id="cb1-398"><a href="#cb1-398" aria-hidden="true" tabindex="-1"></a>You can always match the specified initial state by appropriate choice of the constant $<span class="sc">\{</span> c_{n} <span class="sc">\}</span>$. To construct $\Psi(x,t)$ you simply tack onto each term its characteristic time dependence, $\mathrm{\exp}(-iE_{n}t/\hbar)$: </span>
+<span id="cb1-399"><a href="#cb1-399" aria-hidden="true" tabindex="-1"></a>$$\Psi(x,t)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)e^{-iE_{n}t/\hbar}=\sum^{\infty}_{n=1}c_{n}\Psi_{n}(x,t)$$</span>
+<span id="cb1-400"><a href="#cb1-400" aria-hidden="true" tabindex="-1"></a>The separable solution themselves, $$\Psi_{n}(x,t)=\psi_{n}(x)e^{-iE_{n}t/\hbar}$$</span>
+<span id="cb1-401"><a href="#cb1-401" aria-hidden="true" tabindex="-1"></a>are stationary states, in the sense that all probability and expectation values are independent of time, but this property is not shared by the general solution, since the energy are different, for different stationary states, and the exponential do not cancel when you construct $\lvert \Psi \rvert^{2}$. </span>
+<span id="cb1-402"><a href="#cb1-402" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-403"><a href="#cb1-403" aria-hidden="true" tabindex="-1"></a>What is the representation of $<span class="sc">\{</span> c_{n} <span class="sc">\}</span>$ anyway? A competent measurement will always yield one of the "allowed" values, and $\lvert c_{n} \rvert^{2}$ is the probability that a measurement of the energy would return the value $E_{n}$. Of course, the sum of these probability should be 1: $$\sum^{\infty}_{n=1}\lvert c_{n} \rvert^{2}=1$$</span>
+<span id="cb1-404"><a href="#cb1-404" aria-hidden="true" tabindex="-1"></a>and so the expectation of value of the energy must be $$\left&lt; H \right&gt; = \sum^{\infty}_{n=1}\lvert c_{n} \rvert^{2} E_{n}$$</span>
+<span id="cb1-405"><a href="#cb1-405" aria-hidden="true" tabindex="-1"></a>Notice, finally, that because of the constants $<span class="sc">\{</span> c_{n} <span class="sc">\}</span>$ are independent of time, so too is the probability of getting a particular energy, and, a *fortiori*, the expectation value of $H$. These are the manifestation of **energy conservation** in quantum mechanics. </span>
+<span id="cb1-406"><a href="#cb1-406" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-407"><a href="#cb1-407" aria-hidden="true" tabindex="-1"></a>___</span>
+<span id="cb1-408"><a href="#cb1-408" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-409"><a href="#cb1-409" aria-hidden="true" tabindex="-1"></a><span class="fu">## Stationary systems - examples</span></span>
+<span id="cb1-410"><a href="#cb1-410" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-411"><a href="#cb1-411" aria-hidden="true" tabindex="-1"></a>For now, let us try separable solutions to a few test cases, should it be?</span>
+<span id="cb1-412"><a href="#cb1-412" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-413"><a href="#cb1-413" aria-hidden="true" tabindex="-1"></a><span class="fu">### Infinite potential well</span></span>
+<span id="cb1-414"><a href="#cb1-414" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-415"><a href="#cb1-415" aria-hidden="true" tabindex="-1"></a>Suppose that the potential $V(x)$ has the form:</span>
+<span id="cb1-416"><a href="#cb1-416" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-417"><a href="#cb1-417" aria-hidden="true" tabindex="-1"></a>V(x)=\begin{cases}</span>
+<span id="cb1-418"><a href="#cb1-418" aria-hidden="true" tabindex="-1"></a>0 &amp; 0 \leq x \leq a <span class="sc">\\</span></span>
+<span id="cb1-419"><a href="#cb1-419" aria-hidden="true" tabindex="-1"></a>\infty &amp; \text{otherwise}</span>
+<span id="cb1-420"><a href="#cb1-420" aria-hidden="true" tabindex="-1"></a>\end{cases}</span>
+<span id="cb1-421"><a href="#cb1-421" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-422"><a href="#cb1-422" aria-hidden="true" tabindex="-1"></a>for an infinite wall. A particle in this potential is completely free, except at the two ends where an infinite force prevents it from escaping. A classical example would be a cat on a frictionless horizontal air track, with perfectly elastic bumpers. Outside of this well, $\psi(x)=0$. Inside the well, where $V=0$, the time-independent Schrodinger equation reads</span>
+<span id="cb1-423"><a href="#cb1-423" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-424"><a href="#cb1-424" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-425"><a href="#cb1-425" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>\frac{\hbar}{2m} \frac{d^{2}\psi}{dx^{2}}=E\psi</span>
+<span id="cb1-426"><a href="#cb1-426" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-427"><a href="#cb1-427" aria-hidden="true" tabindex="-1"></a>or </span>
+<span id="cb1-428"><a href="#cb1-428" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-429"><a href="#cb1-429" aria-hidden="true" tabindex="-1"></a>\frac{d^{2}\psi}{dx^{2}}=-k^{2}\psi</span>
+<span id="cb1-430"><a href="#cb1-430" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-431"><a href="#cb1-431" aria-hidden="true" tabindex="-1"></a> where we have</span>
+<span id="cb1-432"><a href="#cb1-432" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-433"><a href="#cb1-433" aria-hidden="true" tabindex="-1"></a>k=\frac{\sqrt{ 2mE }}{\hbar}</span>
+<span id="cb1-434"><a href="#cb1-434" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-435"><a href="#cb1-435" aria-hidden="true" tabindex="-1"></a>The equation above is the classical harmonic oscillator equation, of which the general solution is </span>
+<span id="cb1-436"><a href="#cb1-436" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-437"><a href="#cb1-437" aria-hidden="true" tabindex="-1"></a>\psi(x)=A \sin{(kx)}+B \cos{(kx)}</span>
+<span id="cb1-438"><a href="#cb1-438" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-439"><a href="#cb1-439" aria-hidden="true" tabindex="-1"></a>where $A$ and $B$ are arbitrary constants. Typically, these constants are fixed by the **boundary constant**. Ordinarily, both $\psi$ and $d\psi/dx$ are continuous, but where the potential goes to infinity, only the first of these applies. Continuity of $\psi(x)$ requires that: </span>
+<span id="cb1-440"><a href="#cb1-440" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-441"><a href="#cb1-441" aria-hidden="true" tabindex="-1"></a>\psi(0)=\psi(a)=0</span>
+<span id="cb1-442"><a href="#cb1-442" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-443"><a href="#cb1-443" aria-hidden="true" tabindex="-1"></a>so $B=0$, and hence: </span>
+<span id="cb1-444"><a href="#cb1-444" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-445"><a href="#cb1-445" aria-hidden="true" tabindex="-1"></a>\psi(x)=A\sin{(kx)}</span>
+<span id="cb1-446"><a href="#cb1-446" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-447"><a href="#cb1-447" aria-hidden="true" tabindex="-1"></a>Then $\psi(a)=A\sin{(ka)}$, so either $A=0$ or else $\sin{(ka)}=0$, which means that </span>
+<span id="cb1-448"><a href="#cb1-448" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-449"><a href="#cb1-449" aria-hidden="true" tabindex="-1"></a>ka=0, \quad \pm \pi, \pm 2\pi ,\dots</span>
+<span id="cb1-450"><a href="#cb1-450" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-451"><a href="#cb1-451" aria-hidden="true" tabindex="-1"></a>But $k=0$ is no good, of which then we would want to have the equation to be: </span>
+<span id="cb1-452"><a href="#cb1-452" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-453"><a href="#cb1-453" aria-hidden="true" tabindex="-1"></a>k_{n}=\frac{n\pi}{a}, n\in \mathbb{N}</span>
+<span id="cb1-454"><a href="#cb1-454" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-455"><a href="#cb1-455" aria-hidden="true" tabindex="-1"></a>Curiously, the boundary condition at $x=a$ does not determine the constant $A$, but rather the constant $k$, and hence the possible values of $E$: </span>
+<span id="cb1-456"><a href="#cb1-456" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-457"><a href="#cb1-457" aria-hidden="true" tabindex="-1"></a>E_{n}=\frac{\hbar^{2}k_{n}^{2}}{2m}=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}}</span>
+<span id="cb1-458"><a href="#cb1-458" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-459"><a href="#cb1-459" aria-hidden="true" tabindex="-1"></a>In radical contrast to the classical case, a quantum particle in the infinite square well cannot just have any old energy, it has to be one of these allowed values. To find $A$, we normalize $\psi$: </span>
+<span id="cb1-460"><a href="#cb1-460" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-461"><a href="#cb1-461" aria-hidden="true" tabindex="-1"></a>\int^{a}_{0} \lvert A \rvert^{2} \sin^{2}{(kx)} \, dx =\lvert A \rvert ^{2} \frac{a}{2} =1</span>
+<span id="cb1-462"><a href="#cb1-462" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-463"><a href="#cb1-463" aria-hidden="true" tabindex="-1"></a>so </span>
+<span id="cb1-464"><a href="#cb1-464" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-465"><a href="#cb1-465" aria-hidden="true" tabindex="-1"></a>\lvert A \rvert ^{2}=\frac{2}{a}</span>
+<span id="cb1-466"><a href="#cb1-466" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-467"><a href="#cb1-467" aria-hidden="true" tabindex="-1"></a>This only determines the magnitude of $A$, but it is simplest to pick the positive real root. Inside the well, then, the solution are </span>
+<span id="cb1-468"><a href="#cb1-468" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-469"><a href="#cb1-469" aria-hidden="true" tabindex="-1"></a>\psi_{n}(x)=\sqrt{ \frac{2}{a} }\sin{\left( \frac{n\pi}{a}x \right)}</span>
+<span id="cb1-470"><a href="#cb1-470" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-471"><a href="#cb1-471" aria-hidden="true" tabindex="-1"></a>As promised, the time-independent Schrodinger equation has delivered an infinite set of solutions (one for each positive integer $n$). $\psi_{1}$, the lowest energy solution, is called the **ground** state. The others whose energy increase in proportion to $n^{2}$ are called excited states. </span>
+<span id="cb1-472"><a href="#cb1-472" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-473"><a href="#cb1-473" aria-hidden="true" tabindex="-1"></a>As a collection, the function $\psi_{n}(x)$ have some interesting and important properties: </span>
+<span id="cb1-474"><a href="#cb1-474" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-475"><a href="#cb1-475" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>They are alternatively **even** and **odd**, with respect to the center of the well. $\psi_{1}$ is even, $\psi_{2}$ is odd, and so on. </span>
+<span id="cb1-476"><a href="#cb1-476" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>As you go up in energy, each successive state has one more node (zero-crossing): $\psi_{1}$ has none, $\psi_{2}$ has one, $\psi_{3}$ has two, and so on. </span>
+<span id="cb1-477"><a href="#cb1-477" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>They are mutually orthogonal, in the sense that $$\int  \psi_{m}(x)^{*} \psi_{n}(x) \, dx = 0 \quad (m \neq n) $$</span>
+<span id="cb1-478"><a href="#cb1-478" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-479"><a href="#cb1-479" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Proof:**</span></span>
+<span id="cb1-480"><a href="#cb1-480" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span></span>
+<span id="cb1-481"><a href="#cb1-481" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; We have</span></span>
+<span id="cb1-482"><a href="#cb1-482" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; $$</span></span>
+<span id="cb1-483"><a href="#cb1-483" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; \begin{split}</span></span>
+<span id="cb1-484"><a href="#cb1-484" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; \int \psi_{m}(x)^{*}\psi_{n}(x) \, dx &amp; = \frac{2}{a} \int^{a}_{0} \sin{\left( \frac{m\pi}{a} x \right)} \sin{\left( \frac{n\pi}{a} x \right)}  \, dx  </span><span class="sc">\\</span></span>
+<span id="cb1-485"><a href="#cb1-485" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; &amp; = \frac{1}{a} \int^{a}_{0} \left</span><span class="co">[</span><span class="ot"> \cos{\left( \frac{m-n}{a}\pi x \right)} -\cos{\left( \frac{m+n}{a}\pi x \right)}\right</span><span class="co">]</span><span class="at">\, dx </span><span class="sc">\\</span></span>
+<span id="cb1-486"><a href="#cb1-486" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; &amp; = \left</span><span class="sc">\{</span><span class="at">  \frac{1}{(m-n)\pi} \sin{\left( \frac{m-n}{a}\pi x \right)}-\frac{1}{(m+n)\pi} \sin{\left( \frac{m+n}{a}\pi x \right)}  \right</span><span class="sc">\}</span><span class="at">_{0}^{a}</span><span class="sc">\\</span></span>
+<span id="cb1-487"><a href="#cb1-487" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; &amp; = \frac{1}{\pi} \left</span><span class="sc">\{</span><span class="at">  \frac{\sin{</span><span class="co">[</span><span class="ot">(m-n)\pi</span><span class="co">]</span><span class="at">}}{m-n} - \frac{\sin{</span><span class="co">[</span><span class="ot">(m+n)\pi</span><span class="co">]</span><span class="at">}}{m+n} \right</span><span class="sc">\}</span><span class="at"> </span><span class="sc">\\</span></span>
+<span id="cb1-488"><a href="#cb1-488" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; &amp; = 0 \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad  \square</span></span>
+<span id="cb1-489"><a href="#cb1-489" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; \end{split}</span></span>
+<span id="cb1-490"><a href="#cb1-490" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; $$</span></span>
+<span id="cb1-491"><a href="#cb1-491" aria-hidden="true" tabindex="-1"></a><span class="at">Note that this argument does not work if $m=n$. When $m=n$, the entire denominator is undefined. Even then, if $m=n$, </span></span>
+<span id="cb1-492"><a href="#cb1-492" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
+<span id="cb1-493"><a href="#cb1-493" aria-hidden="true" tabindex="-1"></a><span class="at">\frac{2}{a}\int_{0}^{a} \sin^{2}\left( \frac{m\pi}{a}x \right) \, dx = \frac{1}{a}[x-\cos(x)\sin(x)]_{0}^{a}=1-\cos(a)\sin(a)</span></span>
+<span id="cb1-494"><a href="#cb1-494" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
+<span id="cb1-495"><a href="#cb1-495" aria-hidden="true" tabindex="-1"></a><span class="at">Which is not zero especially when $\cos(a)\sin(a)\leq 1$ most of the time. In fact, we can combine orthogonality and normalization into a single statement: </span></span>
+<span id="cb1-496"><a href="#cb1-496" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
+<span id="cb1-497"><a href="#cb1-497" aria-hidden="true" tabindex="-1"></a><span class="at">\int \psi_{m}(x)^{*}\psi_{n}(x) \, dx=\delta_{mn} </span></span>
+<span id="cb1-498"><a href="#cb1-498" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
+<span id="cb1-499"><a href="#cb1-499" aria-hidden="true" tabindex="-1"></a><span class="at">Where $\delta_{mn}$ is the Kronecker delta, defined by</span></span>
+<span id="cb1-500"><a href="#cb1-500" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
+<span id="cb1-501"><a href="#cb1-501" aria-hidden="true" tabindex="-1"></a><span class="at">\delta_{mn} = \begin{cases}</span></span>
+<span id="cb1-502"><a href="#cb1-502" aria-hidden="true" tabindex="-1"></a><span class="at">0 &amp; m \neq n </span><span class="sc">\\</span></span>
+<span id="cb1-503"><a href="#cb1-503" aria-hidden="true" tabindex="-1"></a><span class="at">1 &amp; m = n </span></span>
+<span id="cb1-504"><a href="#cb1-504" aria-hidden="true" tabindex="-1"></a><span class="at">\end{cases}</span></span>
+<span id="cb1-505"><a href="#cb1-505" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
+<span id="cb1-506"><a href="#cb1-506" aria-hidden="true" tabindex="-1"></a><span class="at">(Why it must be that the wavefunction orthogonality be complex conjugate multiplication?) We say that $</span><span class="sc">\{</span><span class="at"> \psi_{i} \}_{i\leq \infty}$ is mutually orthonormal. </span></span>
+<span id="cb1-507"><a href="#cb1-507" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-508"><a href="#cb1-508" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>They are complete, in the sense that any other function, $f(x)$ can be expressed as a linear combination of them: </span>
+<span id="cb1-509"><a href="#cb1-509" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-510"><a href="#cb1-510" aria-hidden="true" tabindex="-1"></a>f(x)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)= \sqrt{ \frac{2}{a} }\sum^{\infty}_{n=1}c_{n}\sin{\left( \frac{n\pi}{a}x \right)}</span>
+<span id="cb1-511"><a href="#cb1-511" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-512"><a href="#cb1-512" aria-hidden="true" tabindex="-1"></a>This equation is nothing but **Fourier series** for $f(x)$, and the fact that any function can be expanded in this way is called **Dirichlet's theorem**. </span>
+<span id="cb1-513"><a href="#cb1-513" aria-hidden="true" tabindex="-1"></a>The coefficient $c_{n}$ can be evaluated for a given $f(x)$ by a method called **Fourier's trick**. Multiply both side of the above equation by $\psi_{m}(x)$, and integrate: </span>
+<span id="cb1-514"><a href="#cb1-514" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-515"><a href="#cb1-515" aria-hidden="true" tabindex="-1"></a>\int \psi^{*}_{m}(x)f(x) \, dx = \sum^{\infty}_{n=1}c_{n}\delta_{mn}=c_{m}</span>
+<span id="cb1-516"><a href="#cb1-516" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-517"><a href="#cb1-517" aria-hidden="true" tabindex="-1"></a>Notice how the Kronecker delta kills every term in the sum except the one for which $n=m$. Hence, the $n$th coefficient in the expansion of $f(x)$ is: </span>
+<span id="cb1-518"><a href="#cb1-518" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-519"><a href="#cb1-519" aria-hidden="true" tabindex="-1"></a>c_{n}=\int \psi_{n}(x)^{*}f(x) \, dx </span>
+<span id="cb1-520"><a href="#cb1-520" aria-hidden="true" tabindex="-1"></a>$$</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
