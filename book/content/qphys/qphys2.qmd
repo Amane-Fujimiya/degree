@@ -517,13 +517,13 @@ $$
 c_{n}=\int \psi_{n}(x)^{*}f(x) \, dx 
 $$
 
-### Finite potential well
+### Finite step potential
 
 The case of infinite well posits the inexistence of the wavefunction outside the permitted region, i.e. of where $V(x)=\infty$. However, this is not the usual case in realistic setting. Thus, in typical system, you would often see the finite square well instead. Let us continue on this part. Suppose the potential region, denoted $V(x)$, is now as 
 $$
 V(x) = 
 \begin{cases}
-    V_0 & x \leq 0 \\
+    V_0 & x \geq 0 \\
     0 & x < 0
 \end{cases}
 $$
@@ -552,12 +552,161 @@ this is essentially a homogeneous second-order differential equation, and thus c
 $$
 \psi_{I} = \exp{(ik_0 x)} + A\exp{(-ik_0 x)}
 $$
-The second case in region 2, however, is rather difficult. The energy of the system can be considered as two, one as $E>V_0$ and $E<V_0$. For the first case, we can change the constant into 
+You may ask with the question on how there is no constant on the left term. The problem is of the inconsistent interpretation often seen in the system itself. In this case, the finite square well is treated as scattering problem. Within such, physical situation or **physical assumption** in the entire setup is that the particle *incident from the left*. Thus, the right-moving direction is $-ik_0 x$, for $ik_0 x$ moving from the left, The problem that resides here is that how do we interpret the two terms of the solution in this scattering system. Note that per usual intuition, $\psi$ is treated as the configurational probabilistic-based information carrier of the system. Hence, it has **probability current**:
+
 $$
-(k_{0}')^{2} = \frac{2m}{\hbar^2}(E-V_0) , \quad k_{0}' = \sqrt{\frac{2m}{\hbar^2}(E-V_0)}
+j = \frac{\hbar}{m} \mathrm{Im}(\psi^* \partial_{x}\psi)
+$$
+thus, we can treat the right-moving term as the reflected amplitude, and the left-moving term is the incoming flux. Note that we fix this interpretation. In effect, if now we ask the question of "the particle moves from $(II)$ to $(I)$?" i.e. from the potential to the free-range instead, the problem would be different immediately. The constant $(1,A)$ we see in the result of the wavefunction solution of region 1 is then because of the probabiity current ratio, $R$, calculated as 
+$$
+R = \frac{\text{reflected current}}{\text{incident current}} = \frac{||\vec{j}_{rf}||}{||\vec{j}_{ic}||}
+$$
+If you keep both constants, then we have 
+$$
+R = \frac{|D|^2}{|C|^2}, \quad \psi = C\exp{(ikx)} + D\exp{(-ikx)}
+$$
+Any given $\lambda\psi$ will not change $R$. Thus, we can say in a sense, it is **gauge invariant** (quite a stretch). And thus we simply can do with $(1,A)$. The second case in region 2, however, is rather difficult. The energy of the system can be considered as two, one as $E>V_0$ and $E<V_0$, even though expression in general can be taken with the factor $2m(E-V)$. For the first case, we can change the constant into 
+$$
+(k_{1})^{2} = \frac{2m}{\hbar^2}(E-V_0) , \quad k_{1} = \sqrt{\frac{2m}{\hbar^2}(E-V_0)}
 $$
 From this, the solution that might be taken can be considered as: 
 $$
 \psi_{II} = B\exp{(ik_{1}x)} + C\exp{(-ik_{1}x)}
 $$
-But we quite haven't done here yet. 
+But we quite haven't done here yet. We can indeed find the constant. or rather remove some on own will. Let us start with the first case, for $E\gg V$. In this case, then in the second region, the wave is considered to move from left that hits the barrier, thus for $x>0$ we do not expect to have a wave travelling to the left, and thus can set $C=0$. The solution, thus, $\psi_{II}=B\exp{(ik_1 x)}$. Thus, we are left with $A$ and $B$ constants. How we solve it depends on how we treat the physical system and thus the system of equation, old school way. That said, let us try this. We have $A,B,C$ instead, so we do not presume $(1,A)$ too soon. The system of equations in both regions will be: 
+$$
+\psi(x)=\begin{cases}
+Ae^{ik_{0}x}+Be^{-ik_{0}x} \\
+Ce^{ik_{1}x}
+\end{cases}
+$$
+One of them will determine the overall normalization of the wave function, while the other two can be determined imposing the continuity of the wavefunction and its derivative at the origin, i.e. 
+$$
+\lim_{ x \to 0^{-} } \psi(x) = \lim_{ x \to 0^{+} } \psi(x), \quad \lim_{ x \to 0^{-} } \psi'(x) = \lim_{ x \to 0^{+} } \psi'(x)  
+$$
+This basically means that we have 
+$$
+\psi(0^{-})=\psi(0^{+})\implies A+B=C
+$$
+For the derivative, we compute them to be: 
+$$
+\psi'(x) = 
+\begin{cases}
+ik_{0}Ae^{ik_{0}x} - ik_{0}Be^{-ik_{0}x}  & x < 0 \\
+ik_{1}Ce^{ik_{1}x} & x > 0
+\end{cases}
+$$
+where at $x=0$, we have $ik_0 (A-B)= ik_1 C$, or 
+$$
+k_0 (A-B) = k_1 C\quad (1)
+$$
+The linear system can then be solved simply by setting $C=A+B$, plug it into the equation $(1)$, then, 
+$$
+\begin{split}
+    k_0 (A-B) &= k_1 (A+B) \\
+\end{split}
+$$
+which leads to
+$$
+\begin{split}
+    k_0 (A-B) &= k_1 (A+B) \\
+    k_{0}A-k_{0}B&=k_{1}A+k_{1}B \\
+    (k_{0}-k_{1})A & = (k_{0}+k_{1}) B 
+\end{split}
+$$
+Thus, we gain the final expression for $B$ as 
+$$
+B = \frac{k_{0}-k_{1}}{k_{0}+k_{1}}A
+$$
+and for $C$, evidently, 
+$$
+C = \frac{2k_{0}}{k_{0}+k_{1}}A
+$$
+Now, we have said about solving all constants. But unfortunately, we cannot do that for $A$. One might ask, why? The reason is rather simple but important to note, and does not come off as much of the physical realization itself. Consider the system of equations. They are, in certain form, homogeneous of the constants, and is a rank-2 linear system in a 3-dimensional space of solutions. That means the solution lives in a line, of infinitely many applicable solutions depends on what you parameterize. Indeed, one can flip the script and take $B$ as the free variable instead, so is for $C$. The equation itself carries *no meaningful physics*, until such physic is provoked. For simplicity’s sake, it is often set $A=1$, as well to carry physical normalization solution meaning. 
+
+___
+
+Now, let us return to the probability current density briefly for a while. Formally, we need to ground the concept of the *current* as is. For information, might as well see [here](https://www.asc.ohio-state.edu/jayaprakash.1/631/current10.pdf). The product of the wavefunction and its complex conjugate, is the probability density for the position of a particle in *one* dimension, i.e., $|\Psi(x,t)|^2\:dx$, and subsequently 3D cubic density for $|\Psi(x,y,z,t)|^2\:dxdydz$. It yields the probability of finding a particle described by the wavefunction, in an infinitesimal element $d(q)$ of the coordinate packet at time $t$. Separable solution removes the time axis, but still. More specifically, this is the probability that when measurements of the position are made on an ensemble of independent, identically prepared particles each of which is described by the wavefunction $\Psi$, the result lies between $x$ and $x+dx$, and so on. 
+
+The idea of **current** is that when something is conserved, for example, charge, then the change in the amount of charge in a spatial region in some interval of time is equal to the amount of charge that leaves or enters the region. They cannot disappear especially since you enforce conservatism. In electrodynamics and fluid dynamics, such is called the *continuity equation* as analogue for conservation law, and is usually stated as
+$$
+\frac{\partial \lambda(x,t)}{\partial t} + \frac{\partial j(x,t)}{\partial x} = 0
+$$
+for current $j(x,t)$, the density region $\lambda(x,t)$ all of which must add up to zero. This is not mandatory, but *mandatory* in the sense of conservative law that you agree on contract. The same applies in quantum mechanics case. While the derivation is long and tedious, the probability current formulation is expressed as
+$$
+j(x,t) = \frac{\hbar}{2im} \left( \psi^{*} \nabla_{q}\psi - \psi \nabla_{q}\psi^* \right) = \left( \psi^{*} \frac{\partial}{\partial x} \psi - \psi \frac{\partial}{\partial x}\psi^* \right)
+$$
+The above equation enables us to derive the result that when a wave function is normalized at one instant it remains normalized. Using such calculation, one can then turn out to calculate the current on reflection, the $R$-reflection ratio, and $T$-transmission ratio. For a plane wave, the probability current is calculated as 
+$$
+j = \frac{\hbar k}{m}|A|^2, \quad \psi = Ae^{ikx-i\omega t}
+$$
+Using the same formulation to calculate the incident, reflected and transmitted current, we gain: 
+$$
+j_{in} = \frac{\hbar k_0}{m}|A|^2, \quad j_{rf} = -\frac{\hbar k_0}{m} |B|^{2} , \quad j_{trm} = \frac{\hbar k_{1}}{m} |C|^2
+$$
+Since from the definition, we have 
+$$
+R = \frac{|j_{rf}|}{j_{in}} = \left| \frac{B}{A} \right|^2, \quad T = \frac{j_{trm}}{j_{in}} = \frac{k_1}{k_0}\left| \frac{C}{A} \right|^2
+$$
+the two ratios returns by substitutions as 
+$$
+R = \left(\frac{k_0 - k_1}{k_0+k_1}\right)^2, \quad T = \frac{4k_0 k_1}{(k_0 + k_1)^2}
+$$
+The conservation law of $R+T=1$ is left there for self-derivation, and indeed equals to what is desired. 
+
+___
+
+The second case is for where $E<V(x)$. In classical mechanics, this situation corresponds to an incident particle that does not have enough kinetic energy to get past the potential barrier, and therefore is reflected at $x=0$. Here, the picture is rather simple. Quantum mechanically, the Schrodinger equation and the wavefunction will be resolved by solving in the $x>0$ region, as 
+$$
+\left(\frac{d^2}{dx^2}- k_{2}^{2}\right)\psi_{II}(x) = 0
+$$
+for $k_{2}^{2}= 2m(V_{0}-E)/\hbar^{2}$. This equation has the solution of 
+$$
+\psi_{II}(x) = C e^{k_2 x} + D e^{-k_2 x}.
+$$
+Since the region $x>0$ extends to $+\infty$, the term $e^{k_2 x}$ diverges as $x \to +\infty$ and is therefore not physically admissible. We must set
+$$
+C = 0,
+$$
+so that the wavefunction in region II is
+$$
+\psi_{II}(x) = D e^{-k_2 x}, \qquad x>0.
+$$
+In the region $x<0$, where $V(x)=0$, the Schrödinger equation admits oscillatory solutions. The general stationary solution is
+$$
+\psi_I(x) = A e^{ik_0 x} + B e^{-ik_0 x},
+$$
+with
+$$
+k_0 = \sqrt{\frac{2mE}{\hbar^2}}.
+$$
+The coefficients $A$, $B$, and $D$ are determined (up to an overall scale) by imposing continuity of the wavefunction and its first derivative at $x=0$:
+$$
+\psi_I(0) = \psi_{II}(0), \qquad \psi_I'(0) = \psi_{II}'(0).
+$$
+These conditions give us 
+$$
+A + B = D, \quad ik_0(A - B) = -k_2 D.
+$$
+
+Solving for the ratio of amplitudes, we find
+$$
+\frac{B}{A} = \frac{k_0 - i k_2}{k_0 + i k_2}.
+$$
+The reflection coefficient $R$ is defined as the ratio of reflected probability current to incident probability current. Since both waves are in the same region and have the same wave number $k_0$, this reduces to
+$$
+R = \left|\frac{B}{A}\right|^2
+= \left|\frac{k_0 - i k_2}{k_0 + i k_2}\right|^2
+= 1.
+$$
+
+Thus, for $E < V_0$, the particle is totally reflected. However, the wavefunction does not vanish in the classically forbidden region $x>0$, but instead decays exponentially. The characteristic decay length,
+$$
+\ell = \frac{1}{k_2} = \frac{\hbar}{\sqrt{2m(V_0 - E)}},
+$$
+is known as the penetration depth and has no classical analogue. However, we note that it is fully interpretative and probabilistic picture, instead of epistemic identification in quantum cases. 
+
+
+
+
+

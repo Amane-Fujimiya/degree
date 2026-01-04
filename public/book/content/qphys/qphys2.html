@@ -297,6 +297,7 @@ window.Quarto = {
   <li><a href="#stationary-systems---examples" id="toc-stationary-systems---examples" class="nav-link" data-scroll-target="#stationary-systems---examples"><span class="header-section-number">8.9</span> Stationary systems - examples</a>
   <ul class="collapse">
   <li><a href="#infinite-potential-well" id="toc-infinite-potential-well" class="nav-link" data-scroll-target="#infinite-potential-well"><span class="header-section-number">8.9.1</span> Infinite potential well</a></li>
+  <li><a href="#finite-step-potential" id="toc-finite-step-potential" class="nav-link" data-scroll-target="#finite-step-potential"><span class="header-section-number">8.9.2</span> Finite step potential</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/edit/main/book/book/content/qphys/qphys2.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/blob/main/book/book/content/qphys/qphys2.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
@@ -575,7 +576,6 @@ H(x,p)=\frac{p^{2}}{2m}+V(x)
 <p>Here’s the generic problem of the first section. You’re given a (time-independent) potential <span class="math inline">\(V(x)\)</span>, and the starting wave function <span class="math inline">\(\Psi(x,0)\)</span>. Your job is to find the wave function <span class="math inline">\(\Psi(x,t)\)</span> for and subsequent time <span class="math inline">\(t\)</span>.</p>
 <p>To do this, you must solve the time-dependent Schrodinger equation. How we can do this? The strategy is first to solve the time-independent Schrodinger equation, which is simpler, and can be solved using PDE to ODE separable method. This yields in general, an infinite set of solution, <span class="math inline">\(\{ \psi_{n}(x) \}\)</span>, each with its own associated energy, <span class="math inline">\(\{ E_{n} \}\)</span>. To fit <span class="math inline">\(\Psi(x,0)\)</span>, you write down the general linear combination of these solution <span class="math display">\[\Psi(x,0)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)\]</span> You can always match the specified initial state by appropriate choice of the constant <span class="math inline">\(\{ c_{n} \}\)</span>. To construct <span class="math inline">\(\Psi(x,t)\)</span> you simply tack onto each term its characteristic time dependence, <span class="math inline">\(\mathrm{\exp}(-iE_{n}t/\hbar)\)</span>: <span class="math display">\[\Psi(x,t)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)e^{-iE_{n}t/\hbar}=\sum^{\infty}_{n=1}c_{n}\Psi_{n}(x,t)\]</span> The separable solution themselves, <span class="math display">\[\Psi_{n}(x,t)=\psi_{n}(x)e^{-iE_{n}t/\hbar}\]</span> are stationary states, in the sense that all probability and expectation values are independent of time, but this property is not shared by the general solution, since the energy are different, for different stationary states, and the exponential do not cancel when you construct <span class="math inline">\(\lvert \Psi \rvert^{2}\)</span>.</p>
 <p>What is the representation of <span class="math inline">\(\{ c_{n} \}\)</span> anyway? A competent measurement will always yield one of the “allowed” values, and <span class="math inline">\(\lvert c_{n} \rvert^{2}\)</span> is the probability that a measurement of the energy would return the value <span class="math inline">\(E_{n}\)</span>. Of course, the sum of these probability should be 1: <span class="math display">\[\sum^{\infty}_{n=1}\lvert c_{n} \rvert^{2}=1\]</span> and so the expectation of value of the energy must be <span class="math display">\[\left&lt; H \right&gt; = \sum^{\infty}_{n=1}\lvert c_{n} \rvert^{2} E_{n}\]</span> Notice, finally, that because of the constants <span class="math inline">\(\{ c_{n} \}\)</span> are independent of time, so too is the probability of getting a particular energy, and, a <em>fortiori</em>, the expectation value of <span class="math inline">\(H\)</span>. These are the manifestation of <strong>energy conservation</strong> in quantum mechanics.</p>
-<hr>
 </section>
 </section>
 </section>
@@ -651,6 +651,116 @@ f(x)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)= \sqrt{ \frac{2}{a} }\sum^{\infty}_{n=1
 c_{n}=\int \psi_{n}(x)^{*}f(x) \, dx
 \]</span></li>
 </ol>
+</section>
+<section id="finite-step-potential" class="level3" data-number="8.9.2">
+<h3 data-number="8.9.2" class="anchored" data-anchor-id="finite-step-potential"><span class="header-section-number">8.9.2</span> Finite step potential</h3>
+<p>The case of infinite well posits the inexistence of the wavefunction outside the permitted region, i.e.&nbsp;of where <span class="math inline">\(V(x)=\infty\)</span>. However, this is not the usual case in realistic setting. Thus, in typical system, you would often see the finite square well instead. Let us continue on this part. Suppose the potential region, denoted <span class="math inline">\(V(x)\)</span>, is now as <span class="math display">\[
+V(x) =
+\begin{cases}
+    V_0 &amp; x \geq 0 \\
+    0 &amp; x &lt; 0
+\end{cases}
+\]</span> thus creating a two-region structures, for region <span class="math inline">\((I)\)</span> permitted of the wavefunction, and the second region <span class="math inline">\((II)\)</span> blocking it. Thus, the Hamiltonian in this case is expressed as <span class="math display">\[
+\hat{H} = - \frac{\hbar^2}{2m} \frac{d^2}{dx^2}+ \hat{V}
+\]</span> in the operator form. Since it is the stationary state, we have the Schrodinger equation as <span class="math display">\[
+\left( - \frac{\hbar^2}{2m} \frac{d^2}{dx^2}+ \hat{V} \right)\psi = E\psi
+\]</span> The potential well can be solved, by then, for two cases of two regions, i.e.&nbsp;in <span class="math display">\[
+-\frac{\hbar}{2m} \frac{d^{2}}{dx^{2}} \psi_{I} = E\psi_{I}, \quad \left( -\frac{\hbar}{2m} \frac{d^{2}}{dx^{2}}+V_{0} \right)\psi_{II} = E\psi_{II}
+\]</span> respectively. Solving the first case is simple, since it gives you the equation, for <span class="math inline">\(k_0 = \sqrt{2mE/\hbar^2}\)</span> as followed: <span class="math display">\[
+\begin{split}
+-\frac{\hbar}{2m} \frac{d^{2}}{dx^{2}} \psi_{I} &amp;= E\psi_{I} \\
+\frac{d^{2}}{dx^{2}} \psi_{I} &amp; = -\frac{2mE}{\hbar^{2}}\psi_{I} \\
+\frac{d^{2}}{dx^{2}} \psi_{I} + k_{0}^{2}\psi_{I} &amp; = 0 \\
+\psi_{I}'' + k^{2}_{0} \psi_{I} &amp;= 0
+\end{split}
+\]</span> this is essentially a homogeneous second-order differential equation, and thus can be solved to give the form: <span class="math display">\[
+\psi_{I} = \exp{(ik_0 x)} + A\exp{(-ik_0 x)}
+\]</span> You may ask with the question on how there is no constant on the left term. The problem is of the inconsistent interpretation often seen in the system itself. In this case, the finite square well is treated as scattering problem. Within such, physical situation or <strong>physical assumption</strong> in the entire setup is that the particle <em>incident from the left</em>. Thus, the right-moving direction is <span class="math inline">\(-ik_0 x\)</span>, for <span class="math inline">\(ik_0 x\)</span> moving from the left, The problem that resides here is that how do we interpret the two terms of the solution in this scattering system. Note that per usual intuition, <span class="math inline">\(\psi\)</span> is treated as the configurational probabilistic-based information carrier of the system. Hence, it has <strong>probability current</strong>:</p>
+<p><span class="math display">\[
+j = \frac{\hbar}{m} \mathrm{Im}(\psi^* \partial_{x}\psi)
+\]</span> thus, we can treat the right-moving term as the reflected amplitude, and the left-moving term is the incoming flux. Note that we fix this interpretation. In effect, if now we ask the question of “the particle moves from <span class="math inline">\((II)\)</span> to <span class="math inline">\((I)\)</span>?” i.e.&nbsp;from the potential to the free-range instead, the problem would be different immediately. The constant <span class="math inline">\((1,A)\)</span> we see in the result of the wavefunction solution of region 1 is then because of the probabiity current ratio, <span class="math inline">\(R\)</span>, calculated as <span class="math display">\[
+R = \frac{\text{reflected current}}{\text{incident current}} = \frac{||\vec{j}_{rf}||}{||\vec{j}_{ic}||}
+\]</span> If you keep both constants, then we have <span class="math display">\[
+R = \frac{|D|^2}{|C|^2}, \quad \psi = C\exp{(ikx)} + D\exp{(-ikx)}
+\]</span> Any given <span class="math inline">\(\lambda\psi\)</span> will not change <span class="math inline">\(R\)</span>. Thus, we can say in a sense, it is <strong>gauge invariant</strong> (quite a stretch). And thus we simply can do with <span class="math inline">\((1,A)\)</span>. The second case in region 2, however, is rather difficult. The energy of the system can be considered as two, one as <span class="math inline">\(E&gt;V_0\)</span> and <span class="math inline">\(E&lt;V_0\)</span>, even though expression in general can be taken with the factor <span class="math inline">\(2m(E-V)\)</span>. For the first case, we can change the constant into <span class="math display">\[
+(k_{1})^{2} = \frac{2m}{\hbar^2}(E-V_0) , \quad k_{1} = \sqrt{\frac{2m}{\hbar^2}(E-V_0)}
+\]</span> From this, the solution that might be taken can be considered as: <span class="math display">\[
+\psi_{II} = B\exp{(ik_{1}x)} + C\exp{(-ik_{1}x)}
+\]</span> But we quite haven’t done here yet. We can indeed find the constant. or rather remove some on own will. Let us start with the first case, for <span class="math inline">\(E\gg V\)</span>. In this case, then in the second region, the wave is considered to move from left that hits the barrier, thus for <span class="math inline">\(x&gt;0\)</span> we do not expect to have a wave travelling to the left, and thus can set <span class="math inline">\(C=0\)</span>. The solution, thus, <span class="math inline">\(\psi_{II}=B\exp{(ik_1 x)}\)</span>. Thus, we are left with <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> constants. How we solve it depends on how we treat the physical system and thus the system of equation, old school way. That said, let us try this. We have <span class="math inline">\(A,B,C\)</span> instead, so we do not presume <span class="math inline">\((1,A)\)</span> too soon. The system of equations in both regions will be: <span class="math display">\[
+\psi(x)=\begin{cases}
+Ae^{ik_{0}x}+Be^{-ik_{0}x} \\
+Ce^{ik_{1}x}
+\end{cases}
+\]</span> One of them will determine the overall normalization of the wave function, while the other two can be determined imposing the continuity of the wavefunction and its derivative at the origin, i.e.&nbsp; <span class="math display">\[
+\lim_{ x \to 0^{-} } \psi(x) = \lim_{ x \to 0^{+} } \psi(x), \quad \lim_{ x \to 0^{-} } \psi'(x) = \lim_{ x \to 0^{+} } \psi'(x)  
+\]</span> This basically means that we have <span class="math display">\[
+\psi(0^{-})=\psi(0^{+})\implies A+B=C
+\]</span> For the derivative, we compute them to be: <span class="math display">\[
+\psi'(x) =
+\begin{cases}
+ik_{0}Ae^{ik_{0}x} - ik_{0}Be^{-ik_{0}x}  &amp; x &lt; 0 \\
+ik_{1}Ce^{ik_{1}x} &amp; x &gt; 0
+\end{cases}
+\]</span> where at <span class="math inline">\(x=0\)</span>, we have <span class="math inline">\(ik_0 (A-B)= ik_1 C\)</span>, or <span class="math display">\[
+k_0 (A-B) = k_1 C\quad (1)
+\]</span> The linear system can then be solved simply by setting <span class="math inline">\(C=A+B\)</span>, plug it into the equation <span class="math inline">\((1)\)</span>, then, <span class="math display">\[
+\begin{split}
+    k_0 (A-B) &amp;= k_1 (A+B) \\
+\end{split}
+\]</span> which leads to <span class="math display">\[
+\begin{split}
+&nbsp; &nbsp; k_0 (A-B) &amp;= k_1 (A+B) \\
+&nbsp; &nbsp; k_{0}A-k_{0}B&amp;=k_{1}A+k_{1}B \\
+&nbsp; &nbsp; (k_{0}-k_{1})A &amp; = (k_{0}+k_{1}) B
+\end{split}
+\]</span> Thus, we gain the final expression for <span class="math inline">\(B\)</span> as <span class="math display">\[
+B = \frac{k_{0}-k_{1}}{k_{0}+k_{1}}A
+\]</span> and for <span class="math inline">\(C\)</span>, evidently, <span class="math display">\[
+C = \frac{2k_{0}}{k_{0}+k_{1}}A
+\]</span> Now, we have said about solving all constants. But unfortunately, we cannot do that for <span class="math inline">\(A\)</span>. One might ask, why? The reason is rather simple but important to note, and does not come off as much of the physical realization itself. Consider the system of equations. They are, in certain form, homogeneous of the constants, and is a rank-2 linear system in a 3-dimensional space of solutions. That means the solution lives in a line, of infinitely many applicable solutions depends on what you parameterize. Indeed, one can flip the script and take <span class="math inline">\(B\)</span> as the free variable instead, so is for <span class="math inline">\(C\)</span>. The equation itself carries <em>no meaningful physics</em>, until such physic is provoked. For simplicity’s sake, it is often set <span class="math inline">\(A=1\)</span>, as well to carry physical normalization solution meaning.</p>
+<hr>
+<p>Now, let us return to the probability current density briefly for a while. Formally, we need to ground the concept of the <em>current</em> as is. For information, might as well see <a href="https://www.asc.ohio-state.edu/jayaprakash.1/631/current10.pdf">here</a>. The product of the wavefunction and its complex conjugate, is the probability density for the position of a particle in <em>one</em> dimension, i.e., <span class="math inline">\(|\Psi(x,t)|^2\:dx\)</span>, and subsequently 3D cubic density for <span class="math inline">\(|\Psi(x,y,z,t)|^2\:dxdydz\)</span>. It yields the probability of finding a particle described by the wavefunction, in an infinitesimal element <span class="math inline">\(d(q)\)</span> of the coordinate packet at time <span class="math inline">\(t\)</span>. Separable solution removes the time axis, but still. More specifically, this is the probability that when measurements of the position are made on an ensemble of independent, identically prepared particles each of which is described by the wavefunction <span class="math inline">\(\Psi\)</span>, the result lies between <span class="math inline">\(x\)</span> and <span class="math inline">\(x+dx\)</span>, and so on.</p>
+<p>The idea of <strong>current</strong> is that when something is conserved, for example, charge, then the change in the amount of charge in a spatial region in some interval of time is equal to the amount of charge that leaves or enters the region. They cannot disappear especially since you enforce conservatism. In electrodynamics and fluid dynamics, such is called the <em>continuity equation</em> as analogue for conservation law, and is usually stated as <span class="math display">\[
+\frac{\partial \lambda(x,t)}{\partial t} + \frac{\partial j(x,t)}{\partial x} = 0
+\]</span> for current <span class="math inline">\(j(x,t)\)</span>, the density region <span class="math inline">\(\lambda(x,t)\)</span> all of which must add up to zero. This is not mandatory, but <em>mandatory</em> in the sense of conservative law that you agree on contract. The same applies in quantum mechanics case. While the derivation is long and tedious, the probability current formulation is expressed as <span class="math display">\[
+j(x,t) = \frac{\hbar}{2im} \left( \psi^{*} \nabla_{q}\psi - \psi \nabla_{q}\psi^* \right) = \left( \psi^{*} \frac{\partial}{\partial x} \psi - \psi \frac{\partial}{\partial x}\psi^* \right)
+\]</span> The above equation enables us to derive the result that when a wave function is normalized at one instant it remains normalized. Using such calculation, one can then turn out to calculate the current on reflection, the <span class="math inline">\(R\)</span>-reflection ratio, and <span class="math inline">\(T\)</span>-transmission ratio. For a plane wave, the probability current is calculated as <span class="math display">\[
+j = \frac{\hbar k}{m}|A|^2, \quad \psi = Ae^{ikx-i\omega t}
+\]</span> Using the same formulation to calculate the incident, reflected and transmitted current, we gain: <span class="math display">\[
+j_{in} = \frac{\hbar k_0}{m}|A|^2, \quad j_{rf} = -\frac{\hbar k_0}{m} |B|^{2} , \quad j_{trm} = \frac{\hbar k_{1}}{m} |C|^2
+\]</span> Since from the definition, we have <span class="math display">\[
+R = \frac{|j_{rf}|}{j_{in}} = \left| \frac{B}{A} \right|^2, \quad T = \frac{j_{trm}}{j_{in}} = \frac{k_1}{k_0}\left| \frac{C}{A} \right|^2
+\]</span> the two ratios returns by substitutions as <span class="math display">\[
+R = \left(\frac{k_0 - k_1}{k_0+k_1}\right)^2, \quad T = \frac{4k_0 k_1}{(k_0 + k_1)^2}
+\]</span> The conservation law of <span class="math inline">\(R+T=1\)</span> is left there for self-derivation, and indeed equals to what is desired.</p>
+<hr>
+<p>The second case is for where <span class="math inline">\(E&lt;V(x)\)</span>. In classical mechanics, this situation corresponds to an incident particle that does not have enough kinetic energy to get past the potential barrier, and therefore is reflected at <span class="math inline">\(x=0\)</span>. Here, the picture is rather simple. Quantum mechanically, the Schrodinger equation and the wavefunction will be resolved by solving in the <span class="math inline">\(x&gt;0\)</span> region, as <span class="math display">\[
+\left(\frac{d^2}{dx^2}- k_{2}^{2}\right)\psi_{II}(x) = 0
+\]</span> for <span class="math inline">\(k_{2}^{2}= 2m(V_{0}-E)/\hbar^{2}\)</span>. This equation has the solution of <span class="math display">\[
+\psi_{II}(x) = C e^{k_2 x} + D e^{-k_2 x}.
+\]</span> Since the region <span class="math inline">\(x&gt;0\)</span> extends to <span class="math inline">\(+\infty\)</span>, the term <span class="math inline">\(e^{k_2 x}\)</span> diverges as <span class="math inline">\(x \to +\infty\)</span> and is therefore not physically admissible. We must set <span class="math display">\[
+C = 0,
+\]</span> so that the wavefunction in region II is <span class="math display">\[
+\psi_{II}(x) = D e^{-k_2 x}, \qquad x&gt;0.
+\]</span> In the region <span class="math inline">\(x&lt;0\)</span>, where <span class="math inline">\(V(x)=0\)</span>, the Schrödinger equation admits oscillatory solutions. The general stationary solution is <span class="math display">\[
+\psi_I(x) = A e^{ik_0 x} + B e^{-ik_0 x},
+\]</span> with <span class="math display">\[
+k_0 = \sqrt{\frac{2mE}{\hbar^2}}.
+\]</span> The coefficients <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(D\)</span> are determined (up to an overall scale) by imposing continuity of the wavefunction and its first derivative at <span class="math inline">\(x=0\)</span>: <span class="math display">\[
+\psi_I(0) = \psi_{II}(0), \qquad \psi_I'(0) = \psi_{II}'(0).
+\]</span> These conditions give us <span class="math display">\[
+A + B = D, \quad ik_0(A - B) = -k_2 D.
+\]</span></p>
+<p>Solving for the ratio of amplitudes, we find <span class="math display">\[
+\frac{B}{A} = \frac{k_0 - i k_2}{k_0 + i k_2}.
+\]</span> The reflection coefficient <span class="math inline">\(R\)</span> is defined as the ratio of reflected probability current to incident probability current. Since both waves are in the same region and have the same wave number <span class="math inline">\(k_0\)</span>, this reduces to <span class="math display">\[
+R = \left|\frac{B}{A}\right|^2
+= \left|\frac{k_0 - i k_2}{k_0 + i k_2}\right|^2
+= 1.
+\]</span></p>
+<p>Thus, for <span class="math inline">\(E &lt; V_0\)</span>, the particle is totally reflected. However, the wavefunction does not vanish in the classically forbidden region <span class="math inline">\(x&gt;0\)</span>, but instead decays exponentially. The characteristic decay length, <span class="math display">\[
+\ell = \frac{1}{k_2} = \frac{\hbar}{\sqrt{2m(V_0 - E)}},
+\]</span> is known as the penetration depth and has no classical analogue. However, we note that it is fully interpretative and probabilistic picture, instead of epistemic identification in quantum cases.</p>
 
 
 <!-- -->
@@ -1528,120 +1638,311 @@ c_{n}=\int \psi_{n}(x)^{*}f(x) \, dx
 <span id="cb1-404"><a href="#cb1-404" aria-hidden="true" tabindex="-1"></a>and so the expectation of value of the energy must be $$\left&lt; H \right&gt; = \sum^{\infty}_{n=1}\lvert c_{n} \rvert^{2} E_{n}$$</span>
 <span id="cb1-405"><a href="#cb1-405" aria-hidden="true" tabindex="-1"></a>Notice, finally, that because of the constants $<span class="sc">\{</span> c_{n} <span class="sc">\}</span>$ are independent of time, so too is the probability of getting a particular energy, and, a *fortiori*, the expectation value of $H$. These are the manifestation of **energy conservation** in quantum mechanics. </span>
 <span id="cb1-406"><a href="#cb1-406" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-407"><a href="#cb1-407" aria-hidden="true" tabindex="-1"></a>___</span>
+<span id="cb1-407"><a href="#cb1-407" aria-hidden="true" tabindex="-1"></a><span class="fu">## Stationary systems - examples</span></span>
 <span id="cb1-408"><a href="#cb1-408" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-409"><a href="#cb1-409" aria-hidden="true" tabindex="-1"></a><span class="fu">## Stationary systems - examples</span></span>
+<span id="cb1-409"><a href="#cb1-409" aria-hidden="true" tabindex="-1"></a>For now, let us try separable solutions to a few test cases, should it be?</span>
 <span id="cb1-410"><a href="#cb1-410" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-411"><a href="#cb1-411" aria-hidden="true" tabindex="-1"></a>For now, let us try separable solutions to a few test cases, should it be?</span>
+<span id="cb1-411"><a href="#cb1-411" aria-hidden="true" tabindex="-1"></a><span class="fu">### Infinite potential well</span></span>
 <span id="cb1-412"><a href="#cb1-412" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-413"><a href="#cb1-413" aria-hidden="true" tabindex="-1"></a><span class="fu">### Infinite potential well</span></span>
-<span id="cb1-414"><a href="#cb1-414" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-415"><a href="#cb1-415" aria-hidden="true" tabindex="-1"></a>Suppose that the potential $V(x)$ has the form:</span>
-<span id="cb1-416"><a href="#cb1-416" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-417"><a href="#cb1-417" aria-hidden="true" tabindex="-1"></a>V(x)=\begin{cases}</span>
-<span id="cb1-418"><a href="#cb1-418" aria-hidden="true" tabindex="-1"></a>0 &amp; 0 \leq x \leq a <span class="sc">\\</span></span>
-<span id="cb1-419"><a href="#cb1-419" aria-hidden="true" tabindex="-1"></a>\infty &amp; \text{otherwise}</span>
-<span id="cb1-420"><a href="#cb1-420" aria-hidden="true" tabindex="-1"></a>\end{cases}</span>
-<span id="cb1-421"><a href="#cb1-421" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-422"><a href="#cb1-422" aria-hidden="true" tabindex="-1"></a>for an infinite wall. A particle in this potential is completely free, except at the two ends where an infinite force prevents it from escaping. A classical example would be a cat on a frictionless horizontal air track, with perfectly elastic bumpers. Outside of this well, $\psi(x)=0$. Inside the well, where $V=0$, the time-independent Schrodinger equation reads</span>
-<span id="cb1-423"><a href="#cb1-423" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-413"><a href="#cb1-413" aria-hidden="true" tabindex="-1"></a>Suppose that the potential $V(x)$ has the form:</span>
+<span id="cb1-414"><a href="#cb1-414" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-415"><a href="#cb1-415" aria-hidden="true" tabindex="-1"></a>V(x)=\begin{cases}</span>
+<span id="cb1-416"><a href="#cb1-416" aria-hidden="true" tabindex="-1"></a>0 &amp; 0 \leq x \leq a <span class="sc">\\</span></span>
+<span id="cb1-417"><a href="#cb1-417" aria-hidden="true" tabindex="-1"></a>\infty &amp; \text{otherwise}</span>
+<span id="cb1-418"><a href="#cb1-418" aria-hidden="true" tabindex="-1"></a>\end{cases}</span>
+<span id="cb1-419"><a href="#cb1-419" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-420"><a href="#cb1-420" aria-hidden="true" tabindex="-1"></a>for an infinite wall. A particle in this potential is completely free, except at the two ends where an infinite force prevents it from escaping. A classical example would be a cat on a frictionless horizontal air track, with perfectly elastic bumpers. Outside of this well, $\psi(x)=0$. Inside the well, where $V=0$, the time-independent Schrodinger equation reads</span>
+<span id="cb1-421"><a href="#cb1-421" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-422"><a href="#cb1-422" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-423"><a href="#cb1-423" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>\frac{\hbar}{2m} \frac{d^{2}\psi}{dx^{2}}=E\psi</span>
 <span id="cb1-424"><a href="#cb1-424" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-425"><a href="#cb1-425" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>\frac{\hbar}{2m} \frac{d^{2}\psi}{dx^{2}}=E\psi</span>
+<span id="cb1-425"><a href="#cb1-425" aria-hidden="true" tabindex="-1"></a>or </span>
 <span id="cb1-426"><a href="#cb1-426" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-427"><a href="#cb1-427" aria-hidden="true" tabindex="-1"></a>or </span>
+<span id="cb1-427"><a href="#cb1-427" aria-hidden="true" tabindex="-1"></a>\frac{d^{2}\psi}{dx^{2}}=-k^{2}\psi</span>
 <span id="cb1-428"><a href="#cb1-428" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-429"><a href="#cb1-429" aria-hidden="true" tabindex="-1"></a>\frac{d^{2}\psi}{dx^{2}}=-k^{2}\psi</span>
+<span id="cb1-429"><a href="#cb1-429" aria-hidden="true" tabindex="-1"></a> where we have</span>
 <span id="cb1-430"><a href="#cb1-430" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-431"><a href="#cb1-431" aria-hidden="true" tabindex="-1"></a> where we have</span>
+<span id="cb1-431"><a href="#cb1-431" aria-hidden="true" tabindex="-1"></a>k=\frac{\sqrt{ 2mE }}{\hbar}</span>
 <span id="cb1-432"><a href="#cb1-432" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-433"><a href="#cb1-433" aria-hidden="true" tabindex="-1"></a>k=\frac{\sqrt{ 2mE }}{\hbar}</span>
+<span id="cb1-433"><a href="#cb1-433" aria-hidden="true" tabindex="-1"></a>The equation above is the classical harmonic oscillator equation, of which the general solution is </span>
 <span id="cb1-434"><a href="#cb1-434" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-435"><a href="#cb1-435" aria-hidden="true" tabindex="-1"></a>The equation above is the classical harmonic oscillator equation, of which the general solution is </span>
+<span id="cb1-435"><a href="#cb1-435" aria-hidden="true" tabindex="-1"></a>\psi(x)=A \sin{(kx)}+B \cos{(kx)}</span>
 <span id="cb1-436"><a href="#cb1-436" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-437"><a href="#cb1-437" aria-hidden="true" tabindex="-1"></a>\psi(x)=A \sin{(kx)}+B \cos{(kx)}</span>
+<span id="cb1-437"><a href="#cb1-437" aria-hidden="true" tabindex="-1"></a>where $A$ and $B$ are arbitrary constants. Typically, these constants are fixed by the **boundary constant**. Ordinarily, both $\psi$ and $d\psi/dx$ are continuous, but where the potential goes to infinity, only the first of these applies. Continuity of $\psi(x)$ requires that: </span>
 <span id="cb1-438"><a href="#cb1-438" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-439"><a href="#cb1-439" aria-hidden="true" tabindex="-1"></a>where $A$ and $B$ are arbitrary constants. Typically, these constants are fixed by the **boundary constant**. Ordinarily, both $\psi$ and $d\psi/dx$ are continuous, but where the potential goes to infinity, only the first of these applies. Continuity of $\psi(x)$ requires that: </span>
+<span id="cb1-439"><a href="#cb1-439" aria-hidden="true" tabindex="-1"></a>\psi(0)=\psi(a)=0</span>
 <span id="cb1-440"><a href="#cb1-440" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-441"><a href="#cb1-441" aria-hidden="true" tabindex="-1"></a>\psi(0)=\psi(a)=0</span>
+<span id="cb1-441"><a href="#cb1-441" aria-hidden="true" tabindex="-1"></a>so $B=0$, and hence: </span>
 <span id="cb1-442"><a href="#cb1-442" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-443"><a href="#cb1-443" aria-hidden="true" tabindex="-1"></a>so $B=0$, and hence: </span>
+<span id="cb1-443"><a href="#cb1-443" aria-hidden="true" tabindex="-1"></a>\psi(x)=A\sin{(kx)}</span>
 <span id="cb1-444"><a href="#cb1-444" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-445"><a href="#cb1-445" aria-hidden="true" tabindex="-1"></a>\psi(x)=A\sin{(kx)}</span>
+<span id="cb1-445"><a href="#cb1-445" aria-hidden="true" tabindex="-1"></a>Then $\psi(a)=A\sin{(ka)}$, so either $A=0$ or else $\sin{(ka)}=0$, which means that </span>
 <span id="cb1-446"><a href="#cb1-446" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-447"><a href="#cb1-447" aria-hidden="true" tabindex="-1"></a>Then $\psi(a)=A\sin{(ka)}$, so either $A=0$ or else $\sin{(ka)}=0$, which means that </span>
+<span id="cb1-447"><a href="#cb1-447" aria-hidden="true" tabindex="-1"></a>ka=0, \quad \pm \pi, \pm 2\pi ,\dots</span>
 <span id="cb1-448"><a href="#cb1-448" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-449"><a href="#cb1-449" aria-hidden="true" tabindex="-1"></a>ka=0, \quad \pm \pi, \pm 2\pi ,\dots</span>
+<span id="cb1-449"><a href="#cb1-449" aria-hidden="true" tabindex="-1"></a>But $k=0$ is no good, of which then we would want to have the equation to be: </span>
 <span id="cb1-450"><a href="#cb1-450" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-451"><a href="#cb1-451" aria-hidden="true" tabindex="-1"></a>But $k=0$ is no good, of which then we would want to have the equation to be: </span>
+<span id="cb1-451"><a href="#cb1-451" aria-hidden="true" tabindex="-1"></a>k_{n}=\frac{n\pi}{a}, n\in \mathbb{N}</span>
 <span id="cb1-452"><a href="#cb1-452" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-453"><a href="#cb1-453" aria-hidden="true" tabindex="-1"></a>k_{n}=\frac{n\pi}{a}, n\in \mathbb{N}</span>
+<span id="cb1-453"><a href="#cb1-453" aria-hidden="true" tabindex="-1"></a>Curiously, the boundary condition at $x=a$ does not determine the constant $A$, but rather the constant $k$, and hence the possible values of $E$: </span>
 <span id="cb1-454"><a href="#cb1-454" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-455"><a href="#cb1-455" aria-hidden="true" tabindex="-1"></a>Curiously, the boundary condition at $x=a$ does not determine the constant $A$, but rather the constant $k$, and hence the possible values of $E$: </span>
+<span id="cb1-455"><a href="#cb1-455" aria-hidden="true" tabindex="-1"></a>E_{n}=\frac{\hbar^{2}k_{n}^{2}}{2m}=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}}</span>
 <span id="cb1-456"><a href="#cb1-456" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-457"><a href="#cb1-457" aria-hidden="true" tabindex="-1"></a>E_{n}=\frac{\hbar^{2}k_{n}^{2}}{2m}=\frac{n^{2}\pi^{2}\hbar^{2}}{2ma^{2}}</span>
+<span id="cb1-457"><a href="#cb1-457" aria-hidden="true" tabindex="-1"></a>In radical contrast to the classical case, a quantum particle in the infinite square well cannot just have any old energy, it has to be one of these allowed values. To find $A$, we normalize $\psi$: </span>
 <span id="cb1-458"><a href="#cb1-458" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-459"><a href="#cb1-459" aria-hidden="true" tabindex="-1"></a>In radical contrast to the classical case, a quantum particle in the infinite square well cannot just have any old energy, it has to be one of these allowed values. To find $A$, we normalize $\psi$: </span>
+<span id="cb1-459"><a href="#cb1-459" aria-hidden="true" tabindex="-1"></a>\int^{a}_{0} \lvert A \rvert^{2} \sin^{2}{(kx)} \, dx =\lvert A \rvert ^{2} \frac{a}{2} =1</span>
 <span id="cb1-460"><a href="#cb1-460" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-461"><a href="#cb1-461" aria-hidden="true" tabindex="-1"></a>\int^{a}_{0} \lvert A \rvert^{2} \sin^{2}{(kx)} \, dx =\lvert A \rvert ^{2} \frac{a}{2} =1</span>
+<span id="cb1-461"><a href="#cb1-461" aria-hidden="true" tabindex="-1"></a>so </span>
 <span id="cb1-462"><a href="#cb1-462" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-463"><a href="#cb1-463" aria-hidden="true" tabindex="-1"></a>so </span>
+<span id="cb1-463"><a href="#cb1-463" aria-hidden="true" tabindex="-1"></a>\lvert A \rvert ^{2}=\frac{2}{a}</span>
 <span id="cb1-464"><a href="#cb1-464" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-465"><a href="#cb1-465" aria-hidden="true" tabindex="-1"></a>\lvert A \rvert ^{2}=\frac{2}{a}</span>
+<span id="cb1-465"><a href="#cb1-465" aria-hidden="true" tabindex="-1"></a>This only determines the magnitude of $A$, but it is simplest to pick the positive real root. Inside the well, then, the solution are </span>
 <span id="cb1-466"><a href="#cb1-466" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-467"><a href="#cb1-467" aria-hidden="true" tabindex="-1"></a>This only determines the magnitude of $A$, but it is simplest to pick the positive real root. Inside the well, then, the solution are </span>
+<span id="cb1-467"><a href="#cb1-467" aria-hidden="true" tabindex="-1"></a>\psi_{n}(x)=\sqrt{ \frac{2}{a} }\sin{\left( \frac{n\pi}{a}x \right)}</span>
 <span id="cb1-468"><a href="#cb1-468" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-469"><a href="#cb1-469" aria-hidden="true" tabindex="-1"></a>\psi_{n}(x)=\sqrt{ \frac{2}{a} }\sin{\left( \frac{n\pi}{a}x \right)}</span>
-<span id="cb1-470"><a href="#cb1-470" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-471"><a href="#cb1-471" aria-hidden="true" tabindex="-1"></a>As promised, the time-independent Schrodinger equation has delivered an infinite set of solutions (one for each positive integer $n$). $\psi_{1}$, the lowest energy solution, is called the **ground** state. The others whose energy increase in proportion to $n^{2}$ are called excited states. </span>
+<span id="cb1-469"><a href="#cb1-469" aria-hidden="true" tabindex="-1"></a>As promised, the time-independent Schrodinger equation has delivered an infinite set of solutions (one for each positive integer $n$). $\psi_{1}$, the lowest energy solution, is called the **ground** state. The others whose energy increase in proportion to $n^{2}$ are called excited states. </span>
+<span id="cb1-470"><a href="#cb1-470" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-471"><a href="#cb1-471" aria-hidden="true" tabindex="-1"></a>As a collection, the function $\psi_{n}(x)$ have some interesting and important properties: </span>
 <span id="cb1-472"><a href="#cb1-472" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-473"><a href="#cb1-473" aria-hidden="true" tabindex="-1"></a>As a collection, the function $\psi_{n}(x)$ have some interesting and important properties: </span>
-<span id="cb1-474"><a href="#cb1-474" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-475"><a href="#cb1-475" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>They are alternatively **even** and **odd**, with respect to the center of the well. $\psi_{1}$ is even, $\psi_{2}$ is odd, and so on. </span>
-<span id="cb1-476"><a href="#cb1-476" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>As you go up in energy, each successive state has one more node (zero-crossing): $\psi_{1}$ has none, $\psi_{2}$ has one, $\psi_{3}$ has two, and so on. </span>
-<span id="cb1-477"><a href="#cb1-477" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>They are mutually orthogonal, in the sense that $$\int  \psi_{m}(x)^{*} \psi_{n}(x) \, dx = 0 \quad (m \neq n) $$</span>
-<span id="cb1-478"><a href="#cb1-478" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-479"><a href="#cb1-479" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Proof:**</span></span>
-<span id="cb1-480"><a href="#cb1-480" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span></span>
-<span id="cb1-481"><a href="#cb1-481" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; We have</span></span>
-<span id="cb1-482"><a href="#cb1-482" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; $$</span></span>
-<span id="cb1-483"><a href="#cb1-483" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; \begin{split}</span></span>
-<span id="cb1-484"><a href="#cb1-484" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; \int \psi_{m}(x)^{*}\psi_{n}(x) \, dx &amp; = \frac{2}{a} \int^{a}_{0} \sin{\left( \frac{m\pi}{a} x \right)} \sin{\left( \frac{n\pi}{a} x \right)}  \, dx  </span><span class="sc">\\</span></span>
-<span id="cb1-485"><a href="#cb1-485" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; &amp; = \frac{1}{a} \int^{a}_{0} \left</span><span class="co">[</span><span class="ot"> \cos{\left( \frac{m-n}{a}\pi x \right)} -\cos{\left( \frac{m+n}{a}\pi x \right)}\right</span><span class="co">]</span><span class="at">\, dx </span><span class="sc">\\</span></span>
-<span id="cb1-486"><a href="#cb1-486" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; &amp; = \left</span><span class="sc">\{</span><span class="at">  \frac{1}{(m-n)\pi} \sin{\left( \frac{m-n}{a}\pi x \right)}-\frac{1}{(m+n)\pi} \sin{\left( \frac{m+n}{a}\pi x \right)}  \right</span><span class="sc">\}</span><span class="at">_{0}^{a}</span><span class="sc">\\</span></span>
-<span id="cb1-487"><a href="#cb1-487" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; &amp; = \frac{1}{\pi} \left</span><span class="sc">\{</span><span class="at">  \frac{\sin{</span><span class="co">[</span><span class="ot">(m-n)\pi</span><span class="co">]</span><span class="at">}}{m-n} - \frac{\sin{</span><span class="co">[</span><span class="ot">(m+n)\pi</span><span class="co">]</span><span class="at">}}{m+n} \right</span><span class="sc">\}</span><span class="at"> </span><span class="sc">\\</span></span>
-<span id="cb1-488"><a href="#cb1-488" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; &amp; = 0 \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad  \square</span></span>
-<span id="cb1-489"><a href="#cb1-489" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; \end{split}</span></span>
-<span id="cb1-490"><a href="#cb1-490" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; $$</span></span>
-<span id="cb1-491"><a href="#cb1-491" aria-hidden="true" tabindex="-1"></a><span class="at">Note that this argument does not work if $m=n$. When $m=n$, the entire denominator is undefined. Even then, if $m=n$, </span></span>
+<span id="cb1-473"><a href="#cb1-473" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>They are alternatively **even** and **odd**, with respect to the center of the well. $\psi_{1}$ is even, $\psi_{2}$ is odd, and so on. </span>
+<span id="cb1-474"><a href="#cb1-474" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>As you go up in energy, each successive state has one more node (zero-crossing): $\psi_{1}$ has none, $\psi_{2}$ has one, $\psi_{3}$ has two, and so on. </span>
+<span id="cb1-475"><a href="#cb1-475" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>They are mutually orthogonal, in the sense that $$\int  \psi_{m}(x)^{*} \psi_{n}(x) \, dx = 0 \quad (m \neq n) $$</span>
+<span id="cb1-476"><a href="#cb1-476" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-477"><a href="#cb1-477" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **Proof:**</span></span>
+<span id="cb1-478"><a href="#cb1-478" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span></span>
+<span id="cb1-479"><a href="#cb1-479" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; We have</span></span>
+<span id="cb1-480"><a href="#cb1-480" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; $$</span></span>
+<span id="cb1-481"><a href="#cb1-481" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; \begin{split}</span></span>
+<span id="cb1-482"><a href="#cb1-482" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; \int \psi_{m}(x)^{*}\psi_{n}(x) \, dx &amp; = \frac{2}{a} \int^{a}_{0} \sin{\left( \frac{m\pi}{a} x \right)} \sin{\left( \frac{n\pi}{a} x \right)}  \, dx  </span><span class="sc">\\</span></span>
+<span id="cb1-483"><a href="#cb1-483" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; &amp; = \frac{1}{a} \int^{a}_{0} \left</span><span class="co">[</span><span class="ot"> \cos{\left( \frac{m-n}{a}\pi x \right)} -\cos{\left( \frac{m+n}{a}\pi x \right)}\right</span><span class="co">]</span><span class="at">\, dx </span><span class="sc">\\</span></span>
+<span id="cb1-484"><a href="#cb1-484" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; &amp; = \left</span><span class="sc">\{</span><span class="at">  \frac{1}{(m-n)\pi} \sin{\left( \frac{m-n}{a}\pi x \right)}-\frac{1}{(m+n)\pi} \sin{\left( \frac{m+n}{a}\pi x \right)}  \right</span><span class="sc">\}</span><span class="at">_{0}^{a}</span><span class="sc">\\</span></span>
+<span id="cb1-485"><a href="#cb1-485" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; &amp; = \frac{1}{\pi} \left</span><span class="sc">\{</span><span class="at">  \frac{\sin{</span><span class="co">[</span><span class="ot">(m-n)\pi</span><span class="co">]</span><span class="at">}}{m-n} - \frac{\sin{</span><span class="co">[</span><span class="ot">(m+n)\pi</span><span class="co">]</span><span class="at">}}{m+n} \right</span><span class="sc">\}</span><span class="at"> </span><span class="sc">\\</span></span>
+<span id="cb1-486"><a href="#cb1-486" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; &amp; = 0 \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad \quad  \square</span></span>
+<span id="cb1-487"><a href="#cb1-487" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; \end{split}</span></span>
+<span id="cb1-488"><a href="#cb1-488" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; $$</span></span>
+<span id="cb1-489"><a href="#cb1-489" aria-hidden="true" tabindex="-1"></a><span class="at">Note that this argument does not work if $m=n$. When $m=n$, the entire denominator is undefined. Even then, if $m=n$, </span></span>
+<span id="cb1-490"><a href="#cb1-490" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
+<span id="cb1-491"><a href="#cb1-491" aria-hidden="true" tabindex="-1"></a><span class="at">\frac{2}{a}\int_{0}^{a} \sin^{2}\left( \frac{m\pi}{a}x \right) \, dx = \frac{1}{a}[x-\cos(x)\sin(x)]_{0}^{a}=1-\cos(a)\sin(a)</span></span>
 <span id="cb1-492"><a href="#cb1-492" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
-<span id="cb1-493"><a href="#cb1-493" aria-hidden="true" tabindex="-1"></a><span class="at">\frac{2}{a}\int_{0}^{a} \sin^{2}\left( \frac{m\pi}{a}x \right) \, dx = \frac{1}{a}[x-\cos(x)\sin(x)]_{0}^{a}=1-\cos(a)\sin(a)</span></span>
+<span id="cb1-493"><a href="#cb1-493" aria-hidden="true" tabindex="-1"></a><span class="at">Which is not zero especially when $\cos(a)\sin(a)\leq 1$ most of the time. In fact, we can combine orthogonality and normalization into a single statement: </span></span>
 <span id="cb1-494"><a href="#cb1-494" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
-<span id="cb1-495"><a href="#cb1-495" aria-hidden="true" tabindex="-1"></a><span class="at">Which is not zero especially when $\cos(a)\sin(a)\leq 1$ most of the time. In fact, we can combine orthogonality and normalization into a single statement: </span></span>
+<span id="cb1-495"><a href="#cb1-495" aria-hidden="true" tabindex="-1"></a><span class="at">\int \psi_{m}(x)^{*}\psi_{n}(x) \, dx=\delta_{mn} </span></span>
 <span id="cb1-496"><a href="#cb1-496" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
-<span id="cb1-497"><a href="#cb1-497" aria-hidden="true" tabindex="-1"></a><span class="at">\int \psi_{m}(x)^{*}\psi_{n}(x) \, dx=\delta_{mn} </span></span>
+<span id="cb1-497"><a href="#cb1-497" aria-hidden="true" tabindex="-1"></a><span class="at">Where $\delta_{mn}$ is the Kronecker delta, defined by</span></span>
 <span id="cb1-498"><a href="#cb1-498" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
-<span id="cb1-499"><a href="#cb1-499" aria-hidden="true" tabindex="-1"></a><span class="at">Where $\delta_{mn}$ is the Kronecker delta, defined by</span></span>
-<span id="cb1-500"><a href="#cb1-500" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
-<span id="cb1-501"><a href="#cb1-501" aria-hidden="true" tabindex="-1"></a><span class="at">\delta_{mn} = \begin{cases}</span></span>
-<span id="cb1-502"><a href="#cb1-502" aria-hidden="true" tabindex="-1"></a><span class="at">0 &amp; m \neq n </span><span class="sc">\\</span></span>
-<span id="cb1-503"><a href="#cb1-503" aria-hidden="true" tabindex="-1"></a><span class="at">1 &amp; m = n </span></span>
-<span id="cb1-504"><a href="#cb1-504" aria-hidden="true" tabindex="-1"></a><span class="at">\end{cases}</span></span>
-<span id="cb1-505"><a href="#cb1-505" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
-<span id="cb1-506"><a href="#cb1-506" aria-hidden="true" tabindex="-1"></a><span class="at">(Why it must be that the wavefunction orthogonality be complex conjugate multiplication?) We say that $</span><span class="sc">\{</span><span class="at"> \psi_{i} \}_{i\leq \infty}$ is mutually orthonormal. </span></span>
-<span id="cb1-507"><a href="#cb1-507" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-508"><a href="#cb1-508" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>They are complete, in the sense that any other function, $f(x)$ can be expressed as a linear combination of them: </span>
+<span id="cb1-499"><a href="#cb1-499" aria-hidden="true" tabindex="-1"></a><span class="at">\delta_{mn} = \begin{cases}</span></span>
+<span id="cb1-500"><a href="#cb1-500" aria-hidden="true" tabindex="-1"></a><span class="at">0 &amp; m \neq n </span><span class="sc">\\</span></span>
+<span id="cb1-501"><a href="#cb1-501" aria-hidden="true" tabindex="-1"></a><span class="at">1 &amp; m = n </span></span>
+<span id="cb1-502"><a href="#cb1-502" aria-hidden="true" tabindex="-1"></a><span class="at">\end{cases}</span></span>
+<span id="cb1-503"><a href="#cb1-503" aria-hidden="true" tabindex="-1"></a><span class="at">$$</span></span>
+<span id="cb1-504"><a href="#cb1-504" aria-hidden="true" tabindex="-1"></a><span class="at">(Why it must be that the wavefunction orthogonality be complex conjugate multiplication?) We say that $</span><span class="sc">\{</span><span class="at"> \psi_{i} \}_{i\leq \infty}$ is mutually orthonormal. </span></span>
+<span id="cb1-505"><a href="#cb1-505" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-506"><a href="#cb1-506" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>They are complete, in the sense that any other function, $f(x)$ can be expressed as a linear combination of them: </span>
+<span id="cb1-507"><a href="#cb1-507" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-508"><a href="#cb1-508" aria-hidden="true" tabindex="-1"></a>f(x)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)= \sqrt{ \frac{2}{a} }\sum^{\infty}_{n=1}c_{n}\sin{\left( \frac{n\pi}{a}x \right)}</span>
 <span id="cb1-509"><a href="#cb1-509" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-510"><a href="#cb1-510" aria-hidden="true" tabindex="-1"></a>f(x)=\sum^{\infty}_{n=1}c_{n}\psi_{n}(x)= \sqrt{ \frac{2}{a} }\sum^{\infty}_{n=1}c_{n}\sin{\left( \frac{n\pi}{a}x \right)}</span>
-<span id="cb1-511"><a href="#cb1-511" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-512"><a href="#cb1-512" aria-hidden="true" tabindex="-1"></a>This equation is nothing but **Fourier series** for $f(x)$, and the fact that any function can be expanded in this way is called **Dirichlet's theorem**. </span>
-<span id="cb1-513"><a href="#cb1-513" aria-hidden="true" tabindex="-1"></a>The coefficient $c_{n}$ can be evaluated for a given $f(x)$ by a method called **Fourier's trick**. Multiply both side of the above equation by $\psi_{m}(x)$, and integrate: </span>
+<span id="cb1-510"><a href="#cb1-510" aria-hidden="true" tabindex="-1"></a>This equation is nothing but **Fourier series** for $f(x)$, and the fact that any function can be expanded in this way is called **Dirichlet's theorem**. </span>
+<span id="cb1-511"><a href="#cb1-511" aria-hidden="true" tabindex="-1"></a>The coefficient $c_{n}$ can be evaluated for a given $f(x)$ by a method called **Fourier's trick**. Multiply both side of the above equation by $\psi_{m}(x)$, and integrate: </span>
+<span id="cb1-512"><a href="#cb1-512" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-513"><a href="#cb1-513" aria-hidden="true" tabindex="-1"></a>\int \psi^{*}_{m}(x)f(x) \, dx = \sum^{\infty}_{n=1}c_{n}\delta_{mn}=c_{m}</span>
 <span id="cb1-514"><a href="#cb1-514" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-515"><a href="#cb1-515" aria-hidden="true" tabindex="-1"></a>\int \psi^{*}_{m}(x)f(x) \, dx = \sum^{\infty}_{n=1}c_{n}\delta_{mn}=c_{m}</span>
+<span id="cb1-515"><a href="#cb1-515" aria-hidden="true" tabindex="-1"></a>Notice how the Kronecker delta kills every term in the sum except the one for which $n=m$. Hence, the $n$th coefficient in the expansion of $f(x)$ is: </span>
 <span id="cb1-516"><a href="#cb1-516" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-517"><a href="#cb1-517" aria-hidden="true" tabindex="-1"></a>Notice how the Kronecker delta kills every term in the sum except the one for which $n=m$. Hence, the $n$th coefficient in the expansion of $f(x)$ is: </span>
+<span id="cb1-517"><a href="#cb1-517" aria-hidden="true" tabindex="-1"></a>c_{n}=\int \psi_{n}(x)^{*}f(x) \, dx </span>
 <span id="cb1-518"><a href="#cb1-518" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-519"><a href="#cb1-519" aria-hidden="true" tabindex="-1"></a>c_{n}=\int \psi_{n}(x)^{*}f(x) \, dx </span>
-<span id="cb1-520"><a href="#cb1-520" aria-hidden="true" tabindex="-1"></a>$$</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-519"><a href="#cb1-519" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-520"><a href="#cb1-520" aria-hidden="true" tabindex="-1"></a><span class="fu">### Finite step potential</span></span>
+<span id="cb1-521"><a href="#cb1-521" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-522"><a href="#cb1-522" aria-hidden="true" tabindex="-1"></a>The case of infinite well posits the inexistence of the wavefunction outside the permitted region, i.e. of where $V(x)=\infty$. However, this is not the usual case in realistic setting. Thus, in typical system, you would often see the finite square well instead. Let us continue on this part. Suppose the potential region, denoted $V(x)$, is now as </span>
+<span id="cb1-523"><a href="#cb1-523" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-524"><a href="#cb1-524" aria-hidden="true" tabindex="-1"></a>V(x) = </span>
+<span id="cb1-525"><a href="#cb1-525" aria-hidden="true" tabindex="-1"></a>\begin{cases}</span>
+<span id="cb1-526"><a href="#cb1-526" aria-hidden="true" tabindex="-1"></a>    V_0 &amp; x \geq 0 <span class="sc">\\</span></span>
+<span id="cb1-527"><a href="#cb1-527" aria-hidden="true" tabindex="-1"></a>    0 &amp; x &lt; 0</span>
+<span id="cb1-528"><a href="#cb1-528" aria-hidden="true" tabindex="-1"></a>\end{cases}</span>
+<span id="cb1-529"><a href="#cb1-529" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-530"><a href="#cb1-530" aria-hidden="true" tabindex="-1"></a>thus creating a two-region structures, for region $(I)$ permitted of the wavefunction, and the second region $(II)$ blocking it. Thus, the Hamiltonian in this case is expressed as </span>
+<span id="cb1-531"><a href="#cb1-531" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-532"><a href="#cb1-532" aria-hidden="true" tabindex="-1"></a>\hat{H} = - \frac{\hbar^2}{2m} \frac{d^2}{dx^2}+ \hat{V}</span>
+<span id="cb1-533"><a href="#cb1-533" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-534"><a href="#cb1-534" aria-hidden="true" tabindex="-1"></a>in the operator form. Since it is the stationary state, we have the Schrodinger equation as </span>
+<span id="cb1-535"><a href="#cb1-535" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-536"><a href="#cb1-536" aria-hidden="true" tabindex="-1"></a>\left( - \frac{\hbar^2}{2m} \frac{d^2}{dx^2}+ \hat{V} \right)\psi = E\psi</span>
+<span id="cb1-537"><a href="#cb1-537" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-538"><a href="#cb1-538" aria-hidden="true" tabindex="-1"></a>The potential well can be solved, by then, for two cases of two regions, i.e. in </span>
+<span id="cb1-539"><a href="#cb1-539" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-540"><a href="#cb1-540" aria-hidden="true" tabindex="-1"></a>-\frac{\hbar}{2m} \frac{d^{2}}{dx^{2}} \psi_{I} = E\psi_{I}, \quad \left( -\frac{\hbar}{2m} \frac{d^{2}}{dx^{2}}+V_{0} \right)\psi_{II} = E\psi_{II}</span>
+<span id="cb1-541"><a href="#cb1-541" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-542"><a href="#cb1-542" aria-hidden="true" tabindex="-1"></a>respectively. Solving the first case is simple, since it gives you the equation, for $k_0 = \sqrt{2mE/\hbar^2}$ as followed:</span>
+<span id="cb1-543"><a href="#cb1-543" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-544"><a href="#cb1-544" aria-hidden="true" tabindex="-1"></a>\begin{split}</span>
+<span id="cb1-545"><a href="#cb1-545" aria-hidden="true" tabindex="-1"></a>-\frac{\hbar}{2m} \frac{d^{2}}{dx^{2}} \psi_{I} &amp;= E\psi_{I} <span class="sc">\\</span></span>
+<span id="cb1-546"><a href="#cb1-546" aria-hidden="true" tabindex="-1"></a>\frac{d^{2}}{dx^{2}} \psi_{I} &amp; = -\frac{2mE}{\hbar^{2}}\psi_{I} <span class="sc">\\</span></span>
+<span id="cb1-547"><a href="#cb1-547" aria-hidden="true" tabindex="-1"></a>\frac{d^{2}}{dx^{2}} \psi_{I} + k_{0}^{2}\psi_{I} &amp; = 0 <span class="sc">\\</span></span>
+<span id="cb1-548"><a href="#cb1-548" aria-hidden="true" tabindex="-1"></a>\psi_{I}'' + k^{2}_{0} \psi_{I} &amp;= 0</span>
+<span id="cb1-549"><a href="#cb1-549" aria-hidden="true" tabindex="-1"></a>\end{split}</span>
+<span id="cb1-550"><a href="#cb1-550" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-551"><a href="#cb1-551" aria-hidden="true" tabindex="-1"></a>this is essentially a homogeneous second-order differential equation, and thus can be solved to give the form: </span>
+<span id="cb1-552"><a href="#cb1-552" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-553"><a href="#cb1-553" aria-hidden="true" tabindex="-1"></a>\psi_{I} = \exp{(ik_0 x)} + A\exp{(-ik_0 x)}</span>
+<span id="cb1-554"><a href="#cb1-554" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-555"><a href="#cb1-555" aria-hidden="true" tabindex="-1"></a>You may ask with the question on how there is no constant on the left term. The problem is of the inconsistent interpretation often seen in the system itself. In this case, the finite square well is treated as scattering problem. Within such, physical situation or **physical assumption** in the entire setup is that the particle *incident from the left*. Thus, the right-moving direction is $-ik_0 x$, for $ik_0 x$ moving from the left, The problem that resides here is that how do we interpret the two terms of the solution in this scattering system. Note that per usual intuition, $\psi$ is treated as the configurational probabilistic-based information carrier of the system. Hence, it has **probability current**:</span>
+<span id="cb1-556"><a href="#cb1-556" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-557"><a href="#cb1-557" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-558"><a href="#cb1-558" aria-hidden="true" tabindex="-1"></a>j = \frac{\hbar}{m} \mathrm{Im}(\psi^* \partial_{x}\psi)</span>
+<span id="cb1-559"><a href="#cb1-559" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-560"><a href="#cb1-560" aria-hidden="true" tabindex="-1"></a>thus, we can treat the right-moving term as the reflected amplitude, and the left-moving term is the incoming flux. Note that we fix this interpretation. In effect, if now we ask the question of "the particle moves from $(II)$ to $(I)$?" i.e. from the potential to the free-range instead, the problem would be different immediately. The constant $(1,A)$ we see in the result of the wavefunction solution of region 1 is then because of the probabiity current ratio, $R$, calculated as </span>
+<span id="cb1-561"><a href="#cb1-561" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-562"><a href="#cb1-562" aria-hidden="true" tabindex="-1"></a>R = \frac{\text{reflected current}}{\text{incident current}} = \frac{||\vec{j}_{rf}||}{||\vec{j}_{ic}||}</span>
+<span id="cb1-563"><a href="#cb1-563" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-564"><a href="#cb1-564" aria-hidden="true" tabindex="-1"></a>If you keep both constants, then we have </span>
+<span id="cb1-565"><a href="#cb1-565" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-566"><a href="#cb1-566" aria-hidden="true" tabindex="-1"></a>R = \frac{|D|^2}{|C|^2}, \quad \psi = C\exp{(ikx)} + D\exp{(-ikx)}</span>
+<span id="cb1-567"><a href="#cb1-567" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-568"><a href="#cb1-568" aria-hidden="true" tabindex="-1"></a>Any given $\lambda\psi$ will not change $R$. Thus, we can say in a sense, it is **gauge invariant** (quite a stretch). And thus we simply can do with $(1,A)$. The second case in region 2, however, is rather difficult. The energy of the system can be considered as two, one as $E&gt;V_0$ and $E&lt;V_0$, even though expression in general can be taken with the factor $2m(E-V)$. For the first case, we can change the constant into </span>
+<span id="cb1-569"><a href="#cb1-569" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-570"><a href="#cb1-570" aria-hidden="true" tabindex="-1"></a>(k_{1})^{2} = \frac{2m}{\hbar^2}(E-V_0) , \quad k_{1} = \sqrt{\frac{2m}{\hbar^2}(E-V_0)}</span>
+<span id="cb1-571"><a href="#cb1-571" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-572"><a href="#cb1-572" aria-hidden="true" tabindex="-1"></a>From this, the solution that might be taken can be considered as: </span>
+<span id="cb1-573"><a href="#cb1-573" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-574"><a href="#cb1-574" aria-hidden="true" tabindex="-1"></a>\psi_{II} = B\exp{(ik_{1}x)} + C\exp{(-ik_{1}x)}</span>
+<span id="cb1-575"><a href="#cb1-575" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-576"><a href="#cb1-576" aria-hidden="true" tabindex="-1"></a>But we quite haven't done here yet. We can indeed find the constant. or rather remove some on own will. Let us start with the first case, for $E\gg V$. In this case, then in the second region, the wave is considered to move from left that hits the barrier, thus for $x&gt;0$ we do not expect to have a wave travelling to the left, and thus can set $C=0$. The solution, thus, $\psi_{II}=B\exp{(ik_1 x)}$. Thus, we are left with $A$ and $B$ constants. How we solve it depends on how we treat the physical system and thus the system of equation, old school way. That said, let us try this. We have $A,B,C$ instead, so we do not presume $(1,A)$ too soon. The system of equations in both regions will be: </span>
+<span id="cb1-577"><a href="#cb1-577" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-578"><a href="#cb1-578" aria-hidden="true" tabindex="-1"></a>\psi(x)=\begin{cases}</span>
+<span id="cb1-579"><a href="#cb1-579" aria-hidden="true" tabindex="-1"></a>Ae^{ik_{0}x}+Be^{-ik_{0}x} <span class="sc">\\</span></span>
+<span id="cb1-580"><a href="#cb1-580" aria-hidden="true" tabindex="-1"></a>Ce^{ik_{1}x}</span>
+<span id="cb1-581"><a href="#cb1-581" aria-hidden="true" tabindex="-1"></a>\end{cases}</span>
+<span id="cb1-582"><a href="#cb1-582" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-583"><a href="#cb1-583" aria-hidden="true" tabindex="-1"></a>One of them will determine the overall normalization of the wave function, while the other two can be determined imposing the continuity of the wavefunction and its derivative at the origin, i.e. </span>
+<span id="cb1-584"><a href="#cb1-584" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-585"><a href="#cb1-585" aria-hidden="true" tabindex="-1"></a>\lim_{ x \to 0^{-} } \psi(x) = \lim_{ x \to 0^{+} } \psi(x), \quad \lim_{ x \to 0^{-} } \psi'(x) = \lim_{ x \to 0^{+} } \psi'(x)  </span>
+<span id="cb1-586"><a href="#cb1-586" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-587"><a href="#cb1-587" aria-hidden="true" tabindex="-1"></a>This basically means that we have </span>
+<span id="cb1-588"><a href="#cb1-588" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-589"><a href="#cb1-589" aria-hidden="true" tabindex="-1"></a>\psi(0^{-})=\psi(0^{+})\implies A+B=C</span>
+<span id="cb1-590"><a href="#cb1-590" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-591"><a href="#cb1-591" aria-hidden="true" tabindex="-1"></a>For the derivative, we compute them to be: </span>
+<span id="cb1-592"><a href="#cb1-592" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-593"><a href="#cb1-593" aria-hidden="true" tabindex="-1"></a>\psi'(x) = </span>
+<span id="cb1-594"><a href="#cb1-594" aria-hidden="true" tabindex="-1"></a>\begin{cases}</span>
+<span id="cb1-595"><a href="#cb1-595" aria-hidden="true" tabindex="-1"></a>ik_{0}Ae^{ik_{0}x} - ik_{0}Be^{-ik_{0}x}  &amp; x &lt; 0 <span class="sc">\\</span></span>
+<span id="cb1-596"><a href="#cb1-596" aria-hidden="true" tabindex="-1"></a>ik_{1}Ce^{ik_{1}x} &amp; x &gt; 0</span>
+<span id="cb1-597"><a href="#cb1-597" aria-hidden="true" tabindex="-1"></a>\end{cases}</span>
+<span id="cb1-598"><a href="#cb1-598" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-599"><a href="#cb1-599" aria-hidden="true" tabindex="-1"></a>where at $x=0$, we have $ik_0 (A-B)= ik_1 C$, or </span>
+<span id="cb1-600"><a href="#cb1-600" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-601"><a href="#cb1-601" aria-hidden="true" tabindex="-1"></a>k_0 (A-B) = k_1 C\quad (1)</span>
+<span id="cb1-602"><a href="#cb1-602" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-603"><a href="#cb1-603" aria-hidden="true" tabindex="-1"></a>The linear system can then be solved simply by setting $C=A+B$, plug it into the equation $(1)$, then, </span>
+<span id="cb1-604"><a href="#cb1-604" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-605"><a href="#cb1-605" aria-hidden="true" tabindex="-1"></a>\begin{split}</span>
+<span id="cb1-606"><a href="#cb1-606" aria-hidden="true" tabindex="-1"></a>    k_0 (A-B) &amp;= k_1 (A+B) <span class="sc">\\</span></span>
+<span id="cb1-607"><a href="#cb1-607" aria-hidden="true" tabindex="-1"></a>\end{split}</span>
+<span id="cb1-608"><a href="#cb1-608" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-609"><a href="#cb1-609" aria-hidden="true" tabindex="-1"></a>which leads to</span>
+<span id="cb1-610"><a href="#cb1-610" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-611"><a href="#cb1-611" aria-hidden="true" tabindex="-1"></a>\begin{split}</span>
+<span id="cb1-612"><a href="#cb1-612" aria-hidden="true" tabindex="-1"></a>&nbsp; &nbsp; k_0 (A-B) &amp;= k_1 (A+B) <span class="sc">\\</span></span>
+<span id="cb1-613"><a href="#cb1-613" aria-hidden="true" tabindex="-1"></a>&nbsp; &nbsp; k_{0}A-k_{0}B&amp;=k_{1}A+k_{1}B <span class="sc">\\</span></span>
+<span id="cb1-614"><a href="#cb1-614" aria-hidden="true" tabindex="-1"></a>&nbsp; &nbsp; (k_{0}-k_{1})A &amp; = (k_{0}+k_{1}) B </span>
+<span id="cb1-615"><a href="#cb1-615" aria-hidden="true" tabindex="-1"></a>\end{split}</span>
+<span id="cb1-616"><a href="#cb1-616" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-617"><a href="#cb1-617" aria-hidden="true" tabindex="-1"></a>Thus, we gain the final expression for $B$ as </span>
+<span id="cb1-618"><a href="#cb1-618" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-619"><a href="#cb1-619" aria-hidden="true" tabindex="-1"></a>B = \frac{k_{0}-k_{1}}{k_{0}+k_{1}}A</span>
+<span id="cb1-620"><a href="#cb1-620" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-621"><a href="#cb1-621" aria-hidden="true" tabindex="-1"></a>and for $C$, evidently, </span>
+<span id="cb1-622"><a href="#cb1-622" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-623"><a href="#cb1-623" aria-hidden="true" tabindex="-1"></a>C = \frac{2k_{0}}{k_{0}+k_{1}}A</span>
+<span id="cb1-624"><a href="#cb1-624" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-625"><a href="#cb1-625" aria-hidden="true" tabindex="-1"></a>Now, we have said about solving all constants. But unfortunately, we cannot do that for $A$. One might ask, why? The reason is rather simple but important to note, and does not come off as much of the physical realization itself. Consider the system of equations. They are, in certain form, homogeneous of the constants, and is a rank-2 linear system in a 3-dimensional space of solutions. That means the solution lives in a line, of infinitely many applicable solutions depends on what you parameterize. Indeed, one can flip the script and take $B$ as the free variable instead, so is for $C$. The equation itself carries *no meaningful physics*, until such physic is provoked. For simplicity’s sake, it is often set $A=1$, as well to carry physical normalization solution meaning. </span>
+<span id="cb1-626"><a href="#cb1-626" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-627"><a href="#cb1-627" aria-hidden="true" tabindex="-1"></a>___</span>
+<span id="cb1-628"><a href="#cb1-628" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-629"><a href="#cb1-629" aria-hidden="true" tabindex="-1"></a>Now, let us return to the probability current density briefly for a while. Formally, we need to ground the concept of the *current* as is. For information, might as well see [here](https://www.asc.ohio-state.edu/jayaprakash.1/631/current10.pdf). The product of the wavefunction and its complex conjugate, is the probability density for the position of a particle in *one* dimension, i.e., $|\Psi(x,t)|^2\:dx$, and subsequently 3D cubic density for $|\Psi(x,y,z,t)|^2\:dxdydz$. It yields the probability of finding a particle described by the wavefunction, in an infinitesimal element $d(q)$ of the coordinate packet at time $t$. Separable solution removes the time axis, but still. More specifically, this is the probability that when measurements of the position are made on an ensemble of independent, identically prepared particles each of which is described by the wavefunction $\Psi$, the result lies between $x$ and $x+dx$, and so on. </span>
+<span id="cb1-630"><a href="#cb1-630" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-631"><a href="#cb1-631" aria-hidden="true" tabindex="-1"></a>The idea of **current** is that when something is conserved, for example, charge, then the change in the amount of charge in a spatial region in some interval of time is equal to the amount of charge that leaves or enters the region. They cannot disappear especially since you enforce conservatism. In electrodynamics and fluid dynamics, such is called the *continuity equation* as analogue for conservation law, and is usually stated as</span>
+<span id="cb1-632"><a href="#cb1-632" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-633"><a href="#cb1-633" aria-hidden="true" tabindex="-1"></a>\frac{\partial \lambda(x,t)}{\partial t} + \frac{\partial j(x,t)}{\partial x} = 0</span>
+<span id="cb1-634"><a href="#cb1-634" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-635"><a href="#cb1-635" aria-hidden="true" tabindex="-1"></a>for current $j(x,t)$, the density region $\lambda(x,t)$ all of which must add up to zero. This is not mandatory, but *mandatory* in the sense of conservative law that you agree on contract. The same applies in quantum mechanics case. While the derivation is long and tedious, the probability current formulation is expressed as</span>
+<span id="cb1-636"><a href="#cb1-636" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-637"><a href="#cb1-637" aria-hidden="true" tabindex="-1"></a>j(x,t) = \frac{\hbar}{2im} \left( \psi^{*} \nabla_{q}\psi - \psi \nabla_{q}\psi^* \right) = \left( \psi^{*} \frac{\partial}{\partial x} \psi - \psi \frac{\partial}{\partial x}\psi^* \right)</span>
+<span id="cb1-638"><a href="#cb1-638" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-639"><a href="#cb1-639" aria-hidden="true" tabindex="-1"></a>The above equation enables us to derive the result that when a wave function is normalized at one instant it remains normalized. Using such calculation, one can then turn out to calculate the current on reflection, the $R$-reflection ratio, and $T$-transmission ratio. For a plane wave, the probability current is calculated as </span>
+<span id="cb1-640"><a href="#cb1-640" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-641"><a href="#cb1-641" aria-hidden="true" tabindex="-1"></a>j = \frac{\hbar k}{m}|A|^2, \quad \psi = Ae^{ikx-i\omega t}</span>
+<span id="cb1-642"><a href="#cb1-642" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-643"><a href="#cb1-643" aria-hidden="true" tabindex="-1"></a>Using the same formulation to calculate the incident, reflected and transmitted current, we gain: </span>
+<span id="cb1-644"><a href="#cb1-644" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-645"><a href="#cb1-645" aria-hidden="true" tabindex="-1"></a>j_{in} = \frac{\hbar k_0}{m}|A|^2, \quad j_{rf} = -\frac{\hbar k_0}{m} |B|^{2} , \quad j_{trm} = \frac{\hbar k_{1}}{m} |C|^2</span>
+<span id="cb1-646"><a href="#cb1-646" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-647"><a href="#cb1-647" aria-hidden="true" tabindex="-1"></a>Since from the definition, we have </span>
+<span id="cb1-648"><a href="#cb1-648" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-649"><a href="#cb1-649" aria-hidden="true" tabindex="-1"></a>R = \frac{|j_{rf}|}{j_{in}} = \left| \frac{B}{A} \right|^2, \quad T = \frac{j_{trm}}{j_{in}} = \frac{k_1}{k_0}\left| \frac{C}{A} \right|^2</span>
+<span id="cb1-650"><a href="#cb1-650" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-651"><a href="#cb1-651" aria-hidden="true" tabindex="-1"></a>the two ratios returns by substitutions as </span>
+<span id="cb1-652"><a href="#cb1-652" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-653"><a href="#cb1-653" aria-hidden="true" tabindex="-1"></a>R = \left(\frac{k_0 - k_1}{k_0+k_1}\right)^2, \quad T = \frac{4k_0 k_1}{(k_0 + k_1)^2}</span>
+<span id="cb1-654"><a href="#cb1-654" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-655"><a href="#cb1-655" aria-hidden="true" tabindex="-1"></a>The conservation law of $R+T=1$ is left there for self-derivation, and indeed equals to what is desired. </span>
+<span id="cb1-656"><a href="#cb1-656" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-657"><a href="#cb1-657" aria-hidden="true" tabindex="-1"></a>___</span>
+<span id="cb1-658"><a href="#cb1-658" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-659"><a href="#cb1-659" aria-hidden="true" tabindex="-1"></a>The second case is for where $E&lt;V(x)$. In classical mechanics, this situation corresponds to an incident particle that does not have enough kinetic energy to get past the potential barrier, and therefore is reflected at $x=0$. Here, the picture is rather simple. Quantum mechanically, the Schrodinger equation and the wavefunction will be resolved by solving in the $x&gt;0$ region, as </span>
+<span id="cb1-660"><a href="#cb1-660" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-661"><a href="#cb1-661" aria-hidden="true" tabindex="-1"></a>\left(\frac{d^2}{dx^2}- k_{2}^{2}\right)\psi_{II}(x) = 0</span>
+<span id="cb1-662"><a href="#cb1-662" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-663"><a href="#cb1-663" aria-hidden="true" tabindex="-1"></a>for $k_{2}^{2}= 2m(V_{0}-E)/\hbar^{2}$. This equation has the solution of </span>
+<span id="cb1-664"><a href="#cb1-664" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-665"><a href="#cb1-665" aria-hidden="true" tabindex="-1"></a>\psi_{II}(x) = C e^{k_2 x} + D e^{-k_2 x}.</span>
+<span id="cb1-666"><a href="#cb1-666" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-667"><a href="#cb1-667" aria-hidden="true" tabindex="-1"></a>Since the region $x&gt;0$ extends to $+\infty$, the term $e^{k_2 x}$ diverges as $x \to +\infty$ and is therefore not physically admissible. We must set</span>
+<span id="cb1-668"><a href="#cb1-668" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-669"><a href="#cb1-669" aria-hidden="true" tabindex="-1"></a>C = 0,</span>
+<span id="cb1-670"><a href="#cb1-670" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-671"><a href="#cb1-671" aria-hidden="true" tabindex="-1"></a>so that the wavefunction in region II is</span>
+<span id="cb1-672"><a href="#cb1-672" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-673"><a href="#cb1-673" aria-hidden="true" tabindex="-1"></a>\psi_{II}(x) = D e^{-k_2 x}, \qquad x&gt;0.</span>
+<span id="cb1-674"><a href="#cb1-674" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-675"><a href="#cb1-675" aria-hidden="true" tabindex="-1"></a>In the region $x&lt;0$, where $V(x)=0$, the Schrödinger equation admits oscillatory solutions. The general stationary solution is</span>
+<span id="cb1-676"><a href="#cb1-676" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-677"><a href="#cb1-677" aria-hidden="true" tabindex="-1"></a>\psi_I(x) = A e^{ik_0 x} + B e^{-ik_0 x},</span>
+<span id="cb1-678"><a href="#cb1-678" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-679"><a href="#cb1-679" aria-hidden="true" tabindex="-1"></a>with</span>
+<span id="cb1-680"><a href="#cb1-680" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-681"><a href="#cb1-681" aria-hidden="true" tabindex="-1"></a>k_0 = \sqrt{\frac{2mE}{\hbar^2}}.</span>
+<span id="cb1-682"><a href="#cb1-682" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-683"><a href="#cb1-683" aria-hidden="true" tabindex="-1"></a>The coefficients $A$, $B$, and $D$ are determined (up to an overall scale) by imposing continuity of the wavefunction and its first derivative at $x=0$:</span>
+<span id="cb1-684"><a href="#cb1-684" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-685"><a href="#cb1-685" aria-hidden="true" tabindex="-1"></a>\psi_I(0) = \psi_{II}(0), \qquad \psi_I'(0) = \psi_{II}'(0).</span>
+<span id="cb1-686"><a href="#cb1-686" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-687"><a href="#cb1-687" aria-hidden="true" tabindex="-1"></a>These conditions give us </span>
+<span id="cb1-688"><a href="#cb1-688" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-689"><a href="#cb1-689" aria-hidden="true" tabindex="-1"></a>A + B = D, \quad ik_0(A - B) = -k_2 D.</span>
+<span id="cb1-690"><a href="#cb1-690" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-691"><a href="#cb1-691" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-692"><a href="#cb1-692" aria-hidden="true" tabindex="-1"></a>Solving for the ratio of amplitudes, we find</span>
+<span id="cb1-693"><a href="#cb1-693" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-694"><a href="#cb1-694" aria-hidden="true" tabindex="-1"></a>\frac{B}{A} = \frac{k_0 - i k_2}{k_0 + i k_2}.</span>
+<span id="cb1-695"><a href="#cb1-695" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-696"><a href="#cb1-696" aria-hidden="true" tabindex="-1"></a>The reflection coefficient $R$ is defined as the ratio of reflected probability current to incident probability current. Since both waves are in the same region and have the same wave number $k_0$, this reduces to</span>
+<span id="cb1-697"><a href="#cb1-697" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-698"><a href="#cb1-698" aria-hidden="true" tabindex="-1"></a>R = \left|\frac{B}{A}\right|^2</span>
+<span id="cb1-699"><a href="#cb1-699" aria-hidden="true" tabindex="-1"></a>= \left|\frac{k_0 - i k_2}{k_0 + i k_2}\right|^2</span>
+<span id="cb1-700"><a href="#cb1-700" aria-hidden="true" tabindex="-1"></a>= 1.</span>
+<span id="cb1-701"><a href="#cb1-701" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-702"><a href="#cb1-702" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-703"><a href="#cb1-703" aria-hidden="true" tabindex="-1"></a>Thus, for $E &lt; V_0$, the particle is totally reflected. However, the wavefunction does not vanish in the classically forbidden region $x&gt;0$, but instead decays exponentially. The characteristic decay length,</span>
+<span id="cb1-704"><a href="#cb1-704" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-705"><a href="#cb1-705" aria-hidden="true" tabindex="-1"></a>\ell = \frac{1}{k_2} = \frac{\hbar}{\sqrt{2m(V_0 - E)}},</span>
+<span id="cb1-706"><a href="#cb1-706" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-707"><a href="#cb1-707" aria-hidden="true" tabindex="-1"></a>is known as the penetration depth and has no classical analogue. However, we note that it is fully interpretative and probabilistic picture, instead of epistemic identification in quantum cases. </span>
+<span id="cb1-708"><a href="#cb1-708" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-709"><a href="#cb1-709" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-710"><a href="#cb1-710" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-711"><a href="#cb1-711" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
