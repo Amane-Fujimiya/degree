@@ -298,6 +298,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#infinite-potential-well" id="toc-infinite-potential-well" class="nav-link" data-scroll-target="#infinite-potential-well"><span class="header-section-number">8.9.1</span> Infinite potential well</a></li>
   <li><a href="#finite-step-potential" id="toc-finite-step-potential" class="nav-link" data-scroll-target="#finite-step-potential"><span class="header-section-number">8.9.2</span> Finite step potential</a></li>
+  <li><a href="#quantum-harmonic-oscillator" id="toc-quantum-harmonic-oscillator" class="nav-link" data-scroll-target="#quantum-harmonic-oscillator"><span class="header-section-number">8.9.3</span> Quantum Harmonic Oscillator</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/edit/main/book/book/content/qphys/qphys2.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/blob/main/book/book/content/qphys/qphys2.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
@@ -761,10 +762,107 @@ R = \left|\frac{B}{A}\right|^2
 <p>Thus, for <span class="math inline">\(E &lt; V_0\)</span>, the particle is totally reflected. However, the wavefunction does not vanish in the classically forbidden region <span class="math inline">\(x&gt;0\)</span>, but instead decays exponentially. The characteristic decay length, <span class="math display">\[
 \ell = \frac{1}{k_2} = \frac{\hbar}{\sqrt{2m(V_0 - E)}},
 \]</span> is known as the penetration depth and has no classical analogue. However, we note that it is fully interpretative and probabilistic picture, instead of epistemic identification in quantum cases.</p>
+</section>
+<section id="quantum-harmonic-oscillator" class="level3" data-number="8.9.3">
+<h3 data-number="8.9.3" class="anchored" data-anchor-id="quantum-harmonic-oscillator"><span class="header-section-number">8.9.3</span> Quantum Harmonic Oscillator</h3>
+<p>When we consider the quantum harmonic oscillator, the situation turns out to be rather simpler than before. Instead of a piecewise system, the potential here is defined as <span class="math display">\[
+V(x) = \frac{1}{2} m\omega^2 x^2
+\]</span> thus making the total form of the Hamiltonian in the equation <span class="math inline">\(H=T+U\)</span> as <span class="math display">\[
+H(\psi) = \left( \frac{-\hbar^2}{2m} \frac{d^2}{dx^2} + \frac{m\omega^2 x^2}{2} \right)\psi
+\]</span> The form of <span class="math inline">\(V(x)\)</span> is an approximation of the bounding potential for the problem of solving bounded states. Specifically, one studies it because of its exact solution, node theorem validity, and as an effective approximation to many systems. A bit is needed to clarify on both now and the previous posture of finite system. There are two sorts of states in quantum mechanics:</p>
+<ol type="1">
+<li><strong>Bound states</strong>: the particle is somewhat localized and cannot escape the potential.</li>
+<li><strong>Unbound states</strong>: the particle can escape the potential.</li>
+</ol>
+<p>For the same potential, whether something is a bound state or not depends on the energy considered (see more of this part on harmonic oscillator from <a href="https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/808334d09369e3a726f6f20d82315c20_MIT8_04S13_Lec08.pdf">this particular lecture</a>). Of a harmonic oscillator surrounding a concentration equilibrium point, we can expand its form into a Taylor series, and if we stay close to such equilibrium point, we can drop terms other than second-order, such as: <span class="math display">\[
+V(x) = \sum^{\infty}_{j=0} \frac{1}{j!} \frac{\partial^{j}}{\partial x_{0}^{j}} V(x_{0}) (x-x_{0})^{j} \approx \frac{1}{2} \frac{\partial^2}{\partial x_{0}^{2}} V(x_{0}) (x-x_{0})^2
+\]</span> where the second partial derivative acts like the spring constant in a classical mechanical oscillator. Knowing how the spring constant relates to the oscillation frequency and redefining the origin for convenience (basically saying that we should just let it go for <span class="math inline">\(x=0\)</span>), the formulation is exactly <span class="math inline">\(1/2m\omega^{2}x^{2}\)</span> as before. The Schrodinger equation by then is to be <span class="math display">\[
+-\frac{\hbar}{2m} \frac{\partial^2}{\partial x^2} \psi(x) + \frac{1}{2} m\omega^2 x^2\psi(x) = E_{n}\psi(x)
+\]</span> Let us see what we already know. From dimensional analysis, we know that <span class="math inline">\(E\propto \hbar \omega\)</span>. From the uncertainty principle, it is also the same for <span class="math inline">\(E_{0}\)</span>. The energy operator is <span class="math display">\[
+\hat{E} = \frac{\hat{p}^2}{2m} + \frac{1}{2} m\omega^2 \hat{x}^{2}
+\]</span> Thus, we get the Schrodinger equation for stationary system with elaboration as <span class="math display">\[
+\begin{split}
+- \frac{d^{2}}{dx^{2}}\psi＋ \frac{m^{2}\omega^{2}x^{2}}{\hbar} \psi = \frac{2mE}{\hbar^{2}}\psi
+\end{split}
+\]</span> Divide the two sides by <span class="math inline">\(m\omega/\hbar\)</span>, we get <span class="math display">\[
+-\frac{\hbar}{m\omega} \frac{d^{2}}{dx^{2}}\psi + \frac{m\omega}{\hbar}x^{2}\psi = \frac{2E}{\hbar \omega} \psi
+\]</span> Accordingly, we can then set <span class="math inline">\(\xi=\sqrt{ m\omega/\hbar }x\)</span>, and substitute it of the normalization terms into the equation, to get: <span class="math display">\[
+d\xi=\sqrt{ \frac{m\omega}{\hbar} }dx , \quad (d\xi)^{2}= \frac{m\omega}{\hbar}dx^{2}
+\]</span> or <span class="math display">\[
+-\frac{d^{2}}{d\xi^{2}}\psi+\xi^{2}\psi=\frac{2E}{\omega \hbar}\psi
+\]</span> or again, in certain way of mannerism, <span class="math display">\[
+-\frac{d^{2}\psi}{d\xi^{2}}+ \xi^{2}\psi=\epsilon \psi, \quad \epsilon = \frac{2E}{\hbar \omega}
+\]</span> which to let it look more like a non-dimensional form, we set it as <span class="math display">\[
+\frac{d^2}{d\xi^2}\psi = (\xi^2 - \epsilon)\psi
+\]</span> This is certainly better looked, but not any easier. To make things easier, we need to develop some more mathematical techniques, which will be introduced shortly.</p>
+<section id="asymptotic-analysis" class="level4" data-number="8.9.3.1">
+<h4 data-number="8.9.3.1" class="anchored" data-anchor-id="asymptotic-analysis"><span class="header-section-number">8.9.3.1</span> Asymptotic analysis</h4>
+<p>Let us suppose that we are solving the equation, <span class="math display">\[
+\frac{\partial f(x)}{\partial x} + \left(1+\frac{1}{x}\right)f(x) = 0
+\]</span> In asymptotic analysis, we look at different limits, of which for now we consider the scalability factor, that <span class="math display">\[
+1+\frac{1}{x} \sim \frac{1}{x} , \quad x\to 0
+\]</span> as the term <span class="math inline">\(1/x\)</span> dominates around this point, thus <span class="math inline">\(1\)</span> can be totally neglected. Thus means that <span class="math display">\[
+\frac{\partial}{\partial x}f(x) + \frac{f(x)}{x} = 0
+\]</span> Concretely, around <span class="math inline">\(x\to 0\)</span>, it effectively means that the dominant balance in the differential equation is between the derivative term and the singular coefficient <span class="math inline">\(\frac{1}{x}f(x)\)</span>. In other words, the contribution of the constant term multiplying <span class="math inline">\(f(x)\)</span> is subleading in this limit and does not affect the leading-order behaviour of the solution. At leading order, the equation therefore reduces to <span class="math display">\[
+\frac{\partial f(x)}{\partial x} + \frac{1}{x} f(x) \sim 0,
+\quad x \to 0,
+\]</span> where the symbol <span class="math inline">\(\sim\)</span> indicates that the two sides agree to leading order in the asymptotic expansion near <span class="math inline">\(x=0\)</span>. It also means that <span class="math display">\[
+\frac{\partial f(x)}{\partial x} \sim -\frac{f(x)}{x}, \quad x\to 0
+\]</span> Solving this leading-order equation yields <span class="math display">\[
+f(x) \sim C\,x^{-1}, \quad x \to 0,
+\]</span> which characterizes the singular behaviour of the solution near the origin. This result should be understood as an asymptotic statement, namely that <span class="math inline">\(x\,f(x)\)</span> approaches a finite constant as <span class="math inline">\(x \to 0\)</span>, rather than as an exact solution of the original equation. Motivated by this asymptotic behaviour, we factor out the singular part of the solution by writing <span class="math display">\[
+f(x) = x^{-1} g(x),
+\]</span> where <span class="math inline">\(g(x)\)</span> is assumed to remain finite and well-behaved as <span class="math inline">\(x \to 0\)</span>. Substituting this expression into the original differential equation yields an exact equation for <span class="math inline">\(g(x)\)</span>. Carrying out the substitution, we obtain <span class="math display">\[
+\frac{\partial g(x)}{\partial x} + g(x) = 0,
+\]</span> which has the solution <span class="math display">\[
+g(x) = g_0 e^{-x}.
+\]</span> Thus again, the full solution may be written as <span class="math display">\[
+f(x) = g_0\,x^{-1} e^{-x},
+\]</span> which is consistent with the leading-order asymptotic behaviour <span class="math inline">\(f(x)\sim x^{-1}\)</span> as <span class="math inline">\(x\to 0\)</span>, while also capturing the subleading exponential dependence, which is an <strong>exact solution</strong>. The first approximation was just to make our lives easier, and there ended up being manageable inaccuracy with small fluctuation terms. The only way this can work is when we effectively forgo the smaller details, by having extreme behaviours setting of the differential equations.</p>
+</section>
+<section id="series-solution" class="level4" data-number="8.9.3.2">
+<h4 data-number="8.9.3.2" class="anchored" data-anchor-id="series-solution"><span class="header-section-number">8.9.3.2</span> Series solution</h4>
+<p>That said, what if we don’t even know how to solve the basic <span class="math display">\[
+\frac{\partial g(x)}{\partial x} + g(x) = 0
+\]</span> of which is now a roadblock? What can we do to solve it? We can, as the section indicated, use the <em>series method</em>. This method is rather simple, as it requires you to expand the function as a power series, i.e.&nbsp; <span class="math display">\[
+g(x) = \sum^{\infty}_{j=0}a_{j}x^{j}
+\]</span> and perhaps figure out what the coefficient needs to be. Now, we know that <span class="math display">\[
+\frac{\partial}{\partial x}g(x) = \sum^{\infty}_{j=0} ja_{j}x^{j-1} = \sum^{\infty}_{j=1}ja_{j}x^{j-1} = \sum^{\infty}_{s=0}(s+1)a_{s+1}x^{s}
+\]</span> first by removing the <span class="math inline">\(j=0\)</span> term and second by redefining <span class="math inline">\(s\equiv j -1\)</span>. But <span class="math inline">\(s\)</span> and <span class="math inline">\(j\)</span> are just labels, so we can indeed confine them to simple as <span class="math display">\[
+\frac{\partial g(x)}{\partial x} = \sum^{\infty}_{j=0} (j+1)a_{j+1}x^{j}
+\]</span> This means the differential equation is now <span class="math display">\[
+\sum^{\infty}_{j=0}((j+1)a_{j+1}+a_{j})x^{j} = 0
+\]</span> where the left side now is a polynomial in <span class="math inline">\(x\)</span>. if this is zero for all <span class="math inline">\(x\)</span>, then the overall coefficients are identically zero, or, <span class="math display">\[
+(j+1)a_{j+1}+a_{j} = 0
+\]</span> thus, rearranging, we get <span class="math display">\[
+a_{j+1} = - \frac{a_{j}}{j+1}
+\]</span> of which implies that the solution to <span class="math inline">\(a_{j}\)</span> is <span class="math display">\[
+a_{j} = \frac{(-1)^{j}}{j!}a_{0}
+\]</span> and hence, we gain, <span class="math display">\[
+g(x) = \sum^{\infty}_{j=0}a_{j}x^{j} = \sum^{\infty}_{j=0}a_{0} \frac{(-x)^{j}}{j!} = a_{0}\exp{(-x)}
+\]</span> The power series solutions are typically preferred, that is also why in later sections, you will see that we typically also use the expansion of <em>orthogonal polynomials</em>, such as the Legendre polynomial.</p>
+<hr>
+<p>Returning to the physical question. We have to solve <span class="math display">\[
+\frac{d^2}{d\xi^2}\psi = (\xi^2 - \epsilon)\psi
+\]</span> For <span class="math inline">\(\epsilon\to\pm\infty\)</span>, then <span class="math display">\[
+(\xi^{2}-\epsilon) \sim \xi^{2}
+\]</span> Thus, we can have <span class="math display">\[
+\frac{d^2}{d \xi^2}\psi \sim \xi^2 \psi
+\]</span> Now, we can guess the solution. Or rather, this type of second-order differential equation already has solution as <span class="math display">\[
+\psi(\xi) \approx A\exp{(-\xi/2)} + E\exp{(\xi^2/2)}
+\]</span> The <span class="math inline">\(B\)</span> is not normalizable, since it blows up into oblivion. Thus we can say that <span class="math inline">\(B\)</span> is physically impossible, and then choose only the term <span class="math inline">\(A\)</span> for it, hence results in <span class="math display">\[
+\psi(\xi) \to (\cdot)\exp{(-\xi^{2}/2)}
+\]</span> This suggests that we do the deeds and put <span class="math display">\[
+\psi(\xi) = h(\xi)\exp{(-\xi^2/2)}
+\]</span> in hopes that what remains, <span class="math inline">\(h(\xi)\)</span> has a simpler functional form than <span class="math inline">\(\psi(\xi)\)</span> itself. Differentiate the equation, we get <span class="math display">\[
+\frac{d\psi}{d\xi} = \left(\frac{dh}{d\xi}-\xi h\right)\exp{(-\xi^2/2)}
+\]</span> and the second derivative subsequently as $$</p>
+<p>$$</p>
 
 
 <!-- -->
 
+</section>
 </section>
 </section>
 
@@ -1940,9 +2038,187 @@ R = \left|\frac{B}{A}\right|^2
 <span id="cb1-706"><a href="#cb1-706" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb1-707"><a href="#cb1-707" aria-hidden="true" tabindex="-1"></a>is known as the penetration depth and has no classical analogue. However, we note that it is fully interpretative and probabilistic picture, instead of epistemic identification in quantum cases. </span>
 <span id="cb1-708"><a href="#cb1-708" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-709"><a href="#cb1-709" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-709"><a href="#cb1-709" aria-hidden="true" tabindex="-1"></a><span class="fu">### Quantum Harmonic Oscillator</span></span>
 <span id="cb1-710"><a href="#cb1-710" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-711"><a href="#cb1-711" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-711"><a href="#cb1-711" aria-hidden="true" tabindex="-1"></a>When we consider the quantum harmonic oscillator, the situation turns out to be rather simpler than before. Instead of a piecewise system, the potential here is defined as </span>
+<span id="cb1-712"><a href="#cb1-712" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-713"><a href="#cb1-713" aria-hidden="true" tabindex="-1"></a>V(x) = \frac{1}{2} m\omega^2 x^2</span>
+<span id="cb1-714"><a href="#cb1-714" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-715"><a href="#cb1-715" aria-hidden="true" tabindex="-1"></a>thus making the total form of the Hamiltonian in the equation $H=T+U$ as</span>
+<span id="cb1-716"><a href="#cb1-716" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-717"><a href="#cb1-717" aria-hidden="true" tabindex="-1"></a>H(\psi) = \left( \frac{-\hbar^2}{2m} \frac{d^2}{dx^2} + \frac{m\omega^2 x^2}{2} \right)\psi</span>
+<span id="cb1-718"><a href="#cb1-718" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-719"><a href="#cb1-719" aria-hidden="true" tabindex="-1"></a>The form of $V(x)$ is an approximation of the bounding potential for the problem of solving bounded states. Specifically, one studies it because of its exact solution, node theorem validity, and as an effective approximation to many systems. A bit is needed to clarify on both now and the previous posture of finite system. There are two sorts of states in quantum mechanics: </span>
+<span id="cb1-720"><a href="#cb1-720" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-721"><a href="#cb1-721" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Bound states**: the particle is somewhat localized and cannot escape the potential. </span>
+<span id="cb1-722"><a href="#cb1-722" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Unbound states**: the particle can escape the potential.</span>
+<span id="cb1-723"><a href="#cb1-723" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-724"><a href="#cb1-724" aria-hidden="true" tabindex="-1"></a>For the same potential, whether something is a bound state or not depends on the energy considered (see more of this part on harmonic oscillator from <span class="co">[</span><span class="ot">this particular lecture</span><span class="co">](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/808334d09369e3a726f6f20d82315c20_MIT8_04S13_Lec08.pdf)</span>). Of a harmonic oscillator surrounding a concentration equilibrium point, we can expand its form into a Taylor series, and if we stay close to such equilibrium point, we can drop terms other than second-order, such as: </span>
+<span id="cb1-725"><a href="#cb1-725" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-726"><a href="#cb1-726" aria-hidden="true" tabindex="-1"></a>V(x) = \sum^{\infty}_{j=0} \frac{1}{j!} \frac{\partial^{j}}{\partial x_{0}^{j}} V(x_{0}) (x-x_{0})^{j} \approx \frac{1}{2} \frac{\partial^2}{\partial x_{0}^{2}} V(x_{0}) (x-x_{0})^2</span>
+<span id="cb1-727"><a href="#cb1-727" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-728"><a href="#cb1-728" aria-hidden="true" tabindex="-1"></a>where the second partial derivative acts like the spring constant in a classical mechanical oscillator. Knowing how the spring constant relates to the oscillation frequency and redefining the origin for convenience (basically saying that we should just let it go for $x=0$), the formulation is exactly $1/2m\omega^{2}x^{2}$ as before. The Schrodinger equation by then is to be</span>
+<span id="cb1-729"><a href="#cb1-729" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-730"><a href="#cb1-730" aria-hidden="true" tabindex="-1"></a>-\frac{\hbar}{2m} \frac{\partial^2}{\partial x^2} \psi(x) + \frac{1}{2} m\omega^2 x^2\psi(x) = E_{n}\psi(x)</span>
+<span id="cb1-731"><a href="#cb1-731" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-732"><a href="#cb1-732" aria-hidden="true" tabindex="-1"></a>Let us see what we already know. From dimensional analysis, we know that $E\propto \hbar \omega$. From the uncertainty principle, it is also the same for $E_{0}$. The energy operator is </span>
+<span id="cb1-733"><a href="#cb1-733" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-734"><a href="#cb1-734" aria-hidden="true" tabindex="-1"></a>\hat{E} = \frac{\hat{p}^2}{2m} + \frac{1}{2} m\omega^2 \hat{x}^{2}</span>
+<span id="cb1-735"><a href="#cb1-735" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-736"><a href="#cb1-736" aria-hidden="true" tabindex="-1"></a>Thus, we get the Schrodinger equation for stationary system with elaboration as </span>
+<span id="cb1-737"><a href="#cb1-737" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-738"><a href="#cb1-738" aria-hidden="true" tabindex="-1"></a>\begin{split}</span>
+<span id="cb1-739"><a href="#cb1-739" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>\frac{d^{2}}{dx^{2}}\psi＋ \frac{m^{2}\omega^{2}x^{2}}{\hbar} \psi = \frac{2mE}{\hbar^{2}}\psi</span>
+<span id="cb1-740"><a href="#cb1-740" aria-hidden="true" tabindex="-1"></a>\end{split}</span>
+<span id="cb1-741"><a href="#cb1-741" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-742"><a href="#cb1-742" aria-hidden="true" tabindex="-1"></a>Divide the two sides by $m\omega/\hbar$, we get </span>
+<span id="cb1-743"><a href="#cb1-743" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-744"><a href="#cb1-744" aria-hidden="true" tabindex="-1"></a>-\frac{\hbar}{m\omega} \frac{d^{2}}{dx^{2}}\psi + \frac{m\omega}{\hbar}x^{2}\psi = \frac{2E}{\hbar \omega} \psi</span>
+<span id="cb1-745"><a href="#cb1-745" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-746"><a href="#cb1-746" aria-hidden="true" tabindex="-1"></a>Accordingly, we can then set $\xi=\sqrt{ m\omega/\hbar }x$, and substitute it of the normalization terms into the equation, to get:</span>
+<span id="cb1-747"><a href="#cb1-747" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-748"><a href="#cb1-748" aria-hidden="true" tabindex="-1"></a>d\xi=\sqrt{ \frac{m\omega}{\hbar} }dx , \quad (d\xi)^{2}= \frac{m\omega}{\hbar}dx^{2}</span>
+<span id="cb1-749"><a href="#cb1-749" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-750"><a href="#cb1-750" aria-hidden="true" tabindex="-1"></a>or </span>
+<span id="cb1-751"><a href="#cb1-751" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-752"><a href="#cb1-752" aria-hidden="true" tabindex="-1"></a>-\frac{d^{2}}{d\xi^{2}}\psi+\xi^{2}\psi=\frac{2E}{\omega \hbar}\psi</span>
+<span id="cb1-753"><a href="#cb1-753" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-754"><a href="#cb1-754" aria-hidden="true" tabindex="-1"></a>or again, in certain way of mannerism, </span>
+<span id="cb1-755"><a href="#cb1-755" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-756"><a href="#cb1-756" aria-hidden="true" tabindex="-1"></a>-\frac{d^{2}\psi}{d\xi^{2}}+ \xi^{2}\psi=\epsilon \psi, \quad \epsilon = \frac{2E}{\hbar \omega}</span>
+<span id="cb1-757"><a href="#cb1-757" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-758"><a href="#cb1-758" aria-hidden="true" tabindex="-1"></a>which to let it look more like a non-dimensional form, we set it as </span>
+<span id="cb1-759"><a href="#cb1-759" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-760"><a href="#cb1-760" aria-hidden="true" tabindex="-1"></a>\frac{d^2}{d\xi^2}\psi = (\xi^2 - \epsilon)\psi</span>
+<span id="cb1-761"><a href="#cb1-761" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-762"><a href="#cb1-762" aria-hidden="true" tabindex="-1"></a>This is certainly better looked, but not any easier. To make things easier, we need to develop some more mathematical techniques, which will be introduced shortly. </span>
+<span id="cb1-763"><a href="#cb1-763" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-764"><a href="#cb1-764" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Asymptotic analysis</span></span>
+<span id="cb1-765"><a href="#cb1-765" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-766"><a href="#cb1-766" aria-hidden="true" tabindex="-1"></a>Let us suppose that we are solving the equation, </span>
+<span id="cb1-767"><a href="#cb1-767" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-768"><a href="#cb1-768" aria-hidden="true" tabindex="-1"></a>\frac{\partial f(x)}{\partial x} + \left(1+\frac{1}{x}\right)f(x) = 0</span>
+<span id="cb1-769"><a href="#cb1-769" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-770"><a href="#cb1-770" aria-hidden="true" tabindex="-1"></a>In asymptotic analysis, we look at different limits, of which for now we consider the scalability factor, that</span>
+<span id="cb1-771"><a href="#cb1-771" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-772"><a href="#cb1-772" aria-hidden="true" tabindex="-1"></a>1+\frac{1}{x} \sim \frac{1}{x} , \quad x\to 0</span>
+<span id="cb1-773"><a href="#cb1-773" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-774"><a href="#cb1-774" aria-hidden="true" tabindex="-1"></a>as the term $1/x$ dominates around this point, thus $1$ can be totally neglected. Thus means that </span>
+<span id="cb1-775"><a href="#cb1-775" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-776"><a href="#cb1-776" aria-hidden="true" tabindex="-1"></a>\frac{\partial}{\partial x}f(x) + \frac{f(x)}{x} = 0</span>
+<span id="cb1-777"><a href="#cb1-777" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-778"><a href="#cb1-778" aria-hidden="true" tabindex="-1"></a>Concretely, around $x\to 0$, it effectively means that the dominant balance in the differential equation is between the derivative term and the singular coefficient $\frac{1}{x}f(x)$. In other words, the contribution of the constant term multiplying $f(x)$ is subleading in this limit and does not affect the leading-order behaviour</span>
+<span id="cb1-779"><a href="#cb1-779" aria-hidden="true" tabindex="-1"></a>of the solution. At leading order, the equation therefore reduces to</span>
+<span id="cb1-780"><a href="#cb1-780" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-781"><a href="#cb1-781" aria-hidden="true" tabindex="-1"></a>\frac{\partial f(x)}{\partial x} + \frac{1}{x} f(x) \sim 0,</span>
+<span id="cb1-782"><a href="#cb1-782" aria-hidden="true" tabindex="-1"></a>\quad x \to 0,</span>
+<span id="cb1-783"><a href="#cb1-783" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-784"><a href="#cb1-784" aria-hidden="true" tabindex="-1"></a>where the symbol $\sim$ indicates that the two sides agree to leading order in the</span>
+<span id="cb1-785"><a href="#cb1-785" aria-hidden="true" tabindex="-1"></a>asymptotic expansion near $x=0$. It also means that </span>
+<span id="cb1-786"><a href="#cb1-786" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-787"><a href="#cb1-787" aria-hidden="true" tabindex="-1"></a>\frac{\partial f(x)}{\partial x} \sim -\frac{f(x)}{x}, \quad x\to 0</span>
+<span id="cb1-788"><a href="#cb1-788" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-789"><a href="#cb1-789" aria-hidden="true" tabindex="-1"></a>Solving this leading-order equation yields</span>
+<span id="cb1-790"><a href="#cb1-790" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-791"><a href="#cb1-791" aria-hidden="true" tabindex="-1"></a>f(x) \sim C\,x^{-1}, \quad x \to 0,</span>
+<span id="cb1-792"><a href="#cb1-792" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-793"><a href="#cb1-793" aria-hidden="true" tabindex="-1"></a>which characterizes the singular behaviour of the solution near the origin. This result should be understood as an asymptotic statement, namely that $x\,f(x)$ approaches a finite constant as $x \to 0$, rather than as an exact solution of the original equation. Motivated by this asymptotic behaviour, we factor out the singular part of the</span>
+<span id="cb1-794"><a href="#cb1-794" aria-hidden="true" tabindex="-1"></a>solution by writing</span>
+<span id="cb1-795"><a href="#cb1-795" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-796"><a href="#cb1-796" aria-hidden="true" tabindex="-1"></a>f(x) = x^{-1} g(x),</span>
+<span id="cb1-797"><a href="#cb1-797" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-798"><a href="#cb1-798" aria-hidden="true" tabindex="-1"></a>where $g(x)$ is assumed to remain finite and well-behaved as $x \to 0$. Substituting this expression into the original differential equation yields an exact equation for $g(x)$. Carrying out the substitution, we obtain</span>
+<span id="cb1-799"><a href="#cb1-799" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-800"><a href="#cb1-800" aria-hidden="true" tabindex="-1"></a>\frac{\partial g(x)}{\partial x} + g(x) = 0,</span>
+<span id="cb1-801"><a href="#cb1-801" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-802"><a href="#cb1-802" aria-hidden="true" tabindex="-1"></a>which has the solution</span>
+<span id="cb1-803"><a href="#cb1-803" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-804"><a href="#cb1-804" aria-hidden="true" tabindex="-1"></a>g(x) = g_0 e^{-x}.</span>
+<span id="cb1-805"><a href="#cb1-805" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-806"><a href="#cb1-806" aria-hidden="true" tabindex="-1"></a>Thus again, the full solution may be written as</span>
+<span id="cb1-807"><a href="#cb1-807" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-808"><a href="#cb1-808" aria-hidden="true" tabindex="-1"></a>f(x) = g_0\,x^{-1} e^{-x},</span>
+<span id="cb1-809"><a href="#cb1-809" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-810"><a href="#cb1-810" aria-hidden="true" tabindex="-1"></a>which is consistent with the leading-order asymptotic behaviour $f(x)\sim x^{-1}$ as $x\to 0$, while also capturing the subleading exponential dependence, which is an **exact solution**. The first approximation was just to make our lives easier, and there ended up being manageable inaccuracy with small fluctuation terms. The only way this can work is when we effectively forgo the smaller details, by having extreme behaviours setting of the differential equations. </span>
+<span id="cb1-811"><a href="#cb1-811" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-812"><a href="#cb1-812" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Series solution</span></span>
+<span id="cb1-813"><a href="#cb1-813" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-814"><a href="#cb1-814" aria-hidden="true" tabindex="-1"></a>That said, what if we don't even know how to solve the basic </span>
+<span id="cb1-815"><a href="#cb1-815" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-816"><a href="#cb1-816" aria-hidden="true" tabindex="-1"></a>\frac{\partial g(x)}{\partial x} + g(x) = 0</span>
+<span id="cb1-817"><a href="#cb1-817" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-818"><a href="#cb1-818" aria-hidden="true" tabindex="-1"></a>of which is now a roadblock? What can we do to solve it? We can, as the section indicated, use the *series method*. This method is rather simple, as it requires you to expand the function as a power series, i.e. </span>
+<span id="cb1-819"><a href="#cb1-819" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-820"><a href="#cb1-820" aria-hidden="true" tabindex="-1"></a>g(x) = \sum^{\infty}_{j=0}a_{j}x^{j}</span>
+<span id="cb1-821"><a href="#cb1-821" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-822"><a href="#cb1-822" aria-hidden="true" tabindex="-1"></a>and perhaps figure out what the coefficient needs to be. Now, we know that </span>
+<span id="cb1-823"><a href="#cb1-823" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-824"><a href="#cb1-824" aria-hidden="true" tabindex="-1"></a>\frac{\partial}{\partial x}g(x) = \sum^{\infty}_{j=0} ja_{j}x^{j-1} = \sum^{\infty}_{j=1}ja_{j}x^{j-1} = \sum^{\infty}_{s=0}(s+1)a_{s+1}x^{s}</span>
+<span id="cb1-825"><a href="#cb1-825" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-826"><a href="#cb1-826" aria-hidden="true" tabindex="-1"></a>first by removing the $j=0$ term and second by redefining $s\equiv j -1$. But $s$ and $j$ are just labels, so we can indeed confine them to simple as </span>
+<span id="cb1-827"><a href="#cb1-827" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-828"><a href="#cb1-828" aria-hidden="true" tabindex="-1"></a>\frac{\partial g(x)}{\partial x} = \sum^{\infty}_{j=0} (j+1)a_{j+1}x^{j}</span>
+<span id="cb1-829"><a href="#cb1-829" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-830"><a href="#cb1-830" aria-hidden="true" tabindex="-1"></a>This means the differential equation is now </span>
+<span id="cb1-831"><a href="#cb1-831" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-832"><a href="#cb1-832" aria-hidden="true" tabindex="-1"></a>\sum^{\infty}_{j=0}((j+1)a_{j+1}+a_{j})x^{j} = 0</span>
+<span id="cb1-833"><a href="#cb1-833" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-834"><a href="#cb1-834" aria-hidden="true" tabindex="-1"></a>where the left side now is a polynomial in $x$. if this is zero for all $x$, then the overall coefficients are identically zero, or, </span>
+<span id="cb1-835"><a href="#cb1-835" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-836"><a href="#cb1-836" aria-hidden="true" tabindex="-1"></a>(j+1)a_{j+1}+a_{j} = 0</span>
+<span id="cb1-837"><a href="#cb1-837" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-838"><a href="#cb1-838" aria-hidden="true" tabindex="-1"></a>thus, rearranging, we get </span>
+<span id="cb1-839"><a href="#cb1-839" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-840"><a href="#cb1-840" aria-hidden="true" tabindex="-1"></a>a_{j+1} = - \frac{a_{j}}{j+1}</span>
+<span id="cb1-841"><a href="#cb1-841" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-842"><a href="#cb1-842" aria-hidden="true" tabindex="-1"></a>of which implies that the solution to $a_{j}$ is</span>
+<span id="cb1-843"><a href="#cb1-843" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-844"><a href="#cb1-844" aria-hidden="true" tabindex="-1"></a>a_{j} = \frac{(-1)^{j}}{j!}a_{0}</span>
+<span id="cb1-845"><a href="#cb1-845" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-846"><a href="#cb1-846" aria-hidden="true" tabindex="-1"></a>and hence, we gain,</span>
+<span id="cb1-847"><a href="#cb1-847" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-848"><a href="#cb1-848" aria-hidden="true" tabindex="-1"></a>g(x) = \sum^{\infty}_{j=0}a_{j}x^{j} = \sum^{\infty}_{j=0}a_{0} \frac{(-x)^{j}}{j!} = a_{0}\exp{(-x)}</span>
+<span id="cb1-849"><a href="#cb1-849" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-850"><a href="#cb1-850" aria-hidden="true" tabindex="-1"></a>The power series solutions are typically preferred, that is also why in later sections, you will see that we typically also use the expansion of *orthogonal polynomials*, such as the Legendre polynomial. </span>
+<span id="cb1-851"><a href="#cb1-851" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-852"><a href="#cb1-852" aria-hidden="true" tabindex="-1"></a>___</span>
+<span id="cb1-853"><a href="#cb1-853" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-854"><a href="#cb1-854" aria-hidden="true" tabindex="-1"></a>Returning to the physical question. We have to solve</span>
+<span id="cb1-855"><a href="#cb1-855" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-856"><a href="#cb1-856" aria-hidden="true" tabindex="-1"></a>\frac{d^2}{d\xi^2}\psi = (\xi^2 - \epsilon)\psi</span>
+<span id="cb1-857"><a href="#cb1-857" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-858"><a href="#cb1-858" aria-hidden="true" tabindex="-1"></a>For $\epsilon\to\pm\infty$, then </span>
+<span id="cb1-859"><a href="#cb1-859" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-860"><a href="#cb1-860" aria-hidden="true" tabindex="-1"></a>(\xi^{2}-\epsilon) \sim \xi^{2}</span>
+<span id="cb1-861"><a href="#cb1-861" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-862"><a href="#cb1-862" aria-hidden="true" tabindex="-1"></a>Thus, we can have </span>
+<span id="cb1-863"><a href="#cb1-863" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-864"><a href="#cb1-864" aria-hidden="true" tabindex="-1"></a>\frac{d^2}{d \xi^2}\psi \sim \xi^2 \psi</span>
+<span id="cb1-865"><a href="#cb1-865" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-866"><a href="#cb1-866" aria-hidden="true" tabindex="-1"></a>Now, we can guess the solution. Or rather, this type of second-order differential equation already has solution as </span>
+<span id="cb1-867"><a href="#cb1-867" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-868"><a href="#cb1-868" aria-hidden="true" tabindex="-1"></a>\psi(\xi) \approx A\exp{(-\xi/2)} + E\exp{(\xi^2/2)}</span>
+<span id="cb1-869"><a href="#cb1-869" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-870"><a href="#cb1-870" aria-hidden="true" tabindex="-1"></a>The $B$ is not normalizable, since it blows up into oblivion. Thus we can say that $B$ is physically impossible, and then choose only the term $A$ for it, hence results in </span>
+<span id="cb1-871"><a href="#cb1-871" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-872"><a href="#cb1-872" aria-hidden="true" tabindex="-1"></a>\psi(\xi) \to (\cdot)\exp{(-\xi^{2}/2)}</span>
+<span id="cb1-873"><a href="#cb1-873" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-874"><a href="#cb1-874" aria-hidden="true" tabindex="-1"></a>This suggests that we do the deeds and put</span>
+<span id="cb1-875"><a href="#cb1-875" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-876"><a href="#cb1-876" aria-hidden="true" tabindex="-1"></a>\psi(\xi) = h(\xi)\exp{(-\xi^2/2)}</span>
+<span id="cb1-877"><a href="#cb1-877" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-878"><a href="#cb1-878" aria-hidden="true" tabindex="-1"></a>in hopes that what remains, $h(\xi)$ has a simpler functional form than $\psi(\xi)$ itself. Differentiate the equation, we get </span>
+<span id="cb1-879"><a href="#cb1-879" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-880"><a href="#cb1-880" aria-hidden="true" tabindex="-1"></a>\frac{d\psi}{d\xi} = \left(\frac{dh}{d\xi}-\xi h\right)\exp{(-\xi^2/2)}</span>
+<span id="cb1-881"><a href="#cb1-881" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-882"><a href="#cb1-882" aria-hidden="true" tabindex="-1"></a>and the second derivative subsequently as</span>
+<span id="cb1-883"><a href="#cb1-883" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-884"><a href="#cb1-884" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-885"><a href="#cb1-885" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-886"><a href="#cb1-886" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-887"><a href="#cb1-887" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-888"><a href="#cb1-888" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-889"><a href="#cb1-889" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

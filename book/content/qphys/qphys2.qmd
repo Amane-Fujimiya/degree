@@ -706,6 +706,189 @@ $$
 $$
 is known as the penetration depth and has no classical analogue. However, we note that it is fully interpretative and probabilistic picture, instead of epistemic identification in quantum cases. 
 
+### Quantum Harmonic Oscillator
+
+When we consider the quantum harmonic oscillator, the situation turns out to be rather simpler than before. Instead of a piecewise system, the potential here is defined as 
+$$
+V(x) = \frac{1}{2} m\omega^2 x^2
+$$
+thus making the total form of the Hamiltonian in the equation $H=T+U$ as
+$$
+H(\psi) = \left( \frac{-\hbar^2}{2m} \frac{d^2}{dx^2} + \frac{m\omega^2 x^2}{2} \right)\psi
+$$
+The form of $V(x)$ is an approximation of the bounding potential for the problem of solving bounded states. Specifically, one studies it because of its exact solution, node theorem validity, and as an effective approximation to many systems. A bit is needed to clarify on both now and the previous posture of finite system. There are two sorts of states in quantum mechanics: 
+
+1. **Bound states**: the particle is somewhat localized and cannot escape the potential. 
+2. **Unbound states**: the particle can escape the potential.
+
+For the same potential, whether something is a bound state or not depends on the energy considered (see more of this part on harmonic oscillator from [this particular lecture](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/808334d09369e3a726f6f20d82315c20_MIT8_04S13_Lec08.pdf)). Of a harmonic oscillator surrounding a concentration equilibrium point, we can expand its form into a Taylor series, and if we stay close to such equilibrium point, we can drop terms other than second-order, such as: 
+$$
+V(x) = \sum^{\infty}_{j=0} \frac{1}{j!} \frac{\partial^{j}}{\partial x_{0}^{j}} V(x_{0}) (x-x_{0})^{j} \approx \frac{1}{2} \frac{\partial^2}{\partial x_{0}^{2}} V(x_{0}) (x-x_{0})^2
+$$
+where the second partial derivative acts like the spring constant in a classical mechanical oscillator. Knowing how the spring constant relates to the oscillation frequency and redefining the origin for convenience (basically saying that we should just let it go for $x=0$), the formulation is exactly $1/2m\omega^{2}x^{2}$ as before. The Schrodinger equation by then is to be
+$$
+-\frac{\hbar}{2m} \frac{\partial^2}{\partial x^2} \psi(x) + \frac{1}{2} m\omega^2 x^2\psi(x) = E_{n}\psi(x)
+$$
+Let us see what we already know. From dimensional analysis, we know that $E\propto \hbar \omega$. From the uncertainty principle, it is also the same for $E_{0}$. The energy operator is 
+$$
+\hat{E} = \frac{\hat{p}^2}{2m} + \frac{1}{2} m\omega^2 \hat{x}^{2}
+$$
+Thus, we get the Schrodinger equation for stationary system with elaboration as 
+$$
+\begin{split}
+- \frac{d^{2}}{dx^{2}}\psi＋ \frac{m^{2}\omega^{2}x^{2}}{\hbar} \psi = \frac{2mE}{\hbar^{2}}\psi
+\end{split}
+$$
+Divide the two sides by $m\omega/\hbar$, we get 
+$$
+-\frac{\hbar}{m\omega} \frac{d^{2}}{dx^{2}}\psi + \frac{m\omega}{\hbar}x^{2}\psi = \frac{2E}{\hbar \omega} \psi
+$$
+Accordingly, we can then set $\xi=\sqrt{ m\omega/\hbar }x$, and substitute it of the normalization terms into the equation, to get:
+$$
+d\xi=\sqrt{ \frac{m\omega}{\hbar} }dx , \quad (d\xi)^{2}= \frac{m\omega}{\hbar}dx^{2}
+$$
+or 
+$$
+-\frac{d^{2}}{d\xi^{2}}\psi+\xi^{2}\psi=\frac{2E}{\omega \hbar}\psi
+$$
+or again, in certain way of mannerism, 
+$$
+-\frac{d^{2}\psi}{d\xi^{2}}+ \xi^{2}\psi=\epsilon \psi, \quad \epsilon = \frac{2E}{\hbar \omega}
+$$
+which to let it look more like a non-dimensional form, we set it as 
+$$
+\frac{d^2}{d\xi^2}\psi = (\xi^2 - \epsilon)\psi
+$$
+This is certainly better looked, but not any easier. To make things easier, we need to develop some more mathematical techniques, which will be introduced shortly. 
+
+#### Asymptotic analysis
+
+Let us suppose that we are solving the equation, 
+$$
+\frac{\partial f(x)}{\partial x} + \left(1+\frac{1}{x}\right)f(x) = 0
+$$
+In asymptotic analysis, we look at different limits, of which for now we consider the scalability factor, that
+$$
+1+\frac{1}{x} \sim \frac{1}{x} , \quad x\to 0
+$$
+as the term $1/x$ dominates around this point, thus $1$ can be totally neglected. Thus means that 
+$$
+\frac{\partial}{\partial x}f(x) + \frac{f(x)}{x} = 0
+$$
+Concretely, around $x\to 0$, it effectively means that the dominant balance in the differential equation is between the derivative term and the singular coefficient $\frac{1}{x}f(x)$. In other words, the contribution of the constant term multiplying $f(x)$ is subleading in this limit and does not affect the leading-order behaviour
+of the solution. At leading order, the equation therefore reduces to
+$$
+\frac{\partial f(x)}{\partial x} + \frac{1}{x} f(x) \sim 0,
+\quad x \to 0,
+$$
+where the symbol $\sim$ indicates that the two sides agree to leading order in the
+asymptotic expansion near $x=0$. It also means that 
+$$
+\frac{\partial f(x)}{\partial x} \sim -\frac{f(x)}{x}, \quad x\to 0
+$$
+Solving this leading-order equation yields
+$$
+f(x) \sim C\,x^{-1}, \quad x \to 0,
+$$
+which characterizes the singular behaviour of the solution near the origin. This result should be understood as an asymptotic statement, namely that $x\,f(x)$ approaches a finite constant as $x \to 0$, rather than as an exact solution of the original equation. Motivated by this asymptotic behaviour, we factor out the singular part of the
+solution by writing
+$$
+f(x) = x^{-1} g(x),
+$$
+where $g(x)$ is assumed to remain finite and well-behaved as $x \to 0$. Substituting this expression into the original differential equation yields an exact equation for $g(x)$. Carrying out the substitution, we obtain
+$$
+\frac{\partial g(x)}{\partial x} + g(x) = 0,
+$$
+which has the solution
+$$
+g(x) = g_0 e^{-x}.
+$$
+Thus again, the full solution may be written as
+$$
+f(x) = g_0\,x^{-1} e^{-x},
+$$
+which is consistent with the leading-order asymptotic behaviour $f(x)\sim x^{-1}$ as $x\to 0$, while also capturing the subleading exponential dependence, which is an **exact solution**. The first approximation was just to make our lives easier, and there ended up being manageable inaccuracy with small fluctuation terms. The only way this can work is when we effectively forgo the smaller details, by having extreme behaviours setting of the differential equations. 
+
+#### Series solution
+
+That said, what if we don't even know how to solve the basic 
+$$
+\frac{\partial g(x)}{\partial x} + g(x) = 0
+$$
+of which is now a roadblock? What can we do to solve it? We can, as the section indicated, use the *series method*. This method is rather simple, as it requires you to expand the function as a power series, i.e. 
+$$
+g(x) = \sum^{\infty}_{j=0}a_{j}x^{j}
+$$
+and perhaps figure out what the coefficient needs to be. Now, we know that 
+$$
+\frac{\partial}{\partial x}g(x) = \sum^{\infty}_{j=0} ja_{j}x^{j-1} = \sum^{\infty}_{j=1}ja_{j}x^{j-1} = \sum^{\infty}_{s=0}(s+1)a_{s+1}x^{s}
+$$
+first by removing the $j=0$ term and second by redefining $s\equiv j -1$. But $s$ and $j$ are just labels, so we can indeed confine them to simple as 
+$$
+\frac{\partial g(x)}{\partial x} = \sum^{\infty}_{j=0} (j+1)a_{j+1}x^{j}
+$$
+This means the differential equation is now 
+$$
+\sum^{\infty}_{j=0}((j+1)a_{j+1}+a_{j})x^{j} = 0
+$$
+where the left side now is a polynomial in $x$. if this is zero for all $x$, then the overall coefficients are identically zero, or, 
+$$
+(j+1)a_{j+1}+a_{j} = 0
+$$
+thus, rearranging, we get 
+$$
+a_{j+1} = - \frac{a_{j}}{j+1}
+$$
+of which implies that the solution to $a_{j}$ is
+$$
+a_{j} = \frac{(-1)^{j}}{j!}a_{0}
+$$
+and hence, we gain,
+$$
+g(x) = \sum^{\infty}_{j=0}a_{j}x^{j} = \sum^{\infty}_{j=0}a_{0} \frac{(-x)^{j}}{j!} = a_{0}\exp{(-x)}
+$$
+The power series solutions are typically preferred, that is also why in later sections, you will see that we typically also use the expansion of *orthogonal polynomials*, such as the Legendre polynomial. 
+
+___
+
+Returning to the physical question. We have to solve
+$$
+\frac{d^2}{d\xi^2}\psi = (\xi^2 - \epsilon)\psi
+$$
+For $\epsilon\to\pm\infty$, then 
+$$
+(\xi^{2}-\epsilon) \sim \xi^{2}
+$$
+Thus, we can have 
+$$
+\frac{d^2}{d \xi^2}\psi \sim \xi^2 \psi
+$$
+Now, we can guess the solution. Or rather, this type of second-order differential equation already has solution as 
+$$
+\psi(\xi) \approx A\exp{(-\xi/2)} + E\exp{(\xi^2/2)}
+$$
+The $B$ is not normalizable, since it blows up into oblivion. Thus we can say that $B$ is physically impossible, and then choose only the term $A$ for it, hence results in 
+$$
+\psi(\xi) \to (\cdot)\exp{(-\xi^{2}/2)}
+$$
+This suggests that we do the deeds and put
+$$
+\psi(\xi) = h(\xi)\exp{(-\xi^2/2)}
+$$
+in hopes that what remains, $h(\xi)$ has a simpler functional form than $\psi(\xi)$ itself. Differentiate the equation, we get 
+$$
+\frac{d\psi}{d\xi} = \left(\frac{dh}{d\xi}-\xi h\right)\exp{(-\xi^2/2)}
+$$
+and the second derivative subsequently as
+$$
+\frac{d^{2}\psi}{d\xi^{2}} = \left( \frac{d^{2}h}{d\xi^2} -2\xi \frac{dh}{d\xi} + (\xi^2 -1)h \right)\exp{(-\xi^{2}/2)}
+$$
+From this, we get the Schrodinger equation to be:
+$$
+\frac{d^{2}h}{d\xi^{2}} - 2\xi \frac{dh}{d\xi}+(K-1)h = 0
+$$
+
+
 
 
 
