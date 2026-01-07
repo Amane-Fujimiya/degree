@@ -706,7 +706,7 @@ $$
 $$
 is known as the penetration depth and has no classical analogue. However, we note that it is fully interpretative and probabilistic picture, instead of epistemic identification in quantum cases. 
 
-### Quantum Harmonic Oscillator
+### Quantum harmonic oscillator
 
 When we consider the quantum harmonic oscillator, the situation turns out to be rather simpler than before. Instead of a piecewise system, the potential here is defined as 
 $$
@@ -887,8 +887,21 @@ From this, we get the Schrodinger equation to be:
 $$
 \frac{d^{2}h}{d\xi^{2}} - 2\xi \frac{dh}{d\xi}+(K-1)h = 0
 $$
-
-
+Since we took our times to introduce power series solution, let us use it for now. This is especially because we still need to know how $h(\xi)$ works. Thus, we reduce it to
+$$
+h(\xi) = a_{0} + a_{1}\xi + a_{2}\xi^{2} + \dots = \sum^{\infty}_{j=0}a_{j}\xi^{j}
+$$
+Differentiate this expression, we gain
+$$
+\begin{align}
+\frac{dh}{d\xi} &= a_{1}+2a_{2}\xi+3a_{3}\xi^{2}+\dots=\sum^{\infty}_{j=0}ja_{j}\xi^{j-1} \\
+\frac{d^{2}h}{d\xi^{2}} &= 2a_{2}+2\cdot_{3}a_{3}\xi+3\cdot_{4}a_{4}\xi^{2} + \dots = \sum^{\infty}_{j=0}(j+1)(j+2)a_{j+2}\xi^{j}
+\end{align}
+$$
+Putting this into $h\psi$ equation, we simply get
+$$
+\sum^{\infty}_{j=0} [(j+1)(j+2)a_{j+2}-2ja_{j}+(K-1)a_{j}]\xi^{j} = 0
+$$
 
 
 

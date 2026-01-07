@@ -1,0 +1,195 @@
+# First-order, linear differential equation
+
+Loose lips sink ships, so let us tackle it first, and assume basic knowledge on functions, calculus, and implicit differentiation (partially, there will be differential form, but that is a later worry). Now. A first order ODE, in which contains both variables and its $n$-differential, is a first-order differential equation when $n=1$. Such is, an ODE of first-order has the form 
+$$
+F(x,y,y')=A
+$$
+for arbitrary $A$. If $A=0$, the setting is called *first-order homogeneous differential equation*. Since this part is rather quick on methods for simplicity, let us jump into actual equation solving. 
+
+## Solution methods
+
+There are some certain solutions to keep in mind.
+
+### Separable solutions
+A first-order ODE of the above form, in theory at least, the methods of algebra can be used to write it in the form of 
+$$
+y'=G(x,y)
+$$
+In such circumstances, if $G(x,y)$ can be factored to give 
+$$
+G(x,y)=M(x)N(y)
+$$
+then the equation itself is called to be *separable*. To solve the separable equation $y'=M(x)N(y)$, we rewrite it in the form $f(y)y'=g(x)$, and thus integrate both side. This resulted in 
+$$
+\begin{split}
+\int f(y)y' \, dx &= \int g(x) \, dx \\
+\int f(y) \, dy  &= \int f(y) \frac{dy}{dx} \, dx 
+\end{split}
+$$
+and often time, this guarantees solutions. This is the preferred case if ever encountered, since it is the *easiest*.
+
+## Linear equations
+
+A sub-class of first-order differential equation is the *linear form*. In this case, the differential equation can typically be seen as
+$$
+\frac{dy}{dx} + p(x)y=g(x)
+$$
+If there is an *initial value problem*, i.e. with specification as $y(x_{0})=y_{0}$ and so on, then it is a linear IVP problem. For $b(x)=0$, it is a homogeneous linear differential equation. We consider two cases. 
+
+### The equation $y'+a(x)y=0$
+
+Let $a$ be a constant then, i.e. $a(x)=a$. We consider the equation and its solution $\psi$, then we need for it to have
+$$
+\psi'+a\psi=0
+$$
+This implies that $e^{ax}(\psi'+a\psi)=0$, or $(e^{ax}\psi)'=0$. Therefore, there is a constant $c$ such that $e^{ax}\psi(x)=c$, or rather,
+$$
+\psi(x) = ce^{-ax}
+$$
+We have shown that any solution $\psi$ must have such form, where $c$ is some constant. Conversely, if $c$ is any constant, the function $\psi$ defined by the solution must be conditioned as
+$$
+\psi'(x) = a\psi(x) = -ace^{-ax}+ace^{-ax} = 0
+$$
+and hence every solution of the differential equation has this form. 
+
+### The equation $y'+a(x)y=b(x)$
+
+Again, set $a(x)=a$. Let $b$ be a continuous function on some interval $I$. We consider the equation
+$$
+y'+ay=b(x)
+$$
+and try to solve it using the same method. If $\psi$ is a solution, then
+$$
+e^{ax}(\psi'+a\psi) = e^{ax}b
+$$
+or 
+$$
+(e^{ax}\psi)' = e^{ax}b
+$$
+Let $B$ be a function such that $B'(x)=e^{ax}b(x)$. For example, this can be
+$$
+B(x) = \int_{x_0}^{x} e^{at}b(t)\: dt
+$$
+where $x_0$ is some fixed point in $I$. Since $e^{ax}\psi$ is another function whose derivative is $e^{ax}b$, then it follows that 
+$$
+e^{ax} \psi(x) = B(x) + c
+$$
+for some constant $c$. Therefore, 
+$$
+\psi(x) = e^{-ax}B(x) + ce^{-ax}
+$$
+It is easy to see that our steps can be retraced to prove that if $\psi$ is defined by the form above, then it is a solution of the differential equation. Thus, in general, we can say that *every solution* of this particular case, has the solution as
+$$
+\psi(x) = e^{-ax}\int_{x_0}^{x} e^{at}b(t)\:dt + ce^{-ax}
+$$
+for $b(t)$ a continuous function on interval $I$, of constant $c$. 
+
+### General form
+
+In general, the equation $y'(x)+a(x)y=b(x)$, or the original general linear equation of first order with $a,b$ being two continuous functions on interval $I$, can be solved by combining our observations from both parts. That said, it is wise to notice that if we are given an equation of 
+$$
+\alpha(x)y' + \beta(x)y=\gamma(x)
+$$
+Then for $\alpha(x)\ne 0$, we can divide $\alpha(x)$ to obtain an equation of the standard general form. The point where $\alpha(x)=0$, is rather troublesome, and we should postpone its solution to a later date. Nevertheless, let us proceed with the solution. We would like to try to find a function $y$ such that
+$$
+u(\psi'+a\psi)=(u\psi)' \implies u'(x) = a(x)u(x)
+$$
+for which we suppose $\psi$ as a solution; the pattern for $u$ is similar to the role that $e^{ax}$ plays earlier. If $A$ is a function whose derivative is $a$, for example, 
+$$
+A(x) = \int_{x_{0}}^{x} a(t) \: dt
+$$
+where $x_{0}$ is a fixed point in $I$, then such a function $u$ is given by $u=\exp{(A)}$, since
+$$
+(e^{A}\psi)' = e^{A}(\psi' + a\psi)
+$$
+Therefore, we have $\psi'+a\psi=b$ if and only if
+$$
+(a^{A}\psi)'=e^{A}b
+$$
+Therefore $\psi'+a\psi=b$ if and only if
+$$
+(e^{A}\psi)' e^{A}b
+$$
+and this is valid only if 
+$$
+e^{A}\psi = B + c
+$$
+where $c$ is a constant, and $B$ is a function whose derivative is $e^{A}b$. For example, we can choose $B$ to be given by 
+$$
+B(x) = \int_{x_{0}}^{x}e^{A(t)}b(t)\: dt
+$$
+Then the solution holds if and only if
+$$
+\psi(x) = e^{-A(x)}B(x) + ce^{-A(x)}
+$$
+and hence every solution of the general form has this form, and conversely, if $c$ is any constant, the function $\psi$ defined by such is a solution of the general form. That said, we might want to ask, what is the general idea to think of, here? First of all, the general answer to the equation lies in the form
+$$
+\varphi(x) = e^{-A(x)} \int^{x}_{x_0} e^{A(t)}b(t) \: dt + ce^{-A(x)}
+$$
+The step to reach this without remembering this mess is that to remember to identity $a(x)$, then multiply the form $\psi'+a\psi=b$ of the supposed solution by $e^{A}$, which can be immediately integrated to give the solution. Or rather, let's take an example. We have
+$$
+y'+(\cos{x})y = \sin{x}\cos{x}
+$$
+Here, we have $a(x)=\cos{x}$ and $b(x)=\sin{x}\cos{x}$. Hence, $A(x)=\int a(x) = \sin{(x)}$. Thus, if $\psi$ is a solution, then
+$$
+(e^{\sin{x}}\psi)' = e^{\sin{x}}\sin{x}\cos{x}
+$$
+an integration gives
+$$
+e^{\sin{x}}\psi = (\sin{x}-1)e^{\sin{x}} + c
+$$
+or, rearranging,
+$$
+\psi(x)=(\sin{x}-1)+ce^{-\sin{x}}
+$$
+where $c$ is an arbitrary constant. Usually, we can solve of $c$ when the problem is an IVT. 
+
+___
+
+In a much more simple case, constant coefficient gives you the solution as
+$$
+y(t) = ce^{at}\frac{b}{a}, \quad y'=ay+b
+$$
+This is the general solution for the **constant coefficient linear equation**. 
+
+### Integrating factor method
+
+The motivation of this integrating factor method is from the insight, when solving $y'+a(x)y=b(x)$ using a cleverly chosen function $\mu(x)$, called an integrating factor, such that the left-hand expression part of it becomes the derivative of the product $\mu y$, thus $(\mu y)'=\mu'y+y'\mu$. In all, it means to have $\mu(x)p(x)=\mu'(x)$. Then, we solve by integration. The way to actually do this is as followed. Taking $y'+p(x)y=g(x)$ for now, multiply by $\mu(x)$ to see how to choose it, we get
+$$
+\mu y' + \mu p = \mu g
+$$
+In order to get the left-hand side to be $(\mu y)'$, we need to choose $\mu$ such that
+$$
+\mu ' = \mu p \implies \frac{d\mu}{\mu} = p(x)\:dx
+$$
+or, solving for it by integration, gets
+$$
+\mu(x) = \exp{\left(\int p(x)\: dx\right)}
+$$
+Now, we come back to multiply it to the ODE, and get
+$$
+e^{\int p(x) \, dx }y' + p(x)e^{\int p(x) \, dx }y = e^{\int p(x) \, dx }g(x)
+$$
+We notice immediately that it is indeed the product differentiation, and thus
+$$
+\left( e^{\int p(x) \, dx}y  \right)'=e^{\int p(x) \, dx }g(x)
+$$
+Integrating both sides with respect to $x$, we get:
+$$
+e^{\int p(x) \, dx }y=\int \left( e^{\int p(x) \, dx }g(x) \right) \, dx 
+$$
+or, rearranging,
+$$
+y=e^{-\int p(x) \, dx }\int \left( e^{\int p(x) \, dx }g(x) \right) \, dx 
+$$
+For certain movement, the integral might give a $+c$ constant. In such case, the equation is simply as
+$$
+y=e^{-\int p(x) \, dx }\int \left( e^{\int p(x) \, dx }g(x) \right) \, dx + ce^{-\int p(x) \, dx }
+$$
+
+
+
+
+
+
+

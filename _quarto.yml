@@ -23,6 +23,11 @@ book:
     background: "#f8f9fa"
   chapters:
     - index.qmd
+    - part: "Mathematical methods"
+      chapters:
+        - "book/content/mathphys/mphys1.qmd"
+        - "book/content/mathphys/mphys2.qmd"
+        - "book/content/mathphys/mphys3.qmd"
     - part: "Theoretical mechanics"
       chapters:
         - "book/content/theorephys/00_theoretical_mechanics.qmd"
@@ -30,7 +35,7 @@ book:
         - "book/content/theorephys/02_tm.qmd"
         - "book/content/theorephys/03_tm.qmd"
         - "book/content/theorephys/04_tm.qmd"
-    - part: "Quantum Physics"
+    - part: "Quantum physics"
       chapters: 
         - book/content/qphys/qphys.qmd
         - book/content/qphys/qphys1.qmd

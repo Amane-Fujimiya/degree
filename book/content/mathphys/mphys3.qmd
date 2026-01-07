@@ -1,0 +1,18 @@
+# First-order, non-linear differential equations
+
+We have restricted ourselves to linear, first-order, and homogeneous (per case) differential equations. However, usually, life is painful, and so there exists the non-linear cases. There are some variations to this, and so we need to see it out.
+
+## Exact differential equation
+Another type if possible to regroup the terms algebraically, is the *exact differential problem* case. An expression of the form
+$$
+F(x,y)dx+G(x,y)dy
+$$
+is called a (first-order) *differential form*, and is made to be *exact* if there exists $g(x,y)$ such that 
+$$
+dg(x,y) = F(x,y)dx+G(x,y)dy
+$$
+If $\omega=Fdx+Gdy$ is an exact differential form, then for $\omega=0$, it is called the **exact differential equation**. A condition famously taken of exact differential equation is for 
+$$
+\frac{\partial G}{\partial x} = \frac{\partial F}{\partial y}
+$$
+and thus is a preliminary condition to verify before solving any differential equation using standard technique for EDE. 

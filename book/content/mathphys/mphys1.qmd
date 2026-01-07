@@ -1,0 +1,27 @@
+# Introduction
+
+This is the section on **mathematical method for physics** module. The content of this module at large revolves around *differential equations* and *complex analysis*. So, for now, they are quite entangled. What is the general theme of this module, is the imperative question that I realized when tackling the topic, especially ODE of its messiness. 
+
+In overall, the majority of the topic relevant is of the following:
+
+1. **Differential equations**: Here, we focus on two main classes - *first-order differential equation*, and *second-order differential equation*, with additional standing ground on *higher-$n$-order differential equation* on the side and system of differential equations. 
+2. **Complex analysis**: Just typical complex numbers, residue, complex path integral, Euler and power series expansion, singularity identification, existence of complex functions and so on. 
+
+The subtopic of each section includes, respectively for certain branches:
+
+1. *First-order differential equation*:
+   1. *Separable* equations, thus *separable solution technique*. 
+   2. *Homogeneous* equations, thus solution theorem on homogeneous case. 
+   3. *Inhomogeneous* equation and their solutions. 
+   4. *Linear* equations, and a class of solutions on linear form. 
+   5. **Exact differential equation**, and solution class of it (both exact and non-exact case).
+   6. **Lagrange and Clairaut** equation and their solutions. 
+2. *Second-order differential equation*:
+   1. *Order-reducible* type equations and the principled solution. 
+   2. *Homogeneous* second-order differential equations and the solutions set. 
+   3. *Inhomogeneous* second-order differential equation and solutions set. 
+3. *System of differential equation*:
+   1. Homogeneous system of first-order or second-order differential equations. 
+   2. General system of first and second-order ODE with solutions. 
+
+For complex analysis, the situation requires us to tackle it within the margin of *test-based question* topic, so for now, it will not be listed. That said, the main problem that we will have to solve, is the problem of *identification of methods*. Indeed, we need a way to determine the type of the differential equation, then employ sufficient effective and of-type. This is both to help in test (partially why this note exists), and also partial to know of what kind it is, of the patterns that would usually be seen. 
