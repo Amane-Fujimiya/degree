@@ -1,9 +1,10 @@
 # First-order, non-linear differential equations
 
-We have restricted ourselves to linear, first-order, and homogeneous (per case) differential equations. However, usually, life is painful, and so there exists the non-linear cases. There are some variations to this, and so we need to see it out.
+We have restricted ourselves to linear, first-order, and homogeneous (per case) differential equations. However, usually, life is painful, and so there exists the non-linear cases. There are some variations to this, and so we need to see it out. The first or rather few of them at first, however, would be there for the kind of *nonlinear, but still can be solved quite easily by patterns*. 
+
 
 ## Exact differential equation
-Another type if possible to regroup the terms algebraically, is the *exact differential problem* case. An expression of the form
+The first type of nonlinear differential equation, if possible to regroup the terms algebraically, is the *exact differential problem* case. An expression of the form
 $$
 F(x,y)dx+G(x,y)dy
 $$
@@ -15,4 +16,131 @@ If $\omega=Fdx+Gdy$ is an exact differential form, then for $\omega=0$, it is ca
 $$
 \frac{\partial G}{\partial x} = \frac{\partial F}{\partial y}
 $$
-and thus is a preliminary condition to verify before solving any differential equation using standard technique for EDE. 
+and thus is a preliminary condition to verify before solving any differential equation using standard technique for EDE. For now, the notation of the exact differential equation can just be
+$$
+F(x,y)+G(x,y) \frac{dy}{dx} = 0
+$$
+for notational convenience. We note that seemingly so, $dy/dx$ is a notational shorthand, but the formal machinery operates from the differential form itself. Now, given that it is exact, in such case, then by Poincare theorem (which will be stated later on), we know that
+$$
+N=\partial_{y}\psi, \quad M = \partial _{{t}}\psi
+$$
+Therefore, the differential equation is given by
+$$
+0=N(t,y)y'(t) + M(t,y) = (\partial_{y}\psi(t,y))y'+(\partial_{t}\psi(t,y)) = \frac{d}{dt}\psi(t,y(t))
+$$
+This is because of the chain rule, such that
+$$
+\frac{d}{dt}\psi(t,y(t)) = (\partial_{y}\psi)\frac{dy}{dt} + (\partial_{t}\psi)
+$$
+So, the differential equation has been rewritten as a total $t$-derivative of the potential function, which is simple to integrate,
+$$
+\frac{d}{dt}\psi(t,y(t)) = 0 \implies \psi(t,y(t)) = c
+$$
+where $c$ is an arbitrary constant. 
+## Semi-exact equations
+Sometimes, a non-exact differential equation can be rewritten as an exact equation, though fairly rare, and must be considered seriously as to when to move on to another method (which will be covered). For now, we say that an equation is *semi-exact* differential equation if it can be transformed into an exact equation after a multiplication by an integrating factor $\mu$. The task is now to find it. The original differential equation,
+$$
+Ny'+M=0
+$$
+is not exact because $\partial_{t}N\neq \partial_{y}M$. Now, multiply the differential equation by a non-zero function $\mu$ that depends only on $t$,
+$$
+(\mu N)y'+(\mu M)=0
+$$
+We look for a function $\mu$ that makes the equation exact. This means that $\mu$ must satisfy
+$$
+\partial_{t}(\mu N) = \partial_{y}(\mu M)
+$$
+Recalling that $\mu$ depends only on $t$ and denoting $\partial_{t}\mu=\mu'$, we get
+$$
+\mu'N+\mu \partial_{t}N = \mu \partial_{y}M\implies \mu'N=\mu(\partial_{y}M-\partial_{t}N)
+$$
+so the differential equation is exact if
+$$
+\mu'=\left( \frac{\partial_{y}M-\partial_{t}N}{N} \right)\mu
+$$
+Since $\mu$ already depends on $t$, the solution of its derivative will need to be so. Tracing back, if $\mu$ depends on $t$, then
+$$
+h(t) = \frac{\partial_{y}M(t,y)-\partial_{t}N(t,y)}{N(t,y)}
+$$
+will have to depends only on $t$. If this happens, then we can solve for $\mu$ as
+$$
+\mu'(t) = h(t)\mu(t) \implies \mu(t)=e^{H(t)}, \quad H(t) = \int h(t) \, dt 
+$$
+Therefore, the equation below will be exact:
+$$
+(e^{H}N)y' + (e^{H}M) = 0
+$$
+and thus we have the solution to the problem. By the end of this, we again need to clarify that *not always this is the case*. So it is wise to know **where to stop**. While it would be tedious of this to extend outward, the hint provided, will at least try to identify when to not keep trying with the integrating factors, and switch to Euler, Bernoulli, Clairaut and Lagrange, instead of the integrating factor finder. Define 
+$$
+\Delta=\partial_{y}M - \partial_{x}N
+$$
+Now, check the ratio 
+$$
+\frac{\Delta}{N}, \quad -\frac{\Delta}{M}
+$$
+If $\Delta/N=f(x)$, it hints for $\mu(x)$. otherwise, it hints at $\mu(y)$. if none at all, in which it does not collapses to one variable, simply stop. Exact differential equation enforces a kind of *variable symmetry*, in which to satisfy the exact equation criterion. if there is not any hint of this symmetry, it means that you would be using a PDE, to solve an ODE, which itself is a no-brainer. 
+
+## Bernoulli differential equation
+
+The Bernoulli equation sounds familiar, and indeed Jacob Bernoulli solved it in 1696, a first-order *nonlinear* differential equation. A set of equation can be called *Bernoulli equation* if it is given for $p,q$ as given function, $n\in\mathbb{R}$ as
+$$
+y'=p(t)y+q(t)y^{n}, \quad n\neq 1
+$$
+Basically, a polynomial-type differential equation. To solve this kind of equation, we can do the following procedure that give us a general form that no one sane in this world might remember, aside from certain group. Divide the Bernoulli equation by $y^{n}$:
+$$
+\frac{y'}{y^{n}}=\frac{p(t)}{y^{n-1}} + q(t)
+$$
+Similar to substitution, introduce the new unknown $v=y^{-(n-1)}$ and compute its derivative, which looks oddly similar:
+$$
+v'=\left[ y^{-(n-1)}  \right]' = -\frac{(n-1)y'}{y^{-n}} \implies - \frac{v'(t)}{(n-1)} = \frac{y'(t)}{y^{n}(t)}
+$$
+If we substitute back to the Bernoulli equation, we gain the expression
+$$
+-\frac{v'}{(n-1)}=p(t)v+q(t)
+$$
+or in other word,
+$$
+v'=(n-1)p(t)v-(n-1)q(t)
+$$
+When encountering a problem as nonlinear, look out for if the equation has **one, single nonlinear power term**. If yes, it is Bernoulli. 
+
+## Euler homogeneous differential equation
+
+Sometimes, a differential equation is not separable, but it can be transformed into a separable equation, changing the unknown function. This is the case for differential equations known as Euler homogeneous equations. An **Euler homogeneous** differential equation has the form
+$$
+y'(t)= F\left( \frac{y(t)}{t} \right)
+$$
+Might be familiar with $x$, but I had the fear of having parameter $t$, so for now, let's go with it. That said, we have some good properties that comes with this type of equation. 
+
+1. Any function $F$ of $x,y$ that depends only on the quotient $y/t$ is *scale-invariant*. This means that $F$ does not change when we do the transformation $y\to cy$, and $t\to ct$, such that
+$$
+F\left( \frac{cy}{ct} \right) = F\left( \frac{y}{t} \right)
+$$
+2. Scale invariant functions are a particular case of *homogeneous functions of degree $n$*, which are functions of $f$ satisfying $f(ct,cy)=c^{n}f(y,t)$. 
+To solve an Euler differential equation, we typically requires it to be the Euler equation first. This is from the fact that, it is a *heuristic provisional fact* that nonlinear first-order differential equation has no generic universal solution form (existence can only be proven using Picard-Lindelof), thus we need to identify it. A basic test is to see if there is $t$ and $y$, or $x$ and $y$, then perform the substitution $(t,y)\mapsto(ct,cy)$ to see if the RHS stays the same or not. The Euler kind must have the ratio $y/t$ in its arguments, depending on only this, and not on $x$ or $y$ alone, thus $t$ when someone written in a different kind (I'm scared of the shock when seeing different notation). Another way is to rewrite the equation as 
+$$
+y'=\frac{P(t,y)}{Q(t,y)}
+$$
+and if $P$ and $Q$ are homogeneous function of the same degree, or $P(ct,cy)=c^{n}P(t,y)$. Here, $n=1$. Up to here, we might want to focus on a bit of clarification on the totality of the concept of homogeneous. There are many definitions for this, from nonlinear to linear first-order differential equation. 
+
+| Term                        | Applies to | Meaning of “homogeneous”                    |
+| --------------------------- | ---------- | ------------------------------------------- |
+| Homogeneous function        | Function   | Scaling law $(f(\lambda x)=\lambda^k f(x))$ |
+| Homogeneous ODE (1st order) | Equation   | RHS homogeneous of degree 0                 |
+| Homogeneous linear ODE      | Equation   | Zero forcing term                           |
+| Euler homogeneous ODE       | Equation   | RHS depends on $(y/x)$                      |
+| Cauchy–Euler equation       | Equation   | Power-weighted derivatives                  |
+
+Those are to taken into consideration. Especially, the notion of homogeneous linear ODE *does not exist* for nonlinear differential equation. Now, let's see how to solve them at all. Let us introduce the function $v=y/t$ into the differential equation,
+$$
+y'=F(v)
+$$
+We still need to replace $y'$ in terms of $v$. This is done by setting:
+$$
+y(t)=tv(t)\implies y'(t) = v(t) + tv'(t)
+$$
+Introducing these expressions into the differential equation for $y$, we get, 
+$$
+v+tv'=F(v) \implies v'=\frac{F(v)-v}{t}\implies \frac{v'}{F(v)-v} = \frac{1}{t}
+$$
+This is separable, of which then we can integrate by knowing $F(v)$. 
