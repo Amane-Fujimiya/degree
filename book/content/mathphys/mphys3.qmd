@@ -117,7 +117,7 @@ $$
 F\left( \frac{cy}{ct} \right) = F\left( \frac{y}{t} \right)
 $$
 2. Scale invariant functions are a particular case of *homogeneous functions of degree $n$*, which are functions of $f$ satisfying $f(ct,cy)=c^{n}f(y,t)$. 
-To solve an Euler differential equation, we typically requires it to be the Euler equation first. This is from the fact that, it is a *heuristic provisional fact* that nonlinear first-order differential equation has no generic universal solution form (existence can only be proven using Picard-Lindelof), thus we need to identify it. A basic test is to see if there is $t$ and $y$, or $x$ and $y$, then perform the substitution $(t,y)\mapsto(ct,cy)$ to see if the RHS stays the same or not. The Euler kind must have the ratio $y/t$ in its arguments, depending on only this, and not on $x$ or $y$ alone, thus $t$ when someone written in a different kind (I'm scared of the shock when seeing different notation). Another way is to rewrite the equation as 
+To solve an Euler differential equation, we typically require it to be the Euler equation first. This is from the fact that, it is a *heuristic provisional fact* that nonlinear first-order differential equation has no generic universal solution form (existence can only be proven using Picard-Lindelof), thus we need to identify it. A basic test is to see if there is $t$ and $y$, or $x$ and $y$, then perform the substitution $(t,y)\mapsto(ct,cy)$ to see if the RHS stays the same or not. The Euler kind must have the ratio $y/t$ in its arguments, depending on only this, and not on $x$ or $y$ alone, thus $t$ when someone written in a different kind (I'm scared of the shock when seeing different notation). Another way is to rewrite the equation as 
 $$
 y'=\frac{P(t,y)}{Q(t,y)}
 $$
@@ -144,3 +144,62 @@ $$
 v+tv'=F(v) \implies v'=\frac{F(v)-v}{t}\implies \frac{v'}{F(v)-v} = \frac{1}{t}
 $$
 This is separable, of which then we can integrate by knowing $F(v)$. 
+
+## Clairaut and Lagrange differential equation
+
+Interestingly speaking, we can now move on to another archetype of first-order differential equation. They are called the **Lagrange** equation, and **Clairaut** equation as a special case. Formally, a differential equation of the form
+$$
+y=xf(y')+g(y')\quad (1)
+$$
+is called Lagrange differential equation. Similarly, if $f(y')=y'$, then we say that the equation
+$$
+y=xy'+g(y')\quad (2)
+$$
+is the **Clairaut** equation. The solutions to them are fairly simple. First, let us solve Lagrange. Let $p=y'$. Then from the differential equation, we have 
+$$
+y=xf(p) + g(p)
+$$
+Differentiating equation with $x$, we get
+$$
+y'=p=f(p)+xf'(p) \frac{dp}{dx} + g'(p) \frac{dp}{dx}
+$$
+by the chain rule for $f(p)$ and product rule. This can be written as
+$$
+p-f(p)= (xf'(p)+g'(p)) \frac{dp}{dx}
+$$
+Solving for $p'$, we have
+$$
+\frac{dp}{dx} = p-\frac{f(p)}{xf'(p)+g'(p)}
+$$
+Here, we have introduced $p=p(x)=y'(x)$, or so the variable with respect to it is already $x$. Hence, it is now explicitly viewed as a function of $x$. Let's assume that we can invert this function to find $x=x(p)$. Then, we know that
+$$
+\frac{dx}{dp} = \frac{1}{dp/dx}
+$$
+Applying this, we have
+$$
+\frac{dx}{dp} = \frac{xf'(p)+g'(p)}{p-f(p)}
+$$
+Or, 
+$$
+x'-\frac{f'(p)}{p-f(p)}x = \frac{g'(p)}{p-f(p)}
+$$
+Solving this like a usual first-order, and it is done. For the Clairaut equation, The solution is perhaps simpler. Letting $p=y'$, we have
+$$
+y=xp+g(p)
+$$
+This is the Lagrange equation with $f(p)=p$. Differentiating with respect to $x$, 
+$$
+p=p+xp'+g(p)p'
+$$
+Rearranging, we find
+$$
+x=-g'(p)
+$$
+So, we have the parametric solution as
+$$
+\begin{cases}
+x=-g'(p) \\
+y = -pg'(p) + g(p)
+\end{cases}
+$$
+For the case that $y'=C$, it can be seen that $y=Cx+g(C)$ is a solution in general. 
