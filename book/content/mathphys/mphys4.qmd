@@ -1,0 +1,224 @@
+# Second-order differential equations
+
+We now skip the pleasantries and move on to second-order differential equation. While we will only look at second-order equations, most of the methods in this section apply to higher order differential equation as well. That said, it will be *much more difficult*. 
+
+## Constant coefficients
+
+The general form of an equation with constant coefficient is
+$$
+ay''+by'+cy=f(x)
+$$
+We solve this in two steps:
+1. Find the complementary functions which satisfy the homogeneous equation $ay''+by'+cy=0$. 
+2. Find a particular solution that satisfies the full equation. 
+
+### Complementary functions
+
+Recall that $e^{\lambda x}$ is an eigenfunction of $d/dx$. Hence it is also an eigenfunction of the second derivative $d^{2}/dx^{2}$. If the complimentary function has the form of $y_{c}=e^{\lambda x}$, then $y_{c}'=\lambda e^{\lambda x}$, and thus $y''_{{c}}=\lambda^{2}e^{\lambda x}$. Substituting into the differential equation gives the *characteristic equation*, which is 
+$$
+a\lambda^{2}+b\lambda+c=0
+$$
+In this case, there are two solutions to the characteristic equation, giving two complementary functions $y_{1},y_{2}$. If $\lambda_{1}$ and $\lambda_{2}$ are distinct, then $y_{1}$ and $y_{2}$ are linearly independent and complete - they form a basis of the solution space. The most general complementary function is
+$$
+y_{c} = Ae^{\lambda_{1}x} + Be^{\lambda_{2}x}
+$$
+If $\lambda_{1}=\lambda_{2}$ i.e. the case with single overlapping solution, then the general solution is in the form
+$$
+y_{c} = (C_{1}+C_{2}x)e^{r_{1}x}
+$$
+This case is also often called the **degeneracy** case of the complementary function, and the solution is gotten from the process of *detuning* the characteristic equation (see more in [here](https://dec41.user.srcf.net/notes/IA_M/differential_equations.pdf), Chapter 5, Section 1).  
+
+### Second complementary function
+
+In general, if we don't have constant coefficients for example, we can find a second complementary function associated with a degenerate solution of the homogeneous equation by looking for a solution in the form
+$$
+y_{2}(x)=v(x)y_{1}(x)
+$$
+where $y_{1}(x)$ is the degenerate solution we found. Consider the example, $y''-4y'+4y=0$. We have $y_{1}=e^{2x}$, thus we try $y_{2}=ve^{2x}$:
+$$
+y_{2}'=(v'+2v)e^{2x} , \quad y_{2}'' = (v''+4v'+4v)e^{2x}
+$$
+Substituting into the original equation gives
+$$
+(v''+4v'+4v)-4(v'+2v) + 4v = 0
+$$
+Simplifying, this tells us that $v''=0$, which forces $v$ to be a linear function of $x$. So $y_{2}=(Ax+B)e^{2x}$ for some $A,B\in \mathbb{R}$. 
+
+### Independence of solutions
+
+Two functions $\psi_{1},\psi_{2}$ defined on an interval $I$ are said to be *linearly dependent* on $I$ if there exist two constants $c_{1},c_{2}\neq 0$, such that 
+$$
+c_{1}\psi_{1}(x) + c_{2}\psi_{2}(x) = 0
+$$
+for all $x$ in $I$. This means that if they are not zero, then they are linearly independent, and such notion of similar to how linear algebra works. The reason why this is even considered, is that any given solution of a differential equation space lies in the notion of a **phase space**. If we are given a general $n$-th order differential equation of the form
+$$
+a_{n}(x)y^{(n)} + a_{n-1}(x)y^{(n-1)} + \dots + a_{1}(x)y' + a_{0}(x)y = f(x)
+$$
+and we have a solution $y$ on $x$, the shape of the solution depends on the initial condition and so on of $y'(x_{0})$, $y''(x_{0})$, and even more. So if we only have a snapshot of $y$ at particular point $x_{0}$, we have no idea how it would evolve in the future. Thus, the *solution vector* is formed from all the participating terms of the space,
+$$
+\mathbf{Y}(x) = (y(x),y'(x),\dots,y^{n-1}(x))
+$$
+The phase space in such case is an *$n$-dimensional phase space*. Note that we do not have $n$-th degree derivative here, because if given enough information about $n-1$ derivatives, we can simply isolate the $n$-th degree derivative into
+$$
+y^{(n)} = F(x,\mathbf{Y}(x))
+$$
+thus it gives no more information of such. In general, for a second-order equation, the phase space is a 2-dimensional space, and we can take the two complementary function $\mathbf{Y}_{1}$ and $\mathbf{Y}_{2}$ as basis vectors for the phase space at each particular value of $x$. Of course, we need them to be linearly independent. This comes about to calculate the Wronskian matrix, or the determinant of
+$$
+W(x) = \det 
+\begin{pmatrix}
+y_{1} & y_{2}  \\
+y_{1}' & y_{2}'
+\end{pmatrix} = y_{1}y_{2}' - y_{2}y_{1}'
+$$
+Two solutions $y_{1},y_{2}$ are then independent solutions of the differential equation if they are linearly independent of their solution vectors in the phase space, i.e. the above Wronskian is non-zero for some $x$. In general, *Abel's theorem*, of which we will not state, determines that if a system already has non-zero Wronskian, then it is non-zero for all $x$ values. 
+
+### Particular solutions
+
+We now consider equations of the form
+$$
+ay''+by'+cy=f(x)
+$$
+There are two ways to solve for the particular solution. The first one is when everything is obvious, i.e. *guessing*, and the second one is when things are tough. 
+
+### Guessing
+
+If the forcing terms are simple, we can easily guess the form of the particular integral, as we previously done for first-order equations. 
+
+| $f(x)$                   | $y_{p}(x)$                               |
+| ------------------------ | ---------------------------------------- |
+| $e^{mx}$                 | $Ae^{mx}$                                |
+| $\sin{kx}$ or $\cos{kx}$ | $A\sin{kx}+B\cos{kx}$                    |
+| polynomial $p_{n}(x)$    | $q_{n}(x)=a_{n}x^{n}+\dots+a_{1}x+a_{0}$ |
+It is important to remember that the equation is linear, so we can superpose the solutions and consider each forcing term separately. Let us take an example. Consider
+$$
+y''-5y'+6y=2x+e^{4x}
+$$
+The two forcing terms are $2x$ and $e^{4x}$. To obtain them, we have the particular equation as
+$$
+y_{p} = ax+b+ ce^{4x}
+$$
+Thus, their derivatives are
+$$
+y_{p}'=a+4ce^{4x}, \quad y_{p}'' = 16ce^{4x}
+$$
+Substituting in, we get
+$$
+16ce^{4x}-5(a+4ce^{4x})+6(ax+b+ce^{4x})=2x+e^{4x}
+$$
+Comparing coefficient of the similar functions, we have 
+$$
+\begin{matrix}
+16c-20c+6c=1\implies c={\displaystyle \frac{1}{2}} \\
+6a=2\implies a={\displaystyle \frac{1}{3}} \\
+-5a + 6b = 0 \implies b = {\displaystyle \frac{5}{18}}
+\end{matrix}
+$$
+Since the complementary function is
+$$
+y_{c}=Ae^{3x}+Be^{2x}
+$$
+the general solution is
+$$
+y=Ae^{3x} + Be^{2x} + \frac{1}{4}e^{4x} + \frac{1}{3}x + \frac{5}{18}
+$$
+Note that any boundary condition to determine $A$ and $B$ must be applied to the full solution, not the complimentary function. 
+
+### Variation of parameters
+
+So far, we have been finding particular integrals by guessing. Here we are going to come up with a method that can systematically help us find the particular integral. This is substantially more complicated than guessing, but better for complex stuff. Suppose we have the second order differential equation
+$$
+y''=p(x) y' + q(x) y=f(x)
+$$
+We then know that any particular solution vector can be written in the form
+$$
+\mathbf{Y}(x) = \begin{pmatrix}
+y(x) \\
+y'(x)
+\end{pmatrix}
+$$
+and our job is hence to find one solution vector that satisfies the equation. We presuppose such exists, and will try to find out what it is. The *trick* here is then to *pick* are convenient basis for this space. Let us take $y_{1}(x)$ and $y_{2}(x)$ to be linearly independent complementary functions of the ODE. Then the solution vectors of each of them, $\mathbf{Y}_{1}$ and $\mathbf{Y}_{2}$ form a basis of the solution space. So for each particular $x$, we can find some constant $u,v$ depending on $x$ such that the following holds:
+$$
+\mathbf{Y}(x) = u(x)\mathbf{Y}_{1}(x) + v(x)\mathbf{Y}_{2}(x) 
+= u(x) 
+\begin{pmatrix}
+y_{1}(x) \\
+y_{1}'(x)
+\end{pmatrix}
++ v(x)
+\begin{pmatrix}
+y_{2}(x) \\
+y_{2}'(x)
+\end{pmatrix}
+$$
+Component-wise, we have:
+$$
+y_{p} = uy_{1}+vy_{2}, \quad y'_{p} = uy_{1}'+vy_{2}'
+$$
+Differentiating the second equation, we get
+$$
+y''_{p} = (uy_{1}'' + u'y_{1}') + (vy_{2}'' + v'y_{2}')
+$$
+If we consider them together in the original equation, 
+$$
+\begin{aligned}
+y_p'' + p y_p' + q y_p
+&= \left(u y_1'' + u' y_1' + v y_2'' + v' y_2'\right) \\
+&\quad + p\left(u y_1' + v y_2'\right)
++ q\left(u y_1 + v y_2\right)
+\end{aligned}
+$$
+Group terms together, we have
+$$
+\begin{aligned}
+&= u\left(y_1'' + p y_1' + q y_1\right)
++ v\left(y_2'' + p y_2' + q y_2\right) \\
+&\quad + u' y_1' + v' y_2'
+\end{aligned}
+$$
+Since $(y_1, y_2)$ satisfy the homogeneous equation, as we presupposed their existence from the characteristic equation, then
+$$
+y_1'' + p y_1' + q y_1 = 0,
+\qquad
+y_2'' + p y_2' + q y_2 = 0,
+$$
+Thus finally,
+$$
+y_p'' + p y_p' + q y_p = y_1' u' + y_{2' v'}= f
+$$
+Now, we also notice that we derived the equation of $y'_{p}$ from the vector equation. This must be equal to what we get if we differentiate the $y_{p}$. Note that, the first $y_{p}'$ is the insight that we have from deliberately evaluate of the *solution space*, i.e. the superposition earlier. Now, we truly differentiate it toward respect to $x$. Then that $y_{p}$ being divided by the $x$-respect differentiation $y'_{p}$ results in
+$$
+y_{1}'u'+y_{2}'v'=f
+$$
+Then, we have the simultaneous equation system, which is
+$$
+\begin{pmatrix}
+y_{1} & y_{2} \\
+y_{1}' & y_{2}'
+\end{pmatrix} 
+\begin{pmatrix}
+u' \\
+v'
+\end{pmatrix}
+=\begin{pmatrix}
+0 \\
+f
+\end{pmatrix}
+$$
+Inverting the left matrix, we have
+$$
+\begin{pmatrix}
+u' \\
+v'
+\end{pmatrix}
+=
+\frac{1}{W} 
+\begin{pmatrix}
+y_{2}'  & -y_{2} \\
+-y_{1}' & y_{1}
+\end{pmatrix} 
+\begin{pmatrix}
+0 \\
+f
+\end{pmatrix}
+$$
+
