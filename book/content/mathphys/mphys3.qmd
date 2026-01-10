@@ -169,7 +169,7 @@ p-f(p)= (xf'(p)+g'(p)) \frac{dp}{dx}
 $$
 Solving for $p'$, we have
 $$
-\frac{dp}{dx} = p-\frac{f(p)}{xf'(p)+g'(p)}
+\frac{dp}{dx} = \frac{p-f(p)}{xf'(p)+g'(p)}
 $$
 Here, we have introduced $p=p(x)=y'(x)$, or so the variable with respect to it is already $x$. Hence, it is now explicitly viewed as a function of $x$. Let's assume that we can invert this function to find $x=x(p)$. Then, we know that
 $$
@@ -189,7 +189,7 @@ y=xp+g(p)
 $$
 This is the Lagrange equation with $f(p)=p$. Differentiating with respect to $x$, 
 $$
-p=p+xp'+g(p)p'
+p=p+xp'+g'(p)p'
 $$
 Rearranging, we find
 $$

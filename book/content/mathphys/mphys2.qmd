@@ -156,7 +156,7 @@ This is the general solution for the **constant coefficient linear equation**.
 
 The motivation of this integrating factor method is from the insight, when solving $y'+a(x)y=b(x)$ using a cleverly chosen function $\mu(x)$, called an integrating factor, such that the left-hand expression part of it becomes the derivative of the product $\mu y$, thus $(\mu y)'=\mu'y+y'\mu$. In all, it means to have $\mu(x)p(x)=\mu'(x)$. Then, we solve by integration. The way to actually do this is as followed. Taking $y'+p(x)y=g(x)$ for now, multiply by $\mu(x)$ to see how to choose it, we get
 $$
-\mu y' + \mu p = \mu g
+\mu y' + \mu py = \mu g
 $$
 In order to get the left-hand side to be $(\mu y)'$, we need to choose $\mu$ such that
 $$

@@ -1,0 +1,149 @@
+# Complex stuff
+
+I'm tired, boss. 
+
+## Basic
+
+For $z=x+iy$, we have $\bar{z}=x-iy$, and $z=a+ib$ if $z=a$ and $y=b$. The Euler form of the complex number is expressed by
+$$
+re^{i\theta} = r(\cos(\theta)+i\sin(\theta)), \quad r= \sqrt{ x^{2}+y^{2} }
+$$
+A complex number $w$ is called the $n$th square root of $z$ if $w^{n}=z$, and thus is expressed as:
+$$
+w_{k} =  \sqrt[n]{r} \left( \cos{\frac{\theta+2k\pi}{n}} + i\sin{\frac{\theta+2k\pi}{n}} \right), \quad n = 0,1,\dots,n-1
+$$
+
+## Limit of a complex function
+
+Let us have $f(z)=u(x,y)+iv(x,y)$, $z_{0}=x_{0}+iy_{0}$, and $l=\alpha+i\beta$. Then:
+$$
+\lim_{ z\to z_{0}} f(z) = l \iff 
+\begin{cases}
+\lim_{ x,y \to x_{0},y_{0} } u(x,y) = \alpha \\
+\lim_{ x,y \to x_{0},y_{0} } v(x,y) = \beta
+\end{cases}
+$$
+and so on. If the result differs, then there exists no limit at that point. 
+
+
+## Cauchy's integral formula
+
+For Cauchy's integral formula, suppose $C$ is a simple closed curve and the function $f(z)$ is analytic on a region containing $C$ and its interior. We assume $C$ is oriented counterclockwise. Then for $z_{0}\in C$, we have
+$$
+f(z_{0}) = \frac{1}{2\pi i} \int _{C} \frac{f(z)}{z-z_{0}} \, dz 
+$$
+With a slight modification, for $z=w$ and $z_{0}=z$, we have
+$$
+f(z) = \frac{1}{2\pi i} \int _{C} \frac{f(w)}{w-z} \, dw 
+$$
+Cauchy theorem specifies $z_{0}$ as the singularity point or *punctured point on the fabric*, thus we want to identify such singularity point of the function, and by Cauchy theorem, if the point is not in the region, then the integral is zero. For general case, we get
+$$
+f^{(n-1)}(a) = \frac{(n-1)!}{2\pi i} \oint_{C} \frac{f(z)}{(z-a)^{n}}
+$$
+
+## Functional expansion
+
+When we expand a particular function, there are two stuffs to do in essence, so is to expand them per cases on singularity of analytic. These stuffs are called the *Taylor* and *Laurent* expansion of a complex function. Suppose $f(z)$ is an analytic function in region $A$. Let $z_{0}=A$. Then
+$$
+f(z) = \sum^{\infty}_{n=0} a_{n}(z-z_{0})^{n}
+$$
+where the series converges on any disk $|z-z_{0}|<r$ contained in $A$. The formula for the coefficients is
+$$
+a_{n} = \frac{f^{(n)}(z_{0})}{n!} = \frac{1}{2\pi i}\int _{\gamma} \frac{f(z)}{(z-z_{0})^{n+1}}\, dz  
+$$
+where $\gamma$ is any simple closed curve in $A$ around $z_{0}$. To check the analytical property of $f(z)$, we can use the **Cauchy-Riemann criteria**. For $f(z)=u(x,y)+iv(x,y)$, where $z=x+iy$, then if both
+$$
+\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y} ,\quad \frac{\partial u}{\partial y} = - \frac{\partial v}{\partial x}
+$$
+hold, the function is analytic at that point. For the Laurent series, suppose that $f(z)$ is analytic on the annulus
+$$
+A:r_{1}<\lvert z-z_{0} \rvert <r_{2}
+$$
+Then, $f(z)$ can be expressed as a series
+$$
+f(z) = \sum^{\infty}_{n=1} \frac{b_{n}}{(z-z_{0})^{n}} + \sum_{n=0}a_{n}(z-z_{0})^{n}
+$$
+The coefficients have the formulas that are too hard to remember, so a way to do this is instead not to do the Laurent series, but to first by moving the expression into something similar to
+$$
+g(z) = \frac{1}{(z-z_{0})^{m}}f(z)
+$$
+Then expand the $f(z)$, get back it, and we are done. The principle parts will always contain the $z-z_{0}$ terms, so for that to be there. If the expression is limited or finite, then expand the partial fraction to match $z-z_{0}$, and identify the Laurent series. So, in all, the Laurent series will look a bit of
+$$
+L(z) = \frac{1}{(z-z_{0})}T(f(z))= \frac{1}{(z-z_{0})} \sum^{\infty}_{n=0} \frac{f^{(n)}}{n!}(z-z_{0})^{n}
+$$
+Some note-worthy series to remember for convenience,
+$$
+\frac{1}{1+w} = \sum^{\infty}_{n=0}w^{n}, \quad \sin{(w)} = \sum^{\infty}_{n=0} \frac{(-1)^{n}w^{2n+1}}{(2n+1)!}, \quad \cos{(w)} = \sum^{\infty}_{n=0} \frac{(-1)^{n}w^{2n}}{2n!}
+$$
+
+## Integral, and stuff
+
+So, now come the big one. The integral stuff. First, parameterization. **Parameterization** means expressing both $x$ and $y$ in terms of a single variable, usually $t$ for denotation. Thus,
+$$
+z(t) = x(t) + iy(t)
+$$
+Now, for complex number, there are quite a few stuffs to take note on. If it is a straight line, then
+$$
+z=a+it, \quad z= t + ib
+$$
+on either $x$ or $y$ line. A general line through $(x_{0},y_{0})$ and slope $m$ is parameterized as
+$$
+y-y_{0}=m(x-x_{0}) \implies z = (x_{0}+t) + i(y_{0}+mt)
+$$
+If it is line segment from $z_{1}\to z_{2}$, then
+$$
+z(t)=z_{1}+t(z_{2}-z_{1})
+$$
+For circles, of radius $R$, we get the parameterization
+$$
+x^{2}+y^{2}=R^{2}\implies z = Re^{i\theta}
+$$
+by Euler's identity. Circle centered at $x_{0}+iy_{0}$ is only a bit different, as
+$$
+z=z_{0}+Re^{i\theta}
+$$
+If it is parabola, then
+$$
+y=ax^{2}+bx+c\implies z=t+i(at^{2}+bt+c)
+$$
+and so on for the $y$-parabola. Now, this is to solve integrals in the form 
+$$
+\int _{C} f(z) \, dz 
+$$
+in which the intended way is to parameterize the entire function. Suppose
+$$
+\int _{C} \frac{1}{z^{2}+4} \, dz 
+$$
+around a circle $|z|=2$, and clockwise thus positive curve. Then, 
+$$
+z(t)=2e^{it}, t=[0,2\pi], \qquad z'(t)=2ie^{it}
+$$
+thus substituting into the equation, you get
+$$
+\int ^{2\pi}_{0} \frac{1}{(2e^{it})^{2}+4}\cdot{2}ie^{it} \, dt 
+$$
+and that finish the integral. Insofar, we have the parameterize calculation after doing it to $z(t)$ as 
+$$
+\int _{C} f(z) \, dz = \int_{C} f(z(t))z'(t) \, dt  
+$$
+thus justifying the above pathway of doing stuff. 
+
+### The Residue Theorem
+
+The **Residue Theorem** is indeed strong but not strong enough, most of the time. But let goes by it. The residue of a particular singularity, is calculated as
+$$
+\mathrm{Re}(f,x_{0}) = \frac{1}{m-1} \lim_{ z \to z_{0} } \frac{d^{m-1}}{dz^{m-1}}[(z-z_{0})^{m}f(z)]
+$$
+for an $m$th order pole. If it is a singular pole, then
+$$
+\mathrm{Re}(f,z_{0}) = \lim_{ z \to z_{0} } (z-z_{0})f(z) 
+$$
+Now, the **Cauchy's residue theorem** states that for $f(z)$ analytic in region $A$, with $C$ as a closed curve, then
+$$
+\oint_{C}f(z) \: dz = 2\pi i\sum\text{residue in }C
+$$
+So basically, you just need to identify them and you are good to go. If the integral is real analytic, i.e.
+$$
+\int_{-\infty}^{\infty} f(x) \, dx
+$$
+then the residue theorem can still be used. Just switch them to $f(z)$, take either the upper-half or lower-half of the semi-circle of radius $[-R,R]$, then choose the poles, calculate of the residue, and done. 
