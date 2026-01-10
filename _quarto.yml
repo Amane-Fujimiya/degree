@@ -29,6 +29,7 @@ book:
         - "book/content/mathphys/mphys2.qmd"
         - "book/content/mathphys/mphys3.qmd"
         - "book/content/mathphys/mphys4.qmd"
+        - "book/content/mathphys/mphys5.qmd"
     - part: "Theoretical mechanics"
       chapters:
         - "book/content/theorephys/00_theoretical_mechanics.qmd"
