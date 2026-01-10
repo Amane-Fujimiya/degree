@@ -222,3 +222,129 @@ f
 \end{pmatrix}
 $$
 
+## Linear equidimensional equations (or Euler-Cauchy equations)
+
+Equidimensional equations are often called homogeneous equations, but this name is confusing for the reason we stated earlier as there are so many notions of homogeneous. Thus, we will opt for the name of it being Euler-Cauchy equation or equidimensional. An equation is *equidimensional* if it has the form
+$$
+ax^{2}y''+bxy'+cy=f(x)
+$$
+where $a,b,c$ are constants. To solve this kind of equation, we have two ways. 
+
+### Solve by $y=x^{k}$ substitution
+
+We note that $y=x^{k}$ is an eigenfunction of $x\:d/dx$. We can then try the eigenfunction into
+$$
+y=x^{k}, \quad y'=kx^{k-1}, xy' = kx^{k}, \quad y''=k(k-1)x^{k-2}, x^{2}y'' = k(k-1)x^{k}
+$$
+Substituting in, we have
+$$
+ak(k-1) + bk +c = 0
+$$
+of the characteristic equation, which we can solve, in general, to give two roots $k_{1}$ and $k_{2}$ and the genral solution as
+$$
+y_{c} = Ax^{k_{1}} + Bx^{k_{2}}
+$$
+
+### Solving by substitution
+
+Alternatively, we can make a **substitution** $z=\ln{x}$. Then we can show that
+$$
+a \frac{d^{2}}{dz^{2}}y + (b-a) \frac{dy}{dz} + cy = f(e^{z})
+$$
+This turns an equidimensional equation into an equation with constant coefficients. The characteristic equation for solutions in the form $y=e^{\lambda z}$ is of form
+$$
+a^{2}\lambda^{2}+(b-a)\lambda+c=0
+$$
+which we can rearrange to become $a\lambda(\lambda-1)+b\lambda+c=0$. So, we have
+$$
+\lambda=k_{1},k_{2},\quad y_{c} = Ae^{k_{1}z}+ Be^{k_{2}z}
+$$
+If the root of the characteristic equation are equal, then
+$$
+y_{c} = \{ e^{kz},ze^{kz} \} = \{ x^{k}, x^{k}\ln{x} \} 
+$$
+Similarly, if there is a resonant forcing proportional to $x^{k_{1}}$ or $k_{2}$ case, then there is a particular integral of the form $x^{k_{1}}\ln{x}$. 
+
+## System of differential equations
+
+Consider two dependent variables $y_{1}(t),y_{2}(t)$ related by
+$$
+\begin{matrix}
+\dot{y}_{1}&=ay_{1}+by_{2}+f_{1}(t) \\
+\dot{y}_{2} & = cy_{1}+dy_{2}+f_{2}(t)
+\end{matrix}
+$$
+We can write this in vector notation by
+$$
+\begin{pmatrix}
+\dot{y}_{1} \\
+\dot{y}_{2}
+\end{pmatrix}
+=
+\begin{pmatrix}
+a  & b \\
+c & d
+\end{pmatrix}
+\begin{pmatrix}
+y_{1} \\
+y_{2}
+\end{pmatrix}
++
+\begin{pmatrix}
+f_{1} \\
+f_{2}
+\end{pmatrix}
+$$
+or $\dot{\mathbf{Y}}=M\mathbf{Y}+\mathbf{M}$. Solving this directly is a pain, so we would go through it the other way around. If we have a high-order equation, we can do this to change it to a system of first-order equations instead. We can calculate the determinant of the coefficient matrix,
+$$
+\det 
+\begin{bmatrix}
+a-\lambda & b \\
+c & d-\lambda
+\end{bmatrix} 
+= 0
+$$
+thus giving us the characteristic case of
+$$
+(a-\lambda)(d-\lambda) - bc = 0
+$$
+which gives us $\lambda_{1},\lambda_{2}$ for the complementary solution. To fill them in, we solve them for particular $\mathbf{v}$ that
+$$
+\begin{pmatrix}
+a-\lambda_{1} & b \\
+c & d-\lambda_{1}
+\end{pmatrix}
+\begin{pmatrix}
+v_{1} \\
+v_{2}
+\end{pmatrix}
+=\mathbf{0}, \quad 
+\begin{pmatrix}
+a-\lambda_{2} & b \\
+c & d-\lambda_{2}
+\end{pmatrix}
+\begin{pmatrix}
+v_{1} \\
+v_{2}
+\end{pmatrix}
+=\mathbf{0}
+$$
+thus having $\mathbf{v_{1}}$ and $\mathbf{v_{2}}$ as the solutions on the complementary solution:
+$$
+\mathbf{Y} = 
+A
+\begin{pmatrix}
+v_{11} \\
+v_{21}
+\end{pmatrix}
+e^{\lambda t}
++ B
+\begin{pmatrix}
+v_{21} \\
+v_{22}
+\end{pmatrix}
+e^{\lambda t}
+$$
+In the scope, we resort to only cover this case only, and not the nonlinear or higher-order, though it can be proceeded in the same way.
+
+
