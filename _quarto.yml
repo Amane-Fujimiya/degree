@@ -23,6 +23,11 @@ book:
     background: "#f8f9fa"
   chapters:
     - index.qmd
+    - part: "Numerical analysis"
+      chapters:
+        - "book/content/numel/numel1.qmd"
+        - "book/content/numel/numel2.qmd"
+        - "book/content/numel/numel3.qmd"
     - part: "Mathematical methods"
       chapters:
         - "book/content/mathphys/mphys1.qmd"

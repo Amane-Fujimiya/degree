@@ -1,0 +1,212 @@
+# Theoretical Foundation
+
+For numerical analysis portion of the problem, the main purpose is to *approximate functional system* that would be painful of analytical solutions. Given an equation of complex interpretation, we ought to find its root, that is, for $y=f(x)$, then $f(x)=0$ is the required problem. The root finding problem is prominent in history of numerical analysis and both mathematics, because of its importance in helping to solve numerous equations and interpretation of phenomena, as well as the formalism of interesting property of abstract algebra (for example, given a field $p$, and the root $\alpha$, then $F[\alpha]$ is the collection of all the root on a ring of which contains the polynomials in $\alpha$, and so on). 
+
+## Intermediate Value Theorem (IVT)
+
+::: {#thm-IVT}
+
+Suppose $f$ is continuous on the interval $(a_{0},b_{0})$ and $f(a_{0})\cdot f(b_{0})< 0$, this means the function changes sign at least once in the interval.  The Intermediate Value Theorem (IVT) guarantees the existence of $c\in (a_{0},b_{0})$ such that $f(c)=0$, and there might be more than one such value. It only guarantees there exists at least one. 
+
+:::
+
+### Rate of convergence
+
+Suppose an algorithm generates a sequence of approximations, $c_{n}$ of which approaches a limit $c_{*}$, or 
+$$
+\lim_{ n \to \infty } c_{n}=c_{*}
+$$ 
+we then have the following definition for how quickly that $c_{n}\to c_{*}$. 
+
+::: {#thm-ROC}
+
+If a sequence $\{ c_{i} \}^{n}_{i=1}$ converges to a value $c_{*}$ and if there exist real number $\lambda>0$ and $\alpha \geq 1$ such that 
+$$
+\lim_{ n \to \infty } \frac{\lvert c_{n+1} - c_{*} \rvert }{\lvert c_{n} - c_{*} \rvert^{\alpha }}= \lambda
+$$ 
+then we say that $\alpha$ is the rate of convergence of the sequence.
+
+:::
+
+### Cauchy sequence convergence
+
+An important sequential analysis comes from the sense of the *Cauchy sequence convergence* of a particular approximation reduction. We first define the definition of Cauchy sequence.
+
+::: {#thm-CSC}
+
+## Cauchy Sequence 
+
+Consider a sequence $c_{1},c_{2},\dots,c_{n}$ of real numbers. This sequence is called a  Cauchy sequence , if for every $\epsilon>0$ there is a positive integer $N$ such that for all natural numbers $m,n>N$, then 
+$$
+\lvert x_{m} - x_{n} \rvert < \epsilon
+$$
+
+:::
+
+From the properties of real numbers (completeness), a Cauchy sequence, $\{ c_{n} \}$ converges to a unique real number $c_{*}$. Now, we inspect the convergence of such iterative algorithm. A numerical algorithm produces a sequence of  approximations , $\{ c_{n} \}$ of which hopefully, will converge to a limit, $c_{*}$ which is not known. We define the rate of Cauchy Convergence as followed. 
+
+::: {#thm-RCC}
+
+If a sequence $\{ c_{i} \}^{n}_{i=1}$ converges and if there exists real numbers $\lambda>0$ and $\alpha \geq 1$ such that 
+$$
+\lim_{ n \to \infty } \frac{\lvert c_{n+1} - c_{n} \rvert }{\lvert  c_{n} - c_{n-1} \rvert^{\alpha} }=\lambda
+$$ 
+then we say that $\alpha$ is the  rate of convergence  of the sequence. 
+
+:::
+
+Suppose a Numerical algorithm produces a sequence of approximations, $\left\{c_n\right\}$. The rate of Cauchy convergence, $\alpha$, for the sequence $c_1, c_2, \ldots, c_n$ is derived from the existence of real numbers $\lambda>0$ and $\alpha \geq 1$ with
+$$
+\lim _{n \rightarrow \infty} \frac{\left|c_{n+1}-c_n\right|}{\left|c_n-c_{n-1}\right|^\alpha}=\lambda .
+$$
+
+By taking logarithms of the expression above, we have
+$$
+\ln \left|c_{n+1}-c_n\right|=\alpha \ln \left|c_n-c_{n-1}\right|+\ln (\lambda) .
+$$
+
+Let $Y_n=\ln \left|c_{n+1}-c_n\right|$ and $X_n=\ln \left|c_n-c_{n-1}\right|$, which are readily computed from the sequence, then the rate of Cauchy convergence, $\alpha$, is approximated by the slope of the best fitting line through $\left(X_n, Y_n\right)$.
+
+## Precursor ideas
+
+There are two ways to solve nonlinear equation in the most simple form that should be mentioned any time: 
+
+- Bracketing method, of which we have the bisection method. 
+- Loop method. 
+
+### Bracketing Method - Bisection
+
+The bracketing method for a equation $$f(x)=0$$
+of which $f(x)$ is nonlinear, is to use Bolzano's theorem which states that: 
+
+::: {#thm-BT}
+
+## Bolzano's Theorem
+
+Given function $f(x)$ defined on $[a,b]$. If $f(a)$ and $f(b)$ is of opposite sign, that is: $$f(a)f(b)<0$$ then there exists an $\alpha\in[a,b]$ such that $f(\alpha)=0$
+
+:::
+
+We would use this to determine the point $\alpha = c$ of which is the root of the equation, that is, $f(\alpha)=0$. 
+
+#### Algorithm
+
+- S1: Given $f(x)$. Got $a,b\in D$ such that $f(a)f(b)<0$. 
+- S2: We got $c$ calculated by: $$c=\frac{a+b}{2}$$
+- S3: If $f(c)=0$ then $c$ is the root of the equation. If not, continue.
+- S4: If $f(c)f(a)<0$, then `b=c`, and return to S2. If not, continue.
+- S5: If $f(c)f(b)<0$, then `a=c` and return to S2. If not, continue. 
+- S6: End. 
+
+#### More sophisticated algorithm
+
+- S1: Given $f(x)$. Got $a,b\in D$ such that $f(a)f(b)<0$, and maximum $n$ steps. The tolerant point is calculated by: $$tol=\frac{\lvert b-a \rvert }{2^{n}}$$ 
+- S2: We calculate the value of the midpoint $c$: $$c = \frac{b+a}{2}$$
+- S3: If $f(c)=0$  or we have $$\frac{b-a}{2}<tol$$ then $c$ is the root of the equation. If not, continue.
+- S4: If $f(c)f(a)<0$, then `b=c`, and return to S2. If not, continue.
+- S5: If $f(c)f(b)<0$, then `a=c` and return to S2. If not, continue. 
+- S6: End. 
+
+### Bracketing Method sub method: Secant method
+
+Another way to do this is by using the secant method. Essentially, we are dealing with the secant line that connects $a$ and $b$. 
+
+#### Algorithm
+
+- S1: Given $f(x)$. Got $a,b\in D$ such that $f(a)f(b)<0$. 
+- S2: We got $c$ calculated by: $$c=\frac{af(b)-bf(a)}{f(b)-f(a)}$$
+- S3: If $f(c)=0$ then $c$ is the root of the equation. If not, continue.
+- S4: If $f(c)f(a)<0$, then `b=c`, and return to S2. If not, continue.
+- S5: If $f(c)f(b)<0$, then `a=c` and return to S2. If not, continue. 
+- S6: End. 
+
+### The other techniques
+
+Aside from other method expressed of the previous lecture for finding the root of an elementary function $f(x)=0$, we have iterative methods, of which by definition from Wikipedia being as below.
+
+::: {#def-IPP}
+
+## Iterative methods
+
+In [computational mathematics](https://en.wikipedia.org/wiki/Computational_mathematics "Computational mathematics"), an **iterative method** is a [mathematical procedure](https://en.wikipedia.org/wiki/Algorithm "Algorithm") that uses an initial value to generate a sequence of improving approximate solutions for a class of problems, in which the _n_-th approximation is derived from the previous ones.
+
+:::
+
+#### Newton-Raphson Numerical Approximation Method
+
+In numerical analysis, this is called the Newton's method or Newton-Raphson method, which is a root finding algorithm. 
+
+The main idea for this algorithm is to start with an initial guess, then to approximate the function by its tangent line. Given $f(x)$, for the curve of which $f(x_{n})$ intercepts the $x$-axis at $x_{n+1}$, then we have the slope of the tangent line at $x_{n}$ be: 
+$$
+f'(x_{n})=\frac{f(x_{n})-0}{x_{n}-x_{n+1}}
+$$
+Solving for $x_{n+1}$ gives: 
+$$
+x_{n+1}=x_{n}-\frac{f(x_{n})}{f'(x_{n})}
+$$
+With this, the iteration process proceeds until we got to a tolerance error estimation, $\epsilon>0$ of which the result is sufficiently accurate. 
+
+Why this is the case, intuitively can be interpreted as for $f(x)$ and its tangent line. Remember that a tangent line at a point $x=a$ is the linear approximation of that complicated (probably if you ever need to use Newton's method for such) defined as: 
+$$
+f(x)\approx f(a)+f'(a)(x-a)
+$$
+Then, at least around that vicinity of $[x-\epsilon,x+\epsilon], \epsilon>0$, we have for ourselves $f(x)\approx Tang(f(x))$. The root of this line is then: 
+$$
+f(a)+f'(a)(x-a)=0
+$$
+that is 
+$$
+x=a-\frac{f(a)}{f'(a)}
+$$
+
+The point is that, we are trying for having approximation, from simpler systems and applies it to more complicated problems. Hence, given sufficiently close regional coverage from the root $f(x)=0$ of the original function, one can use the root of the linear tangent line at specific points, to be the reference point to find the root of the next tangent line *at that root of the previous tangent line*. The way this can work have something to be done with IVT (Intermediate Value Theorem or Bolzano's Theorem): 
+
+::: {#thm-FBT}
+
+## Formal Bolzano's Theorem
+
+If $f(x)$ is continuous on $[a,b]\in D \subset \mathbb{R}$, and given $f(a)f(b)<0$, then there exists $c\in[a,b]$ such that $f(x)=0$.
+
+:::
+
+- **Elementary Proof:** Let $f(a)<0$, $f(b)>0$. The other cases is similar. We then have the point $c=(a+b)/2$. If $f(c)<0$ then we take $[c,b]$ as the new interval, otherwise, take $[a,c]$. Repeat this process, after $n$ steps, we got $[u_{n},v_{n}]$ of the length $\lvert u,v \rvert=2^{-n}(b-a)$. Continuity of the function assures that $f(u_{n})-f(v_{n})\to 0$. We then gains two sequence $\{ u_{i} \}_{i=1}^{n},\{ v_{i} \}_{i=1}^{n}$ for $n \in I= \{ 1,2,\dots,N\}$ of which converges to a root of $f$. 
+
+Couple the Bolzano's Theorem of such with **MVT (Rolle's Theorem)**, we have ourselves a little bit of visual: If the function is continuous, and of interval being strictly as given, then we always found that there exists an interval $R_{0}=[u_{n},v_{n}]$ where $c\in R_{0}$. Of special case where we can get an initial interval $[a,b]$ of such that $f(a)=f(b)$, then the function $f(x)$ would have the critical point $f'(c)=0$ being also the root of the function. This is a very special case, and of something we would try also, to approximate in the first place. 
+
+The role of the tangent line is pretty niche in the method. From the given onset, the tangent line of most elementary function of which have root $f(x)=0$ always goes in the direction of the steepest increase if for $f(x)<0$, and steepest decrease if $f(x)>0$. That is, the tangent line from both side from continuity always kind of converges to a specific region. That is why we choose tangent line for such thing, since it is one of the lead to roots, based of their property of being the function approximation and root finding. 
+
+Overall, we need to consider something for Newton's method application: 
+
+- The tolerance threshold: We need $\epsilon>0$ of which conforms the tolerance interval of $[f(c)-\epsilon,f(c)+\epsilon]$. In most cases, for the interval length $\alpha$, this would be 
+$$
+\alpha = \frac{1}{2^{-n}(b-a)}
+$$
+- Step $n$: To prevents the case of overshooting that leads to infinite runs, we will need to limit ourselves to a specific epoch value $n$. Often, we set $n=100$, but this varies with use cases. 
+- Divide by $0$: From the approximation, we see that 
+$$
+x_{n+1}=x_{n}-\frac{f(x_{n})}{f'(x_{n})}
+$$
+of which the component $f'(x_{n})$ would might be $0$. To mitigate this issue, we would need to have a specific failsafe $\gamma$ to falsify the case. Often, we would have $\gamma=1\cdot 10^-12$. Hence, we have the modified formula of 
+$$
+x_{n+1}=x_{n}-\frac{f(x_{n})}{f'(x_{n})+\gamma}
+$$
+
+Lastly for now, a quite nice implementation might be as this:
+
+```Python
+import numpy as np
+# Solving for function f(x)=x^2-2
+f = lambda x: x**2 - 2
+f_prime = lambda x: 2*x
+def my_newton(f, df, x0, tol):
+    # output is an estimation of the root of f
+    # using the Newton Raphson method
+    # recursive implementation
+    if abs(f(x0)) < tol:
+        return x0
+    else:
+        return my_newton(f, df, x0 - f(x0)/(df(x0)+0.0000001), tol)
+estimate = my_newton(f, f_prime, 1.5, 1e-6)
+print("estimate =", estimate)
+print("sqrt(2) =", np.sqrt(2))
+```

@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Second-order differential equations – Physics Degree Learning</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../book/content/mathphys/mphys5.html" rel="next">
+<link href="../../../book/content/mathphys/mphys3.html" rel="prev">
+<link href="../../../Figures/favicon.ico" rel="icon">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-16365895d012c6821ad2015e20b8b579.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-b4997e5dd7d75b273a834c8762a4c228.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../book/content/mathphys/mphys1.html">Mathematical methods</a></li><li class="breadcrumb-item"><a href="../../../book/content/mathphys/mphys4.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Second-order differential equations</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../../../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../../">Physics Degree Learning</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/tree/main/book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Numerical analysis</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/numel/numel1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">numel1.html</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/numel/numel2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Theoretical Foundation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Mathematical methods</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/mathphys/mphys1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/mathphys/mphys2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">First-order, linear differential equation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/mathphys/mphys3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">First-order, non-linear differential equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/mathphys/mphys4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Second-order differential equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/mathphys/mphys5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Complex stuff</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Theoretical mechanics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/theorephys/00_theoretical_mechanics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Introductory theoretical mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/theorephys/01_tm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Calculus of variations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/theorephys/02_tm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Lagrangian mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/theorephys/03_tm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Newtonian, and Lagrangian</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/theorephys/04_tm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Generalized systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Quantum physics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/qphys/qphys.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Introductory quantum mechanics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/qphys/qphys1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Beginning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/qphys/qphys2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Schrödinger equations and dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/content/qphys/qphys2.1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">The concept of determinism</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../book/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">References</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#constant-coefficients" id="toc-constant-coefficients" class="nav-link active" data-scroll-target="#constant-coefficients"><span class="header-section-number">6.1</span> Constant coefficients</a>
+  <ul class="collapse">
+  <li><a href="#complementary-functions" id="toc-complementary-functions" class="nav-link" data-scroll-target="#complementary-functions"><span class="header-section-number">6.1.1</span> Complementary functions</a></li>
+  <li><a href="#second-complementary-function" id="toc-second-complementary-function" class="nav-link" data-scroll-target="#second-complementary-function"><span class="header-section-number">6.1.2</span> Second complementary function</a></li>
+  <li><a href="#independence-of-solutions" id="toc-independence-of-solutions" class="nav-link" data-scroll-target="#independence-of-solutions"><span class="header-section-number">6.1.3</span> Independence of solutions</a></li>
+  <li><a href="#particular-solutions" id="toc-particular-solutions" class="nav-link" data-scroll-target="#particular-solutions"><span class="header-section-number">6.1.4</span> Particular solutions</a></li>
+  <li><a href="#guessing" id="toc-guessing" class="nav-link" data-scroll-target="#guessing"><span class="header-section-number">6.1.5</span> Guessing</a></li>
+  <li><a href="#variation-of-parameters" id="toc-variation-of-parameters" class="nav-link" data-scroll-target="#variation-of-parameters"><span class="header-section-number">6.1.6</span> Variation of parameters</a></li>
+  </ul></li>
+  <li><a href="#linear-equidimensional-equations-or-euler-cauchy-equations" id="toc-linear-equidimensional-equations-or-euler-cauchy-equations" class="nav-link" data-scroll-target="#linear-equidimensional-equations-or-euler-cauchy-equations"><span class="header-section-number">6.2</span> Linear equidimensional equations (or Euler-Cauchy equations)</a>
+  <ul class="collapse">
+  <li><a href="#solve-by-yxk-substitution" id="toc-solve-by-yxk-substitution" class="nav-link" data-scroll-target="#solve-by-yxk-substitution"><span class="header-section-number">6.2.1</span> Solve by <span class="math inline">\(y=x^{k}\)</span> substitution</a></li>
+  <li><a href="#solving-by-substitution" id="toc-solving-by-substitution" class="nav-link" data-scroll-target="#solving-by-substitution"><span class="header-section-number">6.2.2</span> Solving by substitution</a></li>
+  </ul></li>
+  <li><a href="#system-of-differential-equations" id="toc-system-of-differential-equations" class="nav-link" data-scroll-target="#system-of-differential-equations"><span class="header-section-number">6.3</span> System of differential equations</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/edit/main/book/book/content/mathphys/mphys4.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/blob/main/book/book/content/mathphys/mphys4.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../book/content/mathphys/mphys1.html">Mathematical methods</a></li><li class="breadcrumb-item"><a href="../../../book/content/mathphys/mphys4.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Second-order differential equations</span></a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Second-order differential equations</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>We now skip the pleasantries and move on to second-order differential equation. While we will only look at second-order equations, most of the methods in this section apply to higher order differential equation as well. That said, it will be <em>much more difficult</em>.</p>
+<section id="constant-coefficients" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="constant-coefficients"><span class="header-section-number">6.1</span> Constant coefficients</h2>
+<p>The general form of an equation with constant coefficient is <span class="math display">\[
+ay''+by'+cy=f(x)
+\]</span> We solve this in two steps: 1. Find the complementary functions which satisfy the homogeneous equation <span class="math inline">\(ay''+by'+cy=0\)</span>. 2. Find a particular solution that satisfies the full equation.</p>
+<section id="complementary-functions" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="complementary-functions"><span class="header-section-number">6.1.1</span> Complementary functions</h3>
+<p>Recall that <span class="math inline">\(e^{\lambda x}\)</span> is an eigenfunction of <span class="math inline">\(d/dx\)</span>. Hence it is also an eigenfunction of the second derivative <span class="math inline">\(d^{2}/dx^{2}\)</span>. If the complimentary function has the form of <span class="math inline">\(y_{c}=e^{\lambda x}\)</span>, then <span class="math inline">\(y_{c}'=\lambda e^{\lambda x}\)</span>, and thus <span class="math inline">\(y''_{{c}}=\lambda^{2}e^{\lambda x}\)</span>. Substituting into the differential equation gives the <em>characteristic equation</em>, which is <span class="math display">\[
+a\lambda^{2}+b\lambda+c=0
+\]</span> In this case, there are two solutions to the characteristic equation, giving two complementary functions <span class="math inline">\(y_{1},y_{2}\)</span>. If <span class="math inline">\(\lambda_{1}\)</span> and <span class="math inline">\(\lambda_{2}\)</span> are distinct, then <span class="math inline">\(y_{1}\)</span> and <span class="math inline">\(y_{2}\)</span> are linearly independent and complete - they form a basis of the solution space. The most general complementary function is <span class="math display">\[
+y_{c} = Ae^{\lambda_{1}x} + Be^{\lambda_{2}x}
+\]</span> If <span class="math inline">\(\lambda_{1}=\lambda_{2}\)</span> i.e.&nbsp;the case with single overlapping solution, then the general solution is in the form <span class="math display">\[
+y_{c} = (C_{1}+C_{2}x)e^{r_{1}x}
+\]</span> This case is also often called the <strong>degeneracy</strong> case of the complementary function, and the solution is gotten from the process of <em>detuning</em> the characteristic equation (see more in <a href="https://dec41.user.srcf.net/notes/IA_M/differential_equations.pdf">here</a>, Chapter 5, Section 1).</p>
+</section>
+<section id="second-complementary-function" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="second-complementary-function"><span class="header-section-number">6.1.2</span> Second complementary function</h3>
+<p>In general, if we don’t have constant coefficients for example, we can find a second complementary function associated with a degenerate solution of the homogeneous equation by looking for a solution in the form <span class="math display">\[
+y_{2}(x)=v(x)y_{1}(x)
+\]</span> where <span class="math inline">\(y_{1}(x)\)</span> is the degenerate solution we found. Consider the example, <span class="math inline">\(y''-4y'+4y=0\)</span>. We have <span class="math inline">\(y_{1}=e^{2x}\)</span>, thus we try <span class="math inline">\(y_{2}=ve^{2x}\)</span>: <span class="math display">\[
+y_{2}'=(v'+2v)e^{2x} , \quad y_{2}'' = (v''+4v'+4v)e^{2x}
+\]</span> Substituting into the original equation gives <span class="math display">\[
+(v''+4v'+4v)-4(v'+2v) + 4v = 0
+\]</span> Simplifying, this tells us that <span class="math inline">\(v''=0\)</span>, which forces <span class="math inline">\(v\)</span> to be a linear function of <span class="math inline">\(x\)</span>. So <span class="math inline">\(y_{2}=(Ax+B)e^{2x}\)</span> for some <span class="math inline">\(A,B\in \mathbb{R}\)</span>.</p>
+</section>
+<section id="independence-of-solutions" class="level3" data-number="6.1.3">
+<h3 data-number="6.1.3" class="anchored" data-anchor-id="independence-of-solutions"><span class="header-section-number">6.1.3</span> Independence of solutions</h3>
+<p>Two functions <span class="math inline">\(\psi_{1},\psi_{2}\)</span> defined on an interval <span class="math inline">\(I\)</span> are said to be <em>linearly dependent</em> on <span class="math inline">\(I\)</span> if there exist two constants <span class="math inline">\(c_{1},c_{2}\neq 0\)</span>, such that <span class="math display">\[
+c_{1}\psi_{1}(x) + c_{2}\psi_{2}(x) = 0
+\]</span> for all <span class="math inline">\(x\)</span> in <span class="math inline">\(I\)</span>. This means that if they are not zero, then they are linearly independent, and such notion of similar to how linear algebra works. The reason why this is even considered, is that any given solution of a differential equation space lies in the notion of a <strong>phase space</strong>. If we are given a general <span class="math inline">\(n\)</span>-th order differential equation of the form <span class="math display">\[
+a_{n}(x)y^{(n)} + a_{n-1}(x)y^{(n-1)} + \dots + a_{1}(x)y' + a_{0}(x)y = f(x)
+\]</span> and we have a solution <span class="math inline">\(y\)</span> on <span class="math inline">\(x\)</span>, the shape of the solution depends on the initial condition and so on of <span class="math inline">\(y'(x_{0})\)</span>, <span class="math inline">\(y''(x_{0})\)</span>, and even more. So if we only have a snapshot of <span class="math inline">\(y\)</span> at particular point <span class="math inline">\(x_{0}\)</span>, we have no idea how it would evolve in the future. Thus, the <em>solution vector</em> is formed from all the participating terms of the space, <span class="math display">\[
+\mathbf{Y}(x) = (y(x),y'(x),\dots,y^{n-1}(x))
+\]</span> The phase space in such case is an <em><span class="math inline">\(n\)</span>-dimensional phase space</em>. Note that we do not have <span class="math inline">\(n\)</span>-th degree derivative here, because if given enough information about <span class="math inline">\(n-1\)</span> derivatives, we can simply isolate the <span class="math inline">\(n\)</span>-th degree derivative into <span class="math display">\[
+y^{(n)} = F(x,\mathbf{Y}(x))
+\]</span> thus it gives no more information of such. In general, for a second-order equation, the phase space is a 2-dimensional space, and we can take the two complementary function <span class="math inline">\(\mathbf{Y}_{1}\)</span> and <span class="math inline">\(\mathbf{Y}_{2}\)</span> as basis vectors for the phase space at each particular value of <span class="math inline">\(x\)</span>. Of course, we need them to be linearly independent. This comes about to calculate the Wronskian matrix, or the determinant of <span class="math display">\[
+W(x) = \det
+\begin{pmatrix}
+y_{1} &amp; y_{2}  \\
+y_{1}' &amp; y_{2}'
+\end{pmatrix} = y_{1}y_{2}' - y_{2}y_{1}'
+\]</span> Two solutions <span class="math inline">\(y_{1},y_{2}\)</span> are then independent solutions of the differential equation if they are linearly independent of their solution vectors in the phase space, i.e.&nbsp;the above Wronskian is non-zero for some <span class="math inline">\(x\)</span>. In general, <em>Abel’s theorem</em>, of which we will not state, determines that if a system already has non-zero Wronskian, then it is non-zero for all <span class="math inline">\(x\)</span> values.</p>
+</section>
+<section id="particular-solutions" class="level3" data-number="6.1.4">
+<h3 data-number="6.1.4" class="anchored" data-anchor-id="particular-solutions"><span class="header-section-number">6.1.4</span> Particular solutions</h3>
+<p>We now consider equations of the form <span class="math display">\[
+ay''+by'+cy=f(x)
+\]</span> There are two ways to solve for the particular solution. The first one is when everything is obvious, i.e.&nbsp;<em>guessing</em>, and the second one is when things are tough.</p>
+</section>
+<section id="guessing" class="level3" data-number="6.1.5">
+<h3 data-number="6.1.5" class="anchored" data-anchor-id="guessing"><span class="header-section-number">6.1.5</span> Guessing</h3>
+<p>If the forcing terms are simple, we can easily guess the form of the particular integral, as we previously done for first-order equations.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(f(x)\)</span></th>
+<th><span class="math inline">\(y_{p}(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(e^{mx}\)</span></td>
+<td><span class="math inline">\(Ae^{mx}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\sin{kx}\)</span> or <span class="math inline">\(\cos{kx}\)</span></td>
+<td><span class="math inline">\(A\sin{kx}+B\cos{kx}\)</span></td>
+</tr>
+<tr class="odd">
+<td>polynomial <span class="math inline">\(p_{n}(x)\)</span></td>
+<td><span class="math inline">\(q_{n}(x)=a_{n}x^{n}+\dots+a_{1}x+a_{0}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>It is important to remember that the equation is linear, so we can superpose the solutions and consider each forcing term separately. Let us take an example. Consider <span class="math display">\[
+y''-5y'+6y=2x+e^{4x}
+\]</span> The two forcing terms are <span class="math inline">\(2x\)</span> and <span class="math inline">\(e^{4x}\)</span>. To obtain them, we have the particular equation as <span class="math display">\[
+y_{p} = ax+b+ ce^{4x}
+\]</span> Thus, their derivatives are <span class="math display">\[
+y_{p}'=a+4ce^{4x}, \quad y_{p}'' = 16ce^{4x}
+\]</span> Substituting in, we get <span class="math display">\[
+16ce^{4x}-5(a+4ce^{4x})+6(ax+b+ce^{4x})=2x+e^{4x}
+\]</span> Comparing coefficient of the similar functions, we have <span class="math display">\[
+\begin{matrix}
+16c-20c+6c=1\implies c={\displaystyle \frac{1}{2}} \\
+6a=2\implies a={\displaystyle \frac{1}{3}} \\
+-5a + 6b = 0 \implies b = {\displaystyle \frac{5}{18}}
+\end{matrix}
+\]</span> Since the complementary function is <span class="math display">\[
+y_{c}=Ae^{3x}+Be^{2x}
+\]</span> the general solution is <span class="math display">\[
+y=Ae^{3x} + Be^{2x} + \frac{1}{4}e^{4x} + \frac{1}{3}x + \frac{5}{18}
+\]</span> Note that any boundary condition to determine <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> must be applied to the full solution, not the complimentary function.</p>
+</section>
+<section id="variation-of-parameters" class="level3" data-number="6.1.6">
+<h3 data-number="6.1.6" class="anchored" data-anchor-id="variation-of-parameters"><span class="header-section-number">6.1.6</span> Variation of parameters</h3>
+<p>So far, we have been finding particular integrals by guessing. Here we are going to come up with a method that can systematically help us find the particular integral. This is substantially more complicated than guessing, but better for complex stuff. Suppose we have the second order differential equation <span class="math display">\[
+y''=p(x) y' + q(x) y=f(x)
+\]</span> We then know that any particular solution vector can be written in the form <span class="math display">\[
+\mathbf{Y}(x) = \begin{pmatrix}
+y(x) \\
+y'(x)
+\end{pmatrix}
+\]</span> and our job is hence to find one solution vector that satisfies the equation. We presuppose such exists, and will try to find out what it is. The <em>trick</em> here is then to <em>pick</em> are convenient basis for this space. Let us take <span class="math inline">\(y_{1}(x)\)</span> and <span class="math inline">\(y_{2}(x)\)</span> to be linearly independent complementary functions of the ODE. Then the solution vectors of each of them, <span class="math inline">\(\mathbf{Y}_{1}\)</span> and <span class="math inline">\(\mathbf{Y}_{2}\)</span> form a basis of the solution space. So for each particular <span class="math inline">\(x\)</span>, we can find some constant <span class="math inline">\(u,v\)</span> depending on <span class="math inline">\(x\)</span> such that the following holds: <span class="math display">\[
+\mathbf{Y}(x) = u(x)\mathbf{Y}_{1}(x) + v(x)\mathbf{Y}_{2}(x)
+= u(x)
+\begin{pmatrix}
+y_{1}(x) \\
+y_{1}'(x)
+\end{pmatrix}
++ v(x)
+\begin{pmatrix}
+y_{2}(x) \\
+y_{2}'(x)
+\end{pmatrix}
+\]</span> Component-wise, we have: <span class="math display">\[
+y_{p} = uy_{1}+vy_{2}, \quad y'_{p} = uy_{1}'+vy_{2}'
+\]</span> Differentiating the second equation, we get <span class="math display">\[
+y''_{p} = (uy_{1}'' + u'y_{1}') + (vy_{2}'' + v'y_{2}')
+\]</span> If we consider them together in the original equation, <span class="math display">\[
+\begin{aligned}
+y_p'' + p y_p' + q y_p
+&amp;= \left(u y_1'' + u' y_1' + v y_2'' + v' y_2'\right) \\
+&amp;\quad + p\left(u y_1' + v y_2'\right)
++ q\left(u y_1 + v y_2\right)
+\end{aligned}
+\]</span> Group terms together, we have <span class="math display">\[
+\begin{aligned}
+&amp;= u\left(y_1'' + p y_1' + q y_1\right)
++ v\left(y_2'' + p y_2' + q y_2\right) \\
+&amp;\quad + u' y_1' + v' y_2'
+\end{aligned}
+\]</span> Since <span class="math inline">\((y_1, y_2)\)</span> satisfy the homogeneous equation, as we presupposed their existence from the characteristic equation, then <span class="math display">\[
+y_1'' + p y_1' + q y_1 = 0,
+\qquad
+y_2'' + p y_2' + q y_2 = 0,
+\]</span> Thus finally, <span class="math display">\[
+y_p'' + p y_p' + q y_p = y_1' u' + y_{2' v'}= f
+\]</span> Now, we also notice that we derived the equation of <span class="math inline">\(y'_{p}\)</span> from the vector equation. This must be equal to what we get if we differentiate the <span class="math inline">\(y_{p}\)</span>. Note that, the first <span class="math inline">\(y_{p}'\)</span> is the insight that we have from deliberately evaluate of the <em>solution space</em>, i.e.&nbsp;the superposition earlier. Now, we truly differentiate it toward respect to <span class="math inline">\(x\)</span>. Then that <span class="math inline">\(y_{p}\)</span> being divided by the <span class="math inline">\(x\)</span>-respect differentiation <span class="math inline">\(y'_{p}\)</span> results in <span class="math display">\[
+y_{1}'u'+y_{2}'v'=f
+\]</span> Then, we have the simultaneous equation system, which is <span class="math display">\[
+\begin{pmatrix}
+y_{1} &amp; y_{2} \\
+y_{1}' &amp; y_{2}'
+\end{pmatrix}
+\begin{pmatrix}
+u' \\
+v'
+\end{pmatrix}
+=\begin{pmatrix}
+0 \\
+f
+\end{pmatrix}
+\]</span> Inverting the left matrix, we have <span class="math display">\[
+\begin{pmatrix}
+u' \\
+v'
+\end{pmatrix}
+=
+\frac{1}{W}
+\begin{pmatrix}
+y_{2}'  &amp; -y_{2} \\
+-y_{1}' &amp; y_{1}
+\end{pmatrix}
+\begin{pmatrix}
+0 \\
+f
+\end{pmatrix}
+\]</span></p>
+</section>
+</section>
+<section id="linear-equidimensional-equations-or-euler-cauchy-equations" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="linear-equidimensional-equations-or-euler-cauchy-equations"><span class="header-section-number">6.2</span> Linear equidimensional equations (or Euler-Cauchy equations)</h2>
+<p>Equidimensional equations are often called homogeneous equations, but this name is confusing for the reason we stated earlier as there are so many notions of homogeneous. Thus, we will opt for the name of it being Euler-Cauchy equation or equidimensional. An equation is <em>equidimensional</em> if it has the form <span class="math display">\[
+ax^{2}y''+bxy'+cy=f(x)
+\]</span> where <span class="math inline">\(a,b,c\)</span> are constants. To solve this kind of equation, we have two ways.</p>
+<section id="solve-by-yxk-substitution" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="solve-by-yxk-substitution"><span class="header-section-number">6.2.1</span> Solve by <span class="math inline">\(y=x^{k}\)</span> substitution</h3>
+<p>We note that <span class="math inline">\(y=x^{k}\)</span> is an eigenfunction of <span class="math inline">\(x\:d/dx\)</span>. We can then try the eigenfunction into <span class="math display">\[
+y=x^{k}, \quad y'=kx^{k-1}, xy' = kx^{k}, \quad y''=k(k-1)x^{k-2}, x^{2}y'' = k(k-1)x^{k}
+\]</span> Substituting in, we have <span class="math display">\[
+ak(k-1) + bk +c = 0
+\]</span> of the characteristic equation, which we can solve, in general, to give two roots <span class="math inline">\(k_{1}\)</span> and <span class="math inline">\(k_{2}\)</span> and the genral solution as <span class="math display">\[
+y_{c} = Ax^{k_{1}} + Bx^{k_{2}}
+\]</span></p>
+</section>
+<section id="solving-by-substitution" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="solving-by-substitution"><span class="header-section-number">6.2.2</span> Solving by substitution</h3>
+<p>Alternatively, we can make a <strong>substitution</strong> <span class="math inline">\(z=\ln{x}\)</span>. Then we can show that <span class="math display">\[
+a \frac{d^{2}}{dz^{2}}y + (b-a) \frac{dy}{dz} + cy = f(e^{z})
+\]</span> This turns an equidimensional equation into an equation with constant coefficients. The characteristic equation for solutions in the form <span class="math inline">\(y=e^{\lambda z}\)</span> is of form <span class="math display">\[
+a^{2}\lambda^{2}+(b-a)\lambda+c=0
+\]</span> which we can rearrange to become <span class="math inline">\(a\lambda(\lambda-1)+b\lambda+c=0\)</span>. So, we have <span class="math display">\[
+\lambda=k_{1},k_{2},\quad y_{c} = Ae^{k_{1}z}+ Be^{k_{2}z}
+\]</span> If the root of the characteristic equation are equal, then <span class="math display">\[
+y_{c} = \{ e^{kz},ze^{kz} \} = \{ x^{k}, x^{k}\ln{x} \}
+\]</span> Similarly, if there is a resonant forcing proportional to <span class="math inline">\(x^{k_{1}}\)</span> or <span class="math inline">\(k_{2}\)</span> case, then there is a particular integral of the form <span class="math inline">\(x^{k_{1}}\ln{x}\)</span>.</p>
+</section>
+</section>
+<section id="system-of-differential-equations" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="system-of-differential-equations"><span class="header-section-number">6.3</span> System of differential equations</h2>
+<p>Consider two dependent variables <span class="math inline">\(y_{1}(t),y_{2}(t)\)</span> related by <span class="math display">\[
+\begin{matrix}
+\dot{y}_{1}&amp;=ay_{1}+by_{2}+f_{1}(t) \\
+\dot{y}_{2} &amp; = cy_{1}+dy_{2}+f_{2}(t)
+\end{matrix}
+\]</span> We can write this in vector notation by <span class="math display">\[
+\begin{pmatrix}
+\dot{y}_{1} \\
+\dot{y}_{2}
+\end{pmatrix}
+=
+\begin{pmatrix}
+a  &amp; b \\
+c &amp; d
+\end{pmatrix}
+\begin{pmatrix}
+y_{1} \\
+y_{2}
+\end{pmatrix}
++
+\begin{pmatrix}
+f_{1} \\
+f_{2}
+\end{pmatrix}
+\]</span> or <span class="math inline">\(\dot{\mathbf{Y}}=M\mathbf{Y}+\mathbf{M}\)</span>. Solving this directly is a pain, so we would go through it the other way around. If we have a high-order equation, we can do this to change it to a system of first-order equations instead. We can calculate the determinant of the coefficient matrix, <span class="math display">\[
+\det
+\begin{bmatrix}
+a-\lambda &amp; b \\
+c &amp; d-\lambda
+\end{bmatrix}
+= 0
+\]</span> thus giving us the characteristic case of <span class="math display">\[
+(a-\lambda)(d-\lambda) - bc = 0
+\]</span> which gives us <span class="math inline">\(\lambda_{1},\lambda_{2}\)</span> for the complementary solution. To fill them in, we solve them for particular <span class="math inline">\(\mathbf{v}\)</span> that <span class="math display">\[
+\begin{pmatrix}
+a-\lambda_{1} &amp; b \\
+c &amp; d-\lambda_{1}
+\end{pmatrix}
+\begin{pmatrix}
+v_{1} \\
+v_{2}
+\end{pmatrix}
+=\mathbf{0}, \quad
+\begin{pmatrix}
+a-\lambda_{2} &amp; b \\
+c &amp; d-\lambda_{2}
+\end{pmatrix}
+\begin{pmatrix}
+v_{1} \\
+v_{2}
+\end{pmatrix}
+=\mathbf{0}
+\]</span> thus having <span class="math inline">\(\mathbf{v_{1}}\)</span> and <span class="math inline">\(\mathbf{v_{2}}\)</span> as the solutions on the complementary solution: <span class="math display">\[
+\mathbf{Y} =
+A
+\begin{pmatrix}
+v_{11} \\
+v_{21}
+\end{pmatrix}
+e^{\lambda t}
++ B
+\begin{pmatrix}
+v_{21} \\
+v_{22}
+\end{pmatrix}
+e^{\lambda t}
+\]</span> In the scope, we resort to only cover this case only, and not the nonlinear or higher-order, though it can be proceeded in the same way.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../book/content/mathphys/mphys3.html" class="pagination-link" aria-label="First-order, non-linear differential equations">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">First-order, non-linear differential equations</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../book/content/mathphys/mphys5.html" class="pagination-link" aria-label="Complex stuff">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Complex stuff</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Second-order differential equations</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>We now skip the pleasantries and move on to second-order differential equation. While we will only look at second-order equations, most of the methods in this section apply to higher order differential equation as well. That said, it will be *much more difficult*. </span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Constant coefficients</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>The general form of an equation with constant coefficient is</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>ay''+by'+cy=f(x)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>We solve this in two steps:</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Find the complementary functions which satisfy the homogeneous equation $ay''+by'+cy=0$. </span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Find a particular solution that satisfies the full equation. </span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">### Complementary functions</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>Recall that $e^{\lambda x}$ is an eigenfunction of $d/dx$. Hence it is also an eigenfunction of the second derivative $d^{2}/dx^{2}$. If the complimentary function has the form of $y_{c}=e^{\lambda x}$, then $y_{c}'=\lambda e^{\lambda x}$, and thus $y''_{{c}}=\lambda^{2}e^{\lambda x}$. Substituting into the differential equation gives the *characteristic equation*, which is </span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>a\lambda^{2}+b\lambda+c=0</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>In this case, there are two solutions to the characteristic equation, giving two complementary functions $y_{1},y_{2}$. If $\lambda_{1}$ and $\lambda_{2}$ are distinct, then $y_{1}$ and $y_{2}$ are linearly independent and complete - they form a basis of the solution space. The most general complementary function is</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>y_{c} = Ae^{\lambda_{1}x} + Be^{\lambda_{2}x}</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>If $\lambda_{1}=\lambda_{2}$ i.e. the case with single overlapping solution, then the general solution is in the form</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>y_{c} = (C_{1}+C_{2}x)e^{r_{1}x}</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>This case is also often called the **degeneracy** case of the complementary function, and the solution is gotten from the process of *detuning* the characteristic equation (see more in <span class="co">[</span><span class="ot">here</span><span class="co">](https://dec41.user.srcf.net/notes/IA_M/differential_equations.pdf)</span>, Chapter 5, Section 1).  </span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="fu">### Second complementary function</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>In general, if we don't have constant coefficients for example, we can find a second complementary function associated with a degenerate solution of the homogeneous equation by looking for a solution in the form</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>y_{2}(x)=v(x)y_{1}(x)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>where $y_{1}(x)$ is the degenerate solution we found. Consider the example, $y''-4y'+4y=0$. We have $y_{1}=e^{2x}$, thus we try $y_{2}=ve^{2x}$:</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>y_{2}'=(v'+2v)e^{2x} , \quad y_{2}'' = (v''+4v'+4v)e^{2x}</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>Substituting into the original equation gives</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>(v''+4v'+4v)-4(v'+2v) + 4v = 0</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>Simplifying, this tells us that $v''=0$, which forces $v$ to be a linear function of $x$. So $y_{2}=(Ax+B)e^{2x}$ for some $A,B\in \mathbb{R}$. </span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="fu">### Independence of solutions</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>Two functions $\psi_{1},\psi_{2}$ defined on an interval $I$ are said to be *linearly dependent* on $I$ if there exist two constants $c_{1},c_{2}\neq 0$, such that </span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>c_{1}\psi_{1}(x) + c_{2}\psi_{2}(x) = 0</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>for all $x$ in $I$. This means that if they are not zero, then they are linearly independent, and such notion of similar to how linear algebra works. The reason why this is even considered, is that any given solution of a differential equation space lies in the notion of a **phase space**. If we are given a general $n$-th order differential equation of the form</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>a_{n}(x)y^{(n)} + a_{n-1}(x)y^{(n-1)} + \dots + a_{1}(x)y' + a_{0}(x)y = f(x)</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>and we have a solution $y$ on $x$, the shape of the solution depends on the initial condition and so on of $y'(x_{0})$, $y''(x_{0})$, and even more. So if we only have a snapshot of $y$ at particular point $x_{0}$, we have no idea how it would evolve in the future. Thus, the *solution vector* is formed from all the participating terms of the space,</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>\mathbf{Y}(x) = (y(x),y'(x),\dots,y^{n-1}(x))</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>The phase space in such case is an *$n$-dimensional phase space*. Note that we do not have $n$-th degree derivative here, because if given enough information about $n-1$ derivatives, we can simply isolate the $n$-th degree derivative into</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>y^{(n)} = F(x,\mathbf{Y}(x))</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>thus it gives no more information of such. In general, for a second-order equation, the phase space is a 2-dimensional space, and we can take the two complementary function $\mathbf{Y}_{1}$ and $\mathbf{Y}_{2}$ as basis vectors for the phase space at each particular value of $x$. Of course, we need them to be linearly independent. This comes about to calculate the Wronskian matrix, or the determinant of</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>W(x) = \det </span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>y_{1} &amp; y_{2}  <span class="sc">\\</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>y_{1}' &amp; y_{2}'</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>\end{pmatrix} = y_{1}y_{2}' - y_{2}y_{1}'</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>Two solutions $y_{1},y_{2}$ are then independent solutions of the differential equation if they are linearly independent of their solution vectors in the phase space, i.e. the above Wronskian is non-zero for some $x$. In general, *Abel's theorem*, of which we will not state, determines that if a system already has non-zero Wronskian, then it is non-zero for all $x$ values. </span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="fu">### Particular solutions</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>We now consider equations of the form</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>ay''+by'+cy=f(x)</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>There are two ways to solve for the particular solution. The first one is when everything is obvious, i.e. *guessing*, and the second one is when things are tough. </span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a><span class="fu">### Guessing</span></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>If the forcing terms are simple, we can easily guess the form of the particular integral, as we previously done for first-order equations. </span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $f(x)$                   <span class="pp">|</span> $y_{p}(x)$                               <span class="pp">|</span></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a><span class="pp">| ------------------------</span> <span class="pp">| ----------------------------------------</span> <span class="pp">|</span></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $e^{mx}$                 <span class="pp">|</span> $Ae^{mx}$                                <span class="pp">|</span></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\sin{kx}$ or $\cos{kx}$ <span class="pp">|</span> $A\sin{kx}+B\cos{kx}$                    <span class="pp">|</span></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> polynomial $p_{n}(x)$    <span class="pp">|</span> $q_{n}(x)=a_{n}x^{n}+\dots+a_{1}x+a_{0}$ <span class="pp">|</span></span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>It is important to remember that the equation is linear, so we can superpose the solutions and consider each forcing term separately. Let us take an example. Consider</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>y''-5y'+6y=2x+e^{4x}</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>The two forcing terms are $2x$ and $e^{4x}$. To obtain them, we have the particular equation as</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>y_{p} = ax+b+ ce^{4x}</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>Thus, their derivatives are</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>y_{p}'=a+4ce^{4x}, \quad y_{p}'' = 16ce^{4x}</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>Substituting in, we get</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>16ce^{4x}-5(a+4ce^{4x})+6(ax+b+ce^{4x})=2x+e^{4x}</span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>Comparing coefficient of the similar functions, we have </span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>\begin{matrix}</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>16c-20c+6c=1\implies c={\displaystyle \frac{1}{2}} <span class="sc">\\</span></span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>6a=2\implies a={\displaystyle \frac{1}{3}} <span class="sc">\\</span></span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>-5a + 6b = 0 \implies b = {\displaystyle \frac{5}{18}}</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>\end{matrix}</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>Since the complementary function is</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>y_{c}=Ae^{3x}+Be^{2x}</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>the general solution is</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>y=Ae^{3x} + Be^{2x} + \frac{1}{4}e^{4x} + \frac{1}{3}x + \frac{5}{18}</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>Note that any boundary condition to determine $A$ and $B$ must be applied to the full solution, not the complimentary function. </span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a><span class="fu">### Variation of parameters</span></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>So far, we have been finding particular integrals by guessing. Here we are going to come up with a method that can systematically help us find the particular integral. This is substantially more complicated than guessing, but better for complex stuff. Suppose we have the second order differential equation</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>y''=p(x) y' + q(x) y=f(x)</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>We then know that any particular solution vector can be written in the form</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>\mathbf{Y}(x) = \begin{pmatrix}</span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>y(x) <span class="sc">\\</span></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>y'(x)</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>and our job is hence to find one solution vector that satisfies the equation. We presuppose such exists, and will try to find out what it is. The *trick* here is then to *pick* are convenient basis for this space. Let us take $y_{1}(x)$ and $y_{2}(x)$ to be linearly independent complementary functions of the ODE. Then the solution vectors of each of them, $\mathbf{Y}_{1}$ and $\mathbf{Y}_{2}$ form a basis of the solution space. So for each particular $x$, we can find some constant $u,v$ depending on $x$ such that the following holds:</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>\mathbf{Y}(x) = u(x)\mathbf{Y}_{1}(x) + v(x)\mathbf{Y}_{2}(x) </span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>= u(x) </span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>y_{1}(x) <span class="sc">\\</span></span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>y_{1}'(x)</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span>v(x)</span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>y_{2}(x) <span class="sc">\\</span></span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>y_{2}'(x)</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>Component-wise, we have:</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>y_{p} = uy_{1}+vy_{2}, \quad y'_{p} = uy_{1}'+vy_{2}'</span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>Differentiating the second equation, we get</span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>y''_{p} = (uy_{1}'' + u'y_{1}') + (vy_{2}'' + v'y_{2}')</span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>If we consider them together in the original equation, </span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a>\begin{aligned}</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>y_p'' + p y_p' + q y_p</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>&amp;= \left(u y_1'' + u' y_1' + v y_2'' + v' y_2'\right) <span class="sc">\\</span></span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>&amp;\quad + p\left(u y_1' + v y_2'\right)</span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span>q\left(u y_1 + v y_2\right)</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>\end{aligned}</span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>Group terms together, we have</span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>\begin{aligned}</span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>&amp;= u\left(y_1'' + p y_1' + q y_1\right)</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span>v\left(y_2'' + p y_2' + q y_2\right) <span class="sc">\\</span></span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>&amp;\quad + u' y_1' + v' y_2'</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>\end{aligned}</span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>Since $(y_1, y_2)$ satisfy the homogeneous equation, as we presupposed their existence from the characteristic equation, then</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>y_1'' + p y_1' + q y_1 = 0,</span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>\qquad</span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>y_2'' + p y_2' + q y_2 = 0,</span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>Thus finally,</span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>y_p'' + p y_p' + q y_p = y_1' u' + y_{2' v'}= f</span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>Now, we also notice that we derived the equation of $y'_{p}$ from the vector equation. This must be equal to what we get if we differentiate the $y_{p}$. Note that, the first $y_{p}'$ is the insight that we have from deliberately evaluate of the *solution space*, i.e. the superposition earlier. Now, we truly differentiate it toward respect to $x$. Then that $y_{p}$ being divided by the $x$-respect differentiation $y'_{p}$ results in</span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>y_{1}'u'+y_{2}'v'=f</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>Then, we have the simultaneous equation system, which is</span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>y_{1} &amp; y_{2} <span class="sc">\\</span></span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>y_{1}' &amp; y_{2}'</span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>\end{pmatrix} </span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>u' <span class="sc">\\</span></span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>v'</span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>=\begin{pmatrix}</span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>0 <span class="sc">\\</span></span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>f</span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a>Inverting the left matrix, we have</span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>u' <span class="sc">\\</span></span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>v'</span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>=</span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a>\frac{1}{W} </span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>y_{2}'  &amp; -y_{2} <span class="sc">\\</span></span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>-y_{1}' &amp; y_{1}</span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a>\end{pmatrix} </span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a>0 <span class="sc">\\</span></span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>f</span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a><span class="fu">## Linear equidimensional equations (or Euler-Cauchy equations)</span></span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>Equidimensional equations are often called homogeneous equations, but this name is confusing for the reason we stated earlier as there are so many notions of homogeneous. Thus, we will opt for the name of it being Euler-Cauchy equation or equidimensional. An equation is *equidimensional* if it has the form</span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>ax^{2}y''+bxy'+cy=f(x)</span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a>where $a,b,c$ are constants. To solve this kind of equation, we have two ways. </span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a><span class="fu">### Solve by $y=x^{k}$ substitution</span></span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a>We note that $y=x^{k}$ is an eigenfunction of $x\:d/dx$. We can then try the eigenfunction into</span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a>y=x^{k}, \quad y'=kx^{k-1}, xy' = kx^{k}, \quad y''=k(k-1)x^{k-2}, x^{2}y'' = k(k-1)x^{k}</span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a>Substituting in, we have</span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a>ak(k-1) + bk +c = 0</span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a>of the characteristic equation, which we can solve, in general, to give two roots $k_{1}$ and $k_{2}$ and the genral solution as</span>
+<span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a>y_{c} = Ax^{k_{1}} + Bx^{k_{2}}</span>
+<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a><span class="fu">### Solving by substitution</span></span>
+<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a>Alternatively, we can make a **substitution** $z=\ln{x}$. Then we can show that</span>
+<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a>a \frac{d^{2}}{dz^{2}}y + (b-a) \frac{dy}{dz} + cy = f(e^{z})</span>
+<span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-254"><a href="#cb1-254" aria-hidden="true" tabindex="-1"></a>This turns an equidimensional equation into an equation with constant coefficients. The characteristic equation for solutions in the form $y=e^{\lambda z}$ is of form</span>
+<span id="cb1-255"><a href="#cb1-255" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-256"><a href="#cb1-256" aria-hidden="true" tabindex="-1"></a>a^{2}\lambda^{2}+(b-a)\lambda+c=0</span>
+<span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a>which we can rearrange to become $a\lambda(\lambda-1)+b\lambda+c=0$. So, we have</span>
+<span id="cb1-259"><a href="#cb1-259" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a>\lambda=k_{1},k_{2},\quad y_{c} = Ae^{k_{1}z}+ Be^{k_{2}z}</span>
+<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a>If the root of the characteristic equation are equal, then</span>
+<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a>y_{c} = <span class="sc">\{</span> e^{kz},ze^{kz} <span class="sc">\}</span> = <span class="sc">\{</span> x^{k}, x^{k}\ln{x} <span class="sc">\}</span> </span>
+<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a>Similarly, if there is a resonant forcing proportional to $x^{k_{1}}$ or $k_{2}$ case, then there is a particular integral of the form $x^{k_{1}}\ln{x}$. </span>
+<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a><span class="fu">## System of differential equations</span></span>
+<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-270"><a href="#cb1-270" aria-hidden="true" tabindex="-1"></a>Consider two dependent variables $y_{1}(t),y_{2}(t)$ related by</span>
+<span id="cb1-271"><a href="#cb1-271" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-272"><a href="#cb1-272" aria-hidden="true" tabindex="-1"></a>\begin{matrix}</span>
+<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a>\dot{y}_{1}&amp;=ay_{1}+by_{2}+f_{1}(t) <span class="sc">\\</span></span>
+<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a>\dot{y}_{2} &amp; = cy_{1}+dy_{2}+f_{2}(t)</span>
+<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a>\end{matrix}</span>
+<span id="cb1-276"><a href="#cb1-276" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-277"><a href="#cb1-277" aria-hidden="true" tabindex="-1"></a>We can write this in vector notation by</span>
+<span id="cb1-278"><a href="#cb1-278" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-279"><a href="#cb1-279" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-280"><a href="#cb1-280" aria-hidden="true" tabindex="-1"></a>\dot{y}_{1} <span class="sc">\\</span></span>
+<span id="cb1-281"><a href="#cb1-281" aria-hidden="true" tabindex="-1"></a>\dot{y}_{2}</span>
+<span id="cb1-282"><a href="#cb1-282" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-283"><a href="#cb1-283" aria-hidden="true" tabindex="-1"></a>=</span>
+<span id="cb1-284"><a href="#cb1-284" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-285"><a href="#cb1-285" aria-hidden="true" tabindex="-1"></a>a  &amp; b <span class="sc">\\</span></span>
+<span id="cb1-286"><a href="#cb1-286" aria-hidden="true" tabindex="-1"></a>c &amp; d</span>
+<span id="cb1-287"><a href="#cb1-287" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-288"><a href="#cb1-288" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-289"><a href="#cb1-289" aria-hidden="true" tabindex="-1"></a>y_{1} <span class="sc">\\</span></span>
+<span id="cb1-290"><a href="#cb1-290" aria-hidden="true" tabindex="-1"></a>y_{2}</span>
+<span id="cb1-291"><a href="#cb1-291" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-292"><a href="#cb1-292" aria-hidden="true" tabindex="-1"></a>+</span>
+<span id="cb1-293"><a href="#cb1-293" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-294"><a href="#cb1-294" aria-hidden="true" tabindex="-1"></a>f_{1} <span class="sc">\\</span></span>
+<span id="cb1-295"><a href="#cb1-295" aria-hidden="true" tabindex="-1"></a>f_{2}</span>
+<span id="cb1-296"><a href="#cb1-296" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-297"><a href="#cb1-297" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-298"><a href="#cb1-298" aria-hidden="true" tabindex="-1"></a>or $\dot{\mathbf{Y}}=M\mathbf{Y}+\mathbf{M}$. Solving this directly is a pain, so we would go through it the other way around. If we have a high-order equation, we can do this to change it to a system of first-order equations instead. We can calculate the determinant of the coefficient matrix,</span>
+<span id="cb1-299"><a href="#cb1-299" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-300"><a href="#cb1-300" aria-hidden="true" tabindex="-1"></a>\det </span>
+<span id="cb1-301"><a href="#cb1-301" aria-hidden="true" tabindex="-1"></a>\begin{bmatrix}</span>
+<span id="cb1-302"><a href="#cb1-302" aria-hidden="true" tabindex="-1"></a>a-\lambda &amp; b <span class="sc">\\</span></span>
+<span id="cb1-303"><a href="#cb1-303" aria-hidden="true" tabindex="-1"></a>c &amp; d-\lambda</span>
+<span id="cb1-304"><a href="#cb1-304" aria-hidden="true" tabindex="-1"></a>\end{bmatrix} </span>
+<span id="cb1-305"><a href="#cb1-305" aria-hidden="true" tabindex="-1"></a>= 0</span>
+<span id="cb1-306"><a href="#cb1-306" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-307"><a href="#cb1-307" aria-hidden="true" tabindex="-1"></a>thus giving us the characteristic case of</span>
+<span id="cb1-308"><a href="#cb1-308" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-309"><a href="#cb1-309" aria-hidden="true" tabindex="-1"></a>(a-\lambda)(d-\lambda) - bc = 0</span>
+<span id="cb1-310"><a href="#cb1-310" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-311"><a href="#cb1-311" aria-hidden="true" tabindex="-1"></a>which gives us $\lambda_{1},\lambda_{2}$ for the complementary solution. To fill them in, we solve them for particular $\mathbf{v}$ that</span>
+<span id="cb1-312"><a href="#cb1-312" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-313"><a href="#cb1-313" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-314"><a href="#cb1-314" aria-hidden="true" tabindex="-1"></a>a-\lambda_{1} &amp; b <span class="sc">\\</span></span>
+<span id="cb1-315"><a href="#cb1-315" aria-hidden="true" tabindex="-1"></a>c &amp; d-\lambda_{1}</span>
+<span id="cb1-316"><a href="#cb1-316" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-317"><a href="#cb1-317" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-318"><a href="#cb1-318" aria-hidden="true" tabindex="-1"></a>v_{1} <span class="sc">\\</span></span>
+<span id="cb1-319"><a href="#cb1-319" aria-hidden="true" tabindex="-1"></a>v_{2}</span>
+<span id="cb1-320"><a href="#cb1-320" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-321"><a href="#cb1-321" aria-hidden="true" tabindex="-1"></a>=\mathbf{0}, \quad </span>
+<span id="cb1-322"><a href="#cb1-322" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-323"><a href="#cb1-323" aria-hidden="true" tabindex="-1"></a>a-\lambda_{2} &amp; b <span class="sc">\\</span></span>
+<span id="cb1-324"><a href="#cb1-324" aria-hidden="true" tabindex="-1"></a>c &amp; d-\lambda_{2}</span>
+<span id="cb1-325"><a href="#cb1-325" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-326"><a href="#cb1-326" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-327"><a href="#cb1-327" aria-hidden="true" tabindex="-1"></a>v_{1} <span class="sc">\\</span></span>
+<span id="cb1-328"><a href="#cb1-328" aria-hidden="true" tabindex="-1"></a>v_{2}</span>
+<span id="cb1-329"><a href="#cb1-329" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-330"><a href="#cb1-330" aria-hidden="true" tabindex="-1"></a>=\mathbf{0}</span>
+<span id="cb1-331"><a href="#cb1-331" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-332"><a href="#cb1-332" aria-hidden="true" tabindex="-1"></a>thus having $\mathbf{v_{1}}$ and $\mathbf{v_{2}}$ as the solutions on the complementary solution:</span>
+<span id="cb1-333"><a href="#cb1-333" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-334"><a href="#cb1-334" aria-hidden="true" tabindex="-1"></a>\mathbf{Y} = </span>
+<span id="cb1-335"><a href="#cb1-335" aria-hidden="true" tabindex="-1"></a>A</span>
+<span id="cb1-336"><a href="#cb1-336" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-337"><a href="#cb1-337" aria-hidden="true" tabindex="-1"></a>v_{11} <span class="sc">\\</span></span>
+<span id="cb1-338"><a href="#cb1-338" aria-hidden="true" tabindex="-1"></a>v_{21}</span>
+<span id="cb1-339"><a href="#cb1-339" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-340"><a href="#cb1-340" aria-hidden="true" tabindex="-1"></a>e^{\lambda t}</span>
+<span id="cb1-341"><a href="#cb1-341" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span>B</span>
+<span id="cb1-342"><a href="#cb1-342" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb1-343"><a href="#cb1-343" aria-hidden="true" tabindex="-1"></a>v_{21} <span class="sc">\\</span></span>
+<span id="cb1-344"><a href="#cb1-344" aria-hidden="true" tabindex="-1"></a>v_{22}</span>
+<span id="cb1-345"><a href="#cb1-345" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}</span>
+<span id="cb1-346"><a href="#cb1-346" aria-hidden="true" tabindex="-1"></a>e^{\lambda t}</span>
+<span id="cb1-347"><a href="#cb1-347" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-348"><a href="#cb1-348" aria-hidden="true" tabindex="-1"></a>In the scope, we resort to only cover this case only, and not the nonlinear or higher-order, though it can be proceeded in the same way.</span>
+<span id="cb1-349"><a href="#cb1-349" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>All content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> <br> © Bui Gia Khanh.</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://amane-fujimiya.github.io/">Website</a> | <a href="https://github.com/Amane-Fujimiya">GitHub</a> | <a href="https://amane-fujimiya.github.io/blogs">Blog</a> | Soon-to-add (or never)</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/edit/main/book/book/content/mathphys/mphys4.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/blob/main/book/book/content/mathphys/mphys4.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

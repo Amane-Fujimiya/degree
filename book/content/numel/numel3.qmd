@@ -1,0 +1,258 @@
+# Functional approximation (1D)
+
+The last precursor section laid out quite a few techniques and so on, so for now, here, we sought to formally develop them to the best of our ability. 
+
+## Bisection method
+
+The bracketing method considers the solution for equations of the form $$f(x)=0$$
+of which $f(x)$ is nonlinear. One of the main argument to solve this problem numerically is to use Bolzano's theorem which states as followed.
+
+::: {#thm-bol}
+
+### Bolzano's theorem, recitation
+
+Given function $f(x)$ defined on $[a,b]$. If $f(a)$ and $f(b)$ is of opposite sign, that is: 
+$$
+f(a)f(b)<0
+$$ 
+then there exists an $\alpha\in[a,b]$ such that $f(\alpha)=0$
+
+:::
+
+We would use this to determine the point $\alpha = c$ of which is the root of the equation, that is, $f(\alpha)=0$. Given a smooth function $f(x)$ on $\mathbb{R}$. Then, if it has roots on its domain, then there exists an interval $[a,b]\in D\subset \mathbb{R}$ such that $$f(a)f(b)<0$$ or $f(a)<0,f(b)>0$, or the reverse case is true. Then, by minimizing this region of $[a,b]$, then we can approximate the average of this region up to a certain error threshold (since what we are doing is in fact approximation, hence the need for an error term for sufficiency of the algorithm space). 
+
+Our first attempts in trying for this class of algorithm start by finding the sufficient interval for the process. Then, we interpolate, and try to minimize the region of interest until a certain limited variable that we put in place. The algorithm is presented as below.
+
+![Algorithm pseudocode for bisection or dichotomy approximation.](img/a1.png)
+
+Here, we can see the components of the algorithm in place. The numerical problem consists of an interval $[a,b]$, a counter $\text{iter}$ and iteration threshold $\text{IterMax}$. This consideration is because solving solution with computers mean that we need to set a bound of operation, otherwise the computer would run forever. Then, we are given the error term 
+$$
+\epsilon = \frac{a+b}{2^{a+b}}
+$$
+This is purely user-based choice, and in case that the user do not want to specify such choice, we can give the arbitrary default choice as the formula specified. Still, to set up this bound of absolute error estimate, we must also investigate the convergence zero of the algorithm. 
+
+Mathematically, to define the algorithm, let $[a_0, b_0]=[a,b]$ be the initial interval and assume that $[a,b]$ brackets a zero. We then define a sequence of intervals $[a_n, b_n]$ and midpoints $x_n$ as: 
+$$
+x_n = \frac{a_n + b_n}{2}\: , \quad [a_{n+1}, b_{n+1}] = \begin{cases}
+        [a_n, x_n] & \text{if}\: f(a_n)f(x_n) < 0\\
+        [x_n, b_n] & \text{if}\: f(b_n)f(x_n) < 0
+    \end{cases}
+$$
+If $f(x_n)=0$, the algorithm stops. The outer bound is to solve the case when the exact solution is not found. The iteration above produces a sequence of approximation $\{x_n\}$, of which we will assume to converges to $x^*=o(1)$. Then $x^*$ lies in each interval $[a_n, b_n]$ such that: 
+$$
+| x_n - x^* | \leq \frac{1}{2} | b_n - a_n |
+$$
+Since $|b_n - a_n = |b_{n-1} - a_{n-1}/2$, it follows that
+$$
+| x_n - x^* | \leq \frac{1}{2} | b_n - a_n | \leq 2^{-(n-1)} |b_0 - a_0 |
+$$
+This formula is a bound on the absolute error that can be computed without knowing the exact solution. Thus, we can guarantee that the error is below a specified threshold $\epsilon$ by picking $n$ large enough so that the RHS is less than $\epsilon$. Of this, we have the following principle of convergence as the result. 
+
+::: {#thm-COB}
+
+### Convergence of bisection
+
+Suppose $f\in C([a,b])$ and $f(a)f(b)<0$. Then the midpoint $x_k$ converges to a point $x^*$ such that $f(x^*)\to 0$ and 
+$$
+|c_n - x^* | \leq 2^{-(n+1)}|b_0 - a_0 |
+$$
+
+:::
+
+::: {.proof}
+
+First, we find the limit. By construction, the sequence of left endpoints $\{a_n\}$ is non-decreasing, so it has a limit $lim_{n\to \infty}b_n = b^*$. We have
+$$
+| b^* - a^* | \leq | b_n - a_n | \leq 2^{-n}|b_0- a_0 |
+$$
+from which it follows that $a^* = b^*$. We call this point as $x^*$. To show that $f(x^*)\to 0$ we take the limit
+$$
+0 \leq \lim_{n\to \infty} f(a_n) f(b_n) \leq f(x^*)^2
+$$
+Now that the existence of the zero is established, we can derive the error bound as before. 
+
+In practice, of the outermost layer, the algorithm should stop after a satisfactory accuracy is reached. The simplifies approach is to require the user an absolute error tolerance $\epsilon$, then the algorithm terminate once 
+$$
+|x_n - x^*| < \epsilon
+$$
+which is enforced by the error bound above. 
+
+:::
+
+### Limitation and concerns
+
+To find a root at all, we need to first obtain a bracketing interval $[a,b]$ done either via some search strategy with prior knowledge of the problem. It is not necessarily true that every root has a bracketing interval. The interval not selected at each step could have roots in it as well, which will not be founded unless a new interval is chosen. 
+
+Another concern is that the function $f(x)$ may have an error associated with it. Sometimes, this means that the theoretical tolerance on the error cannot be reached. The algorithm should detect this problem and stop early. 
+
+## Regula Falsi (Method of False Estimation)
+
+The idea is the same for this method as to Bisection algorithm. The difference only lies in the fact that we are dealing with rather not with discrete interval, but examining $c$ by the function itself. 
+
+By standard, suppose that we have a locally monotone function around $[a,b]$, and $f(a)f(b)<0$. Then the point $c$ is defined by 
+$$
+c=\frac{f(a)(b-a)}{f(b)-f(a)}
+$$
+In more detail, the false position method tries to make the whole procedure more efficient by testing the sign of $f$ at a point that is closer to the end of $I_{n}=[a,b]$. That is, approximating $y=f(x)$ by the equation of the line go through $(a_{n},f(a_{n}))$ and $(b_{n},f(b_{n}))$. The equation of such line is 
+$$
+y=F(x)=f(a_{n})+\frac{f(b_{n})-f(a_{n})}{b_{n}-a_{n}}(x-a_{n})
+$$
+Then the false position method tests the sign of $f(x)$ at the value of $c$ where $F(c)=0$, that is,
+$$
+c=a_{n}-\frac{b_{n}-a_{n}}{f(b_{n})-f(a_{n})}f(a_{n})=\frac{a_{n}f(a_{n})-b_{n}f(b_{n})}{f(b_{n})-f(a_{n})}
+$$
+In totality, we finally receive the labour into a theorem, called Regula Falsi Theorem:
+
+::: {#thm-RFT}
+
+### Regula Falsi Theorem
+
+Set $c_n=\frac{a_n f(b_n) - b_n f(a_n) }{f(b_n)-f(a_n)}$. If $f(c_{n})$ has the same sign as $f(a_{n})$, then 
+$$
+I_{n+1}=[a_{n+1},b_{n+1}]\quad\text{with}\quad a_{n+1}=c_n,\ b_{n+1}=b_n \nonumber
+$$
+and if $f(c_{n})$ and $f(a_{n})$ have opposite signs, then 
+$$
+I_{n+1}=[a_{n+1},b_{n+1}]\quad\text{with}\quad a_{n+1}=a_n,\ b_{n+1}=c_n \nonumber
+$$
+
+:::
+
+The algorithm is given below:
+
+![Regula Falsi algorithm.](img/a2.png)
+
+For the initial point $x_0$, we have the following choosing estimate:
+
+![Initial point estimate](img/a3.png)
+
+## Newton-Raphson Methods
+
+Newton's method is a technique for root finding by successive approximation. The idea is to pick an initial guess $x_{0}$ such that $f(x_{0})$ is reasonably close to $0$. We then find the equation of the new line tangent to $y=f(x)$ at $x=x_{0}$ and then follow it back to the $x$ axis at a new improved guess $x_{1}$.
+
+In more detail, the main idea for this algorithm is to start with an initial guess, then to approximate the function by its tangent line. Given $f(x)$, for the curve of which $f(x_{n})$ intercepts the $x$-axis at $x_{n+1}$, then we have the slope of the tangent line at $x_{n}$ be: 
+$$
+f'(x_{n})=\frac{f(x_{n})-0}{x_{n}-x_{n+1}}
+$$
+Solving for $x_{n+1}$ gives: 
+$$
+x_{n+1}=x_{n}-\frac{f(x_{n})}{f'(x_{n})}
+$$
+With this, the iteration process proceeds until we got to a tolerance error estimation, $\epsilon>0$ of which the result is sufficiently accurate. 
+
+Why this is the case, intuitively can be interpreted as for $f(x)$ and its tangent line. Remember that a tangent line at a point $x=a$ is the linear approximation of that complicated (probably if you ever need to use Newton's method for such) defined as: 
+$$
+f(x)\approx f(a)+f'(a)(x-a)
+$$
+Then, at least around that vicinity of $[x-\epsilon,x+\epsilon], \epsilon>0$, we have for ourselves $f(x)\approx Tang(f(x))$. The root of this line is then: 
+$$
+f(a)+f'(a)(x-a)=0
+$$
+that is 
+$$
+x=a-\frac{f(a)}{f'(a)}
+$$ 
+of which is presented in Algorithm 4. 
+
+![Newton-Raphson Approximation Method](img/a4.png)
+
+The point is that, we are trying for having approximation, from simpler systems and applies it to more complicated problems. Hence, given sufficiently close regional coverage from the root $f(x)=0$ of the original function, one can use the root of the linear tangent line at specific points, to be the reference point to find the root of the next tangent line *at that root of the previous tangent line*. The way this can work have something to be done with IVT (Intermediate Value Theorem or Bolzano's Theorem). 
+
+An elementary proof for Bolzano's theorem is provided: Let $f(a)<0$, $f(b)>0$. The other cases is similar. We then have the point $c=(a+b)/2$. If $f(c)<0$ then we take $[c,b]$ as the new interval, otherwise, take $[a,c]$. Repeat this process, after $n$ steps, we got $[u_{n},v_{n}]$ of the length $\lvert u,v \rvert=2^{-n}(b-a)$. Continuity of the function assures that $f(u_{n})-f(v_{n})\to 0$. We then gains two sequence $\{ u_{i} \}_{i=1}^{n},\{ v_{i} \}_{i=1}^{n}$ for $n \in I= \{ 1,2,\dots,N\}$ of which converges to a root of $f$. 
+
+Couple the Bolzano's Theorem of such with MVT (Rolle's Theorem), we have ourselves a little bit of visual: If the function is continuous, and of interval being strictly as given, then we always found that there exists an interval $R_{0}=[u_{n},v_{n}]$ where $c\in R_{0}$. Of special case where we can get an initial interval $[a,b]$ of such that $f(a)=f(b)$, then the function $f(x)$ would have the critical point $f'(c)=0$ being also the root of the function. This is a very special case, and of something we would try also, to approximate in the first place. 
+
+The role of the tangent line is pretty niche in the method. From the given onset, the tangent line of most elementary function of which have root $f(x)=0$ always goes in the direction of the steepest increase if for $f(x)<0$, and steepest decrease if $f(x)>0$. That is, the tangent line from both side from continuity always kind of converges to a specific region. That is why we choose tangent line for such thing, since it is one of the lead to roots, based of their property of being the function approximation and root finding. From all of this, we gain the general description of the algorithm:
+
+::: {#thm-NRA}
+
+### Newton-Raphson Approximation
+
+Given a function $f(x)$ of which is locally monotonic on its domain $D\subset \mathbb{R}$, and an initial guess $x_{0}$. Then, the approximation of the root of $f(x)$ defines a sequence $\{ x_{n+1} \}_{n=1}^{max}$ of which 
+$$
+\{ x_{n+1} \}^{max}_{n=1} = \left\{  x_{n} - \frac{f(x_{n})}{f'(x_{n}) + \gamma}  \right\}^{max}_{n=1}\quad x_{0}=\text{input()}, n\geq 1
+$$
+
+:::
+
+In typical situations, Newton's method homes in on the answer **extremely** quickly, roughly doubling the number of decimal points in each round. So if your original guess is good to one decimal place, 5 rounds later you will have an answer good to 30+ digits.
+
+Further remark also gives us the Newton-Raphson algorithm convergence is quadratic, suggests that 
+$$
+Q_{n}=\frac{\lvert x_{n+1} - x_{n} \rvert }{\lvert x_{n} - x_{n-1} \rvert^{2} }
+$$
+being the quadratic convergence descriptor. 
+
+## Secant method
+
+One main weakness of Newton's Method is the computation of the derivative, of which it can be either such that $f'(x_{n})=0$ of which is invalid, or the derivative is too hard to be calculated or derived, even though a closed form is always (mostly) possible. 
+
+One solution for this is to approximate the derivative instead. By definition, 
+$$
+f'(x_{n-1})=\lim_{ x \to x_{n-1} } \frac{f(x)-f(x_{n-1})}{x-x_{n-1}} 
+$$
+Take $x=x_{n-2}$, then we have 
+$$
+f'(x_{n-1})\approx \frac{f(x_{n-2})-f(x_{n-1})}{x_{n-2}-x_{n-1}} 
+$$
+This is then inserted into Newton's method to give another algorithm, the secant algorithm. 
+
+::: {#def-SMO}
+
+### Secant method
+
+Given a function $f(x)$ of which is locally monotonic on its domain $D\subset \mathbb{R}$, and an initial guess $x_{0}$. Then, the approximation of the root of $f(x)$ by the Secant method defines a sequence $\{ x_{n+1} \}_{n=1}^{max}$ of which 
+$$
+\{ x_{n} \}= \left\{  x_{n-1} - \frac{f(x_{n-1})(x_{n-2}-x_{n-1})}{f(x_{n-2})-f(x_{n-1})}  \right\}
+$$
+
+:::
+
+The algorithm in this case requires two initial starting points for the initial step to begin, and the order of convergence of secant method is, coincidentally, the golden ratio: 
+$$
+Q_{SM}=\phi=\frac{1+\sqrt{ 5 }}{2}\approx 1.6
+$$
+This then gives the form of the true convergence formulation of secant method, being superlinear convergence, that is: 
+$$
+S_{n}=\frac{\lvert x_{n+1} - x_{n} \rvert}{\lvert x_{n} - x_{n-1} \rvert^\alpha } 
+$$ 
+of which $\alpha=\phi \approx 1.6$. 
+
+## Fixed point iteration
+
+Fixed point is another algorithm for solving the root finding problem, and is categorized as an iterative algorithm, similar to Newton-Raphson method. To firstly approach this method, we may notice that we need to define the term "fixed point". The following section will define this term and associated application of it, which is the iterative method.
+
+::: {#def-FPP}
+
+### Fixed point
+
+Let $g: \mathbb{R}\to \mathbb{R}$ be the function of interest. Then $p$ is a fixed point of $g$ if there exists a point that 
+$$
+g(p)=p
+$$
+
+:::
+
+The definition can then be reformulated to 
+$$
+g(p)-p=0
+$$ 
+which is similar to the root finding problem. But before jumping to that, we need a few more moving part. We haven't said anything about the absolute condition for its existence yet, and the term exists is not enforced, accordingly, yet. To do that, we need a concrete theorem.
+
+::: {#thm-FPT}
+
+### Fixed point theorem
+
+Let $g: \mathbb{R}\to \mathbb{R}$ be the function of interest. Then:
+
+1. If $g\in C[a,b]$, and $a\leq g(x) \leq b$ for all $x\in[a,b]$, then $g$ has at least one fixed point in $[a,b]$ (Existence). 
+2. If $g\in C[a,b]$, $a\leq g(x) \leq b$ for all $x\in[a,b]$, additionally, $g'\in [a,b]$ exists and $exists k <1$ such that 
+$$
+| g'(x)| \leq k \leq 1\: \forall x
+$$ 
+then $g$ has a unique fixed point in $[a,b]$.  
+
+:::
+
+The proof is quite simple. For the first theorem, we see that if $g(x)=a$ or $g(b)=b$, then we are done. Otherwise, $g(a)>a$ and $g(b)<b$. Define $f(x)=x-g(x)$, $f(a)=a-g(a)=0$ and $f(b)=b-g(b)> 0$. By IVT and $f$ is continuous, there exists $p\in [a,b]$ such that $f(p)=0$, that is, $p-f(p)=0$. 
+
