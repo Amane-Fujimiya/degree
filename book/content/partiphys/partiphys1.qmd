@@ -1,0 +1,251 @@
+# Revision notes (introduction too)
+
+Just a bunch of notes on particle physics module. This time, we will do it a bit differently from other notes. 
+
+# Q1. Wave-particle
+
+Every material particle of momentum $p$ has an associated wavelength, 
+$$
+\lambda=\frac{h}{p}, \quad E= h\nu=\frac{hc}{\lambda} , \quad f=\frac{E}{h} , \quad c = \lambda \nu
+$$
+for $h$ the Planck constant. For a nonrelativistic particle, $p=mv$, thus we derive 
+$$
+\lambda=\frac{h}{mv}
+$$
+For relativistic particle, $p=\gamma mv$ thus $\lambda=h/(\gamma mv)$. For Einstein's energy relation, $E=h\nu$, then we have $\nu=(\gamma mc^2)/h$. Phase velocity as $v_{p}=\omega/k$, then we have it also equals to 
+$$
+v_{p}=\frac{E}{p} = \frac{c^{2}}{v}, \quad E = \gamma mc^{2}
+$$
+The group velocity is $v_{g}=dE/dp$, thus for 
+$$
+E=\sqrt{ p^{2}c^{2}+m^{2}c^{4} } \implies v_{g} = v
+$$
+of the classical wave velocity. De Broglie describes probability amplitudes, not classical waves. 
+
+## Connection to Bohr's quantization
+
+Consider electron moving in circular orbit $r$. Then, for stable standing wave, 
+$$
+2\pi r=n\lambda, \quad n=1,2,\dots
+$$
+of the circumference equals to the integer number of wavelength. Substituting $\lambda=h/p$, then
+$$
+2\pi r=n \frac{h}{p} \implies pr = \frac{nh}{2\pi} \implies mvr = n\hbar
+$$
+This is the Bohr's angular momentum quantization condition. 
+
+- Bohr’s postulate becomes a wave boundary condition.
+- Allowed orbits correspond to standing de Broglie waves.
+- Quantization arises naturally from wave interference.
+
+## Experimental test
+
+The test is Davisson-Germer, of which measured scattering diffraction maxima correspond to constructive interference with spacing, given by $\lambda=h/p$. Electron diffraction from crystals and thin films directly confirm the relation. Setup is that electron beam accelerated through potential $V$. Incident on nickle crystal, scatters electron detected as various angles. Then, we have
+$$
+\frac{1}{2}mv^{2}=eV \implies p = \sqrt{ 2meV }
+$$
+The predicted de Broglie wavelength is then
+$$
+\lambda=\frac{h}{\sqrt{ 2meV }}
+$$
+using Bragg's law of $2d\sin{(\theta)}=n\lambda$, we obtain the agreement. 
+
+## Quantization of angular momentum
+
+We have
+$$
+L=m_{e} v_{n}r_{n} = n\hbar, \quad n=1,2,3
+$$
+where $m_{e}$ is the electron mass, $v_{n}$ is the electron speed on $n$-th orbit, $r_{n}$ is the radius of the $n$-th orbit and $\hbar$ is the reduced Planck constant. We can derive the above stable standing wave formula by expanding:
+$$
+m_{e}v_{e}r_{n} = \frac{nh}{2\pi}\implies 2\pi r_{n} = \frac{nh}{m_{e}v_{e}}\implies 2\pi r_{n} = n\lambda
+$$
+since $\lambda=h/p=h/m_{e}v_{e}$. 
+# Q2. J.J. Thomson and electron mass
+The experiment bases itself on the Lorentz effect of electronic and electromagnetic forces upon electron $e$ during motion of the respective field. The experiment includes:
+1. CRT as the generator cathode-anode to create $e$. 
+2. $T$ is the flat capacitor connected to a source to create uniform electric field. 
+3. NS the permanent magnet in $U$ shape to create uniform magnetic field. 
+The system is placed such that the electric field vector $\vec{E}$ is downward, and is orthogonal to the magnetic field vector $\vec{B}$ i.e. they goes in an axis style plane orthogonality. The formula to determine the mass of electron is
+$$
+\frac{e}{m_{e}} = \frac{2h'v_{0}^{2}}{E\ell(\ell+2\ell')}
+$$
+Here, $\ell'$ is the distance from end of plates to screen, $\ell$ the length of the deflection plates, and $h'$ is the vertical deflection on the fluorescent screen. 
+
+## Q3. Rutherford experiment
+
+The experiment uses a source of $\alpha$-particle to strike on a gold leaf. The majority of $\alpha$-particle goes through, a few are scattered, a few are rebounded in the opposite direction. This is received by a fluorescent screen in semi-circle shape behind. The experiment verifies the hypothesis that *the atomic structure are mostly empty space*, since almost all $\alpha$-particle are statistically moving without blockage, and only at extreme angle of impact that scattering or reflection would be seen. The formula to determine the angle of scattering here is
+$$
+\tan{\frac{\theta}{2}} = \frac{kqQ}{2W_{0\alpha}\ell}, \quad W_{0\alpha} = \frac{1}{2}m_{\alpha}v_{0}^{2}, \quad k = \frac{1}{e\pi \epsilon_{0}}
+$$
+Here, $\ell$ is the *impact parameter*, or how close the particle approaches the nucleus. $k$ the Coulomb constant, $Q$ the nuclear charge, and $q$ the charge of the $\alpha\text{-}(4,2)$-particle. Using such experimental formula, the line of argument to determine radius of an atom simply by using $l_{max}$ of scattering effect, of which is the *maximum impact parameter* in which the scattering effect still happens. Since the atomic size is typically about $10^{-10}$ meter, thus only a small volumetric region, around $10^{-15}m$ is responsible for this interaction. Later on, by experimental verification, we get
+$$
+R=(1.3\pm 0.1) \times 10^{-15} A^{1/3} \mathrm{(m)}
+$$
+With this comes the diameter. 
+
+## Q4. Rutherford atomic model
+
+The atomic model of Rutherford contains the following statements:
+
+- Atom includes the **nucleus** of positive charge $Ze$ for $Z$ is the atomic number i.e. the number of proton later discovered, and $e$ is the atomic electrical charge, and all with the size of $10^{-14}$ to $10^{-15}$ meter. 
+- Surrounding the nucleus are electrons with negative charge, moving in closed orbit with radius of around $10^{-10}$ meter, creating the electronic shell of the atom. 
+- Positive electrical charge of the nucleus is equal to the total negative charge of electrons. Per usual, the atom is electrically neutral. 
+The *disadvantage* of such model is that while it can explain many phenomena, like creation of positive-negative ion, electrification of objects, it cannot explain the creation of spectral lines of atoms, and the stability of atoms themselves. 
+
+## Q5. Bohr's axioms and momentum quantization
+
+There are two axioms:
+
+1. **Stationary states**: Atoms can only exist long-term in energy states with definite energy value, called *stationary states*. At stationary states, electron still move in the orbit but without any form of energy emission. 
+2. **Emission and absorption of energy**: When atoms change from stationary state of level $E_{1}$ to $E_{0}$ smaller, it will emit a photon with energy such that $E=h\nu=E_{1}-E_{0}$. Conversely it will absorb a photon of the amount of energy as $E_{1}-E_{0}$. 
+Principle of momentum quantization of Bohr's orbital is determined by the equation
+$$
+L=m_{e}v_{n}r_{n} = n \hbar, \quad n=1,2,\dots
+$$
+The De Broglie wavelength of $e$ in hydrogen is thus:
+$$
+r_{n} = \frac{n\hbar}{m_{e}v_{n}} = \frac{nh}{2\pi p} \implies 2\pi r_{n} = n\lambda
+$$
+The disadvantage of Bohr is that it utilizes both classical and quantum mechanics, thus contradictory and inconsistent. It also does not allow for calculation of intensity, density and why there are some transitions that are not accepted. And also edge cases, for dual properties of spectral information of alkaline materials.
+
+## Q6. Hydrogen orbital
+
+For electron with mass $m_{e}$, electrical value $e$, then the Coulomb force is the main interactive motion of such orbit:
+$$
+F=\frac{KZe^{2}}{r^{2}_{n}}
+$$
+By Newton's second law, then
+$$
+\frac{m_{e}v_{n}^{2}}{r_{n}} = \frac{KZe^{2}}{r^{2}_{n}}
+$$
+from such, we determine the formula as to
+$$
+r_{n}= \frac{\hbar^{2}}{Km_{e}Ze^{2}}n^{2}
+$$
+For Hydrogen, then substituting numbers we gain $r_{n}\approx 5.29\times10^{-11}$ meter. The numbering of sequential increase of orbital energy can be dictated for electron of hydrogen atom to move up and up, starting with K. The series is then K,L,M,N,O,P stationary orbits. We note that **it means the singular electron is jumping the electrical energy ladder**. The stupid Vietnamese note I followed did not state this. Too much formula for nothing. We can use the calculation above for that. 
+
+### Orbital characteristic energy
+
+When moving in stationary orbit, total energy of electron equals to the kinetic energy and potential energy toward the nucleus, hence
+$$
+E= \frac{1}{2} m_{e} v_{n}^{2} - \frac{kZe^{2}}{r_{n}} = -\frac{1}{2}\frac{kZe^{2}}{r_{n}} = -\frac{1}{2}\frac{k^{2}m_{e}Z^{2}e^{4}}{\hbar^{2}} \frac{1}{n^{2}} = \frac{E_{0}}{n^{2}}
+$$
+
+## Q7. Emission spectra in Hydrogen
+
+We have energy spectra from Bohr axiom when electron transition from $E_{2}$ to $E_{1}$ as
+$$
+E=h\nu=E_{2}-E_{1} = E_{0} \left( \frac{1}{n_{1}^{2}} - \frac{1}{n_{2}^{2}} \right), \quad \nu = \frac{E_{0}}{h} \left( \frac{1}{n_{1}^{2}} - \frac{1}{n_{2}^{2}} \right)
+$$
+Change to wavenumber, i.e. $\tilde{\nu}=\nu c$, we gain:
+$$
+\tilde{v} = \frac{E_{0}}{hc} \left( \frac{1}{n_{1}^{2}} - \frac{1}{n_{2}^{2}} \right)  = R  \left( \frac{1}{n_{1}^{2}} - \frac{1}{n_{2}^{2}} \right) = T_{1}(n_{1}) - T_{2}(n_{2})
+$$
+for
+$$
+R=\frac{E_{0}}{hc} = \frac{1}{2} \frac{K^{2}m_{e}e^{4}}{\hbar^{2} hc} = \frac{1}{4\pi} \frac{K^{2}m_{e}e^{4}}{\hbar^{3}c}
+$$
+where $T_{i}(n_{i})$ are Rydberg coefficient characteristic to specific energy level. From such equation, we have
+$$
+E_{n} = -\frac{Z^{2}Rhc}{n^{2}} = -\frac{Z^{2}R_{y}}{n^{2}} , \quad E_{n} = -\frac{Rhc}{n^{2}} = -\frac{R_{y}}{n^{2}}
+$$
+for $R_{y}=Rhc$. From such equation, we also then have the *Lyman, Balmer, and Paschen* series. We can use the general formula and remember that
+
+1. Lyman is $n_{1}=1$, and correspond to all L,M,N,O,P to there. 
+2. Balmer corresponds to part of the ultraviolet region, and it is for $n_{1}=2$. 
+3. Paschen lies in the infrared range, from N,O,P to $n_{1}=3$.  
+
+## Q8. Physical meaning of quantum numbers
+
+There are four quantum numbers. 
+
+1. Principle quantum number $n$ - characteristic of energy of electron inside the atom, thus $n=1,2,\dots$. 
+2. Orbital quantum number $\ell$ - characteristic of orbital angular momentum of electron, thus $\ell=0,1,\dots,n-1$ for $s,p,d,f$. 
+3. Magnetic quantum number $m_{\ell}=-\ell,-\ell+1,\dots,\ell$ specifies the projection of orbital angular momentum along chosen axis, conventionally $z$. For a fixed $\ell$, there are $2\ell+1$ possible values, and they specify the direction of the angular momentum vector. 
+4. Magnetic spin quantum number $m_{s}$: Electrons possess intrinsic angular momentum (spin) which are not orbital motion, and we have $m_{s}=\pm 1/2$ for electron. 
+In general, for a fixed principle quantum number $n$, then the number of orbital states are
+$$
+\sum^{n-1}_{\ell=0} (2\ell +1) = n^{2}
+$$
+If includes also spin, then $2n^{2}$. About *energy state*, then
+- An energy level is **non-degenerate** if only one independent eigenstate, or wavefunction, corresponds to that energy value, or stationary state. 
+- An energy level is **degenerate** if two or more independent eigenstates, or wavefunction, share the same energy value, or stationary states collapsing to one. 
+## Q9. Angular momentum (orbital), spin, total mechanical moment of electron and atom
+
+A few things then.
+
+1. **Orbital angular momentum** of the electron $\mathbf{L}$ characterises the electron's spatial (orbital) motion around the nucleus, described by the wavefunction, not a classical trajectory. The magnitude is then calculated as $$L_{\ell}=\hbar \sqrt{ \ell(\ell+1) }$$
+2. The spin angular momentum magnitude, which determines the rotational motion along its own axis, classically speaking. Thus, $$L_{s}=\hbar\sqrt{ s(s+1) } , s = \frac{1}{2}$$
+3. The total mechanical momenta is then calculated by summing them both. Supposedly, the vector components are $$\vec{L}_{J} = \sum^{n}_{i=1}\vec{L}_{\ell i}+\sum^{n}_{i=1} \vec{L}_{si}=\vec{L}_{L} + \vec{L}_{S}$$
+and the magnitude of such is $L_{J}=\hbar\sqrt{ J(J+1) }$. Here, $J$ is the total angular momentum quantum number, and it is usually ranges from 
+$$
+J = \ell+s, \ell + s-1 ,\dots, |\ell-s|
+$$
+The total number of total mechanical momenta is $N=(\ell+s)-|\ell-s|+1$. 
+
+## Q10. Moments
+
+We have a few things in here simultaneously. 
+
+### Orbital magnetic moment
+
+An electron moving in an atomic orbital constitutes a circulating electric charge, which generates a *magnetic moment* known as the *orbital magnetic moment*. The orbital period can be calculated as
+$$
+T=\frac{2\pi}{\omega} = \frac{2\pi r}{v}
+$$
+where $v$ is the electron speed, $r$ the radius of orbital, and $\omega$ is the angular momentum. 
+
+### Spin magnetic moment
+
+In addition to orbital motion, the electron possesses an intrinsic angular momentum called spin, which also produces a magnetic moment known as the **spin magnetic moment**. This magnetic moment exists even in the absence of orbital motion and is an intrinsic quantum property of the electron.
+
+### Magnetic moment of electron
+
+This is calculated of
+$$
+\mathbf{\mu}_{j} = \mu_{\ell} + \mu_{s}
+$$
+for 
+$$
+\mu_{\ell} = \mu_{B} \sqrt{ \ell(\ell+1) }, \quad \mu_{s} = 2\mu_{B} \sqrt{ s(s+1) }
+$$
+for $\mu_{B}$ the Bohr magneton. 
+
+### Relation between orbital magnetic moment and orbital angular momentum
+
+The orbital magnetic moment is proportional to the orbital angular momentum, or
+$$
+\mu_{\ell} = \gamma_{\ell}L_{\ell}, \quad \gamma=\frac{e}{2m_{e}}
+$$
+Using quantum mechanics, then
+$$
+\mu_{B} = \frac{e\hbar}{2m_{e}} \implies \mu_{\ell} = \frac{\mu_{B}}{\hbar} L_{\ell}, \quad |\mu_{\ell}| = \mu_{B}\sqrt{ \ell(\ell+1) }
+$$
+
+### Relation between Spin Magnetic Moment and Electron Spin
+
+The spin magnetic moment is calculated using
+$$
+\mu_{s} = -g_{s} \frac{e}{2m_{e}} L_{s} = -\frac{2\mu_{B}}{\hbar}L_{S}, |\quad \mu_{s}|=2\mu_{B}\sqrt{ s(s+1) } 
+$$
+this is by the relation of
+$$
+\mu_{s} = \gamma_{s}L_{S}, \quad \gamma_{s} = \frac{2\mu_{B}}{\hbar}
+$$
+
+## Q11. Fine structures
+
+In fine structures:
+- Stationary states with same $n$ and $j$ will have similar energy value. 
+- An energy level corresponding to two or more coincident stationary states is called a **degenerate energy level**. 
+The approximation formula for energy shift is then
+$$
+\Delta E_{n,j} \propto \frac{R_{y}Z^{4}\alpha^{2}}{n^{3}}\left( \frac{1}{J+1/2} - \frac{3}{4n} \right)
+$$
+
+## Q12. Hyperfine structures
+
+Spectral lines that already show fine structure are further splitted into even **finer components**, forming hyperfine structures. The origin is the interaction between magnetic moment of the nucleus and the magnetic moment of the electron. The nuclear magnetic moment interacts with the electronic magnetic field, causing additional splitting of energy level. 
+
+As a result, both energy levels and spectral lines are split into hyperfine components. 

@@ -1,0 +1,63 @@
+# More stuff about quantum equations
+
+We are not finished yet after the quantum harmonic oscillator. For that, we might as well consider a few more conditions that is popular or rather foundational in quantum mechanics. This includes partly on the *eigenfunction* of the Schrodinger equation, and the *creation-annihilation operator* interpretation, for the harmonic oscillator case from before. 
+
+## The Eigenfunction of Schrodinger equation
+
+We consider the **stationary case**. Knowingly speaking, we see that
+$$
+\hat{H}\psi_n = E_n \psi_n
+$$
+of the standard form Schrodinger equation. Here, we know that
+$$
+\psi_n(\xi)=e^{-\xi^2/2}v_{n}(\xi)
+$$
+Somehow (in the note), they proved that for the **Hermite polynomial** $H_{n}(\xi)$ defined by
+$$
+H_{n}(\xi) = (-1)^{n} \exp{(\xi^2)} \frac{d^n e^{-\xi^2}}{d\xi^n}
+$$
+satisfies the partial differential equation of the Schrodinger equation of
+$$
+\frac{d^2H_n}{d\xi^2} - 2\xi \frac{dH_n}{d\xi} + 2nH_n = 0
+$$
+and the recursive relation of 
+$$
+\xi H_{n}(\xi) = nH_{n-1}(\xi)+ \frac{1}{2}H_{n+1} (\xi)
+$$
+I won't question this too much since it bugs me out as why the fuck someone would write just this and move on in a 'flawless' deflection angle technique, but I will just leave it as that. 
+
+## The creation-annihilation operator
+
+Of our case to the quantum harmonic oscillator, we introduce the annihilation operator and the creation operator much as to be hailed from, of the **algebraic method** to solve this type of problem. Indeed so of such, we can think of the previous technique as the **analytical methods**, and can be used to prove for consistency of the analytical approach here. 
+
+To begin, we rewrite the Schrodinger equation of the quantum harmonic potential case,
+$$
+-\frac{\hbar^2}{2m} \frac{d^2 \psi}{dx^2} + \frac{1}{2} m\omega^2 x^2 \psi = E\psi
+$$
+into the substitution form,
+$$
+\frac{1}{2m} \left[ \hat{p}^2 + (m\omega x)^2 \right]\psi = E\psi, \quad \hat{p} = -i\hbar\frac{d}{dx}
+$$
+for the momentum operator $\hat{p}$ defined above. The basic idea of this technique is to *factor the Hamiltonian* to a usable form, i.e. 
+$$
+\hat{H} = \frac{1}{2m} \left[ \hat{p}^2 + (m\omega x)^2 \right]
+$$
+Now, what bugs us of the form inside are two operators: the $\hat{p}$ momentum operator and the $x$ positional operator. Since they are operator, they won't commute like basic identities are with numbers. This makes it troublesome to test out, but also motivate us to see of the quantities we will call as the *creation* and *annihilation* operator. 
+$$
+\begin{align}
+    \hat{a}_{-}& = \sqrt{\frac{m\omega}{2\hbar}} \hat{x} + \frac{i}{\sqrt{2m\hbar \omega}} \hat{p}_{x}\\
+    \hat{a}_{+}& = \sqrt{\frac{m\omega}{2\hbar}} \hat{x} - \frac{i}{\sqrt{2m\hbar \omega}} \hat{p}_{x}
+\end{align}
+$$
+The notational clusterfuck should be familiar, since we basically switch to $\hat{x}$ to differentiate between $x$ as a quantity, and $\hat{x}$ as an operator. Indeed so, we can compact the above formulation into
+$$
+\hat{a}_{\pm} \equiv \frac{1}{\sqrt{2\hbar m \omega}}(\mp i\hat{p}+m\omega x)
+$$
+where the order of the replacement of sign is reversed in later expression to the right. We then have some interesting thing to discuss of. 
+
+
+
+
+
+
+
