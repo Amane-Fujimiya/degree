@@ -61,11 +61,15 @@ $$
 m_{e}v_{e}r_{n} = \frac{nh}{2\pi}\implies 2\pi r_{n} = \frac{nh}{m_{e}v_{e}}\implies 2\pi r_{n} = n\lambda
 $$
 since $\lambda=h/p=h/m_{e}v_{e}$. 
+
 # Q2. J.J. Thomson and electron mass
+
 The experiment bases itself on the Lorentz effect of electronic and electromagnetic forces upon electron $e$ during motion of the respective field. The experiment includes:
+
 1. CRT as the generator cathode-anode to create $e$. 
 2. $T$ is the flat capacitor connected to a source to create uniform electric field. 
 3. NS the permanent magnet in $U$ shape to create uniform magnetic field. 
+
 The system is placed such that the electric field vector $\vec{E}$ is downward, and is orthogonal to the magnetic field vector $\vec{B}$ i.e. they goes in an axis style plane orthogonality. The formula to determine the mass of electron is
 $$
 \frac{e}{m_{e}} = \frac{2h'v_{0}^{2}}{E\ell(\ell+2\ell')}
