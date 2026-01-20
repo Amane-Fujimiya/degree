@@ -51,6 +51,7 @@ book:
         - book/content/qphys/qphys1.qmd
         - book/content/qphys/qphys2.qmd
         - book/content/qphys/qphys2.1.qmd
+        - book/content/qphys/qphys3.qmd
     - book/references.qmd
 
 

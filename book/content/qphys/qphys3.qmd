@@ -53,11 +53,54 @@ The notational clusterfuck should be familiar, since we basically switch to $\ha
 $$
 \hat{a}_{\pm} \equiv \frac{1}{\sqrt{2\hbar m \omega}}(\mp i\hat{p}+m\omega x)
 $$
-where the order of the replacement of sign is reversed in later expression to the right. We then have some interesting thing to discuss of. 
-
-
-
-
-
-
+where the order of the replacement of sign is reversed in later expression to the right. We then have some interesting thing to discuss of. More explicitly, 
+$$
+\hat{a}_{-} \equiv \frac{1}{\sqrt{2\hbar m \omega}}(i\hat{p}+m\omega x), \quad 
+\hat{a}_{+} \equiv \frac{1}{\sqrt{2\hbar m \omega}}(- i\hat{p}+m\omega x)
+$$
+Calculating $\hat{a}_{-}\hat{a}_{+}$ as the product gives us
+$$
+\hat{a}_{-}\hat{a}_{+} = \frac{1}{2\hbar m\omega} [\hat{p}^{2}+(m\omega x)^{2}-im\omega(x\hat{p}-\hat{p}x)]
+$$
+We note that there is an extra term, $(x\hat{p}-\hat{p}x)$ of which we call as the **commutator** of $x$ and $\hat{p}$. We know from calculation of the operator using the test function $f(x)$, as
+$$
+[x,\hat{p}] = i\hbar 
+$$
+With this, the equation becomes
+$$
+\hat{a}_{-}\hat{a}_{+} = \frac{1}{\hbar \omega} \hat{H} + \frac{1}{2}\implies \hat{H}=\hbar \omega\left( \hat{a}_{-}\hat{a}_{+}-\frac{1}{2} \right)
+$$
+Similarly, if you have $\hat{a}_{+}\hat{a}_{-}$ instead, then
+$$
+\hat{a}_{+}\hat{a}_{-} = \frac{1}{\hbar \omega} \hat{H} + \frac{1}{2} \implies \hat{H}=\hbar \omega\left( \hat{a}_{+}\hat{a}_{-}+\frac{1}{2} \right)
+$$
+In terms of $\hat{a}_{\pm}$, then we have the canonical form
+$$
+\hbar \omega\left(\hat{a}_{\pm}\hat{a}_{\mp}\pm \frac{1}{2} \right)\psi = E\psi
+$$
+is the form of the Schrodinger equation for harmonic oscillator. Set $\hat{a}_{-}\psi_{0}=0$ as the lower ground possible, we might as well can determine the wavefunction by substitutes them in
+$$
+\frac{1}{\sqrt{ 2\hbar m\omega }} \left( \hbar \frac{d}{dx} + m\omega x \right)\psi_{0}=0
+$$
+This is an easy first-order differential equation, and we can have the result by using separable solution to
+$$
+\psi_{0}(x) = Ae^{-[(m\omega)/(2\hbar)]x^2}
+$$
+Normalization gives 
+$$
+|A|^2 = \sqrt{\frac{\pi\hbar}{m\omega}}
+$$
+for evaluating the integral, which is $\int e^{-ax^2}\:dx = \sqrt{\pi/a}$. The wavefunction is then in turn, can be said as
+$$
+\psi_{0}(x) = \left( \frac{m\omega}{\pi \hbar} \right)^{1/4}e^{-[m\omega/2\hbar]x^{2}}
+$$
+To calculate the energy, simply plug it into the Schrodinger equation, and exploit the fact that $\hat{a}_{-}\psi_0 = 0$, thus 
+$$
+E_{0} = \frac{1}{2}\hbar \omega 
+$$
+and for energy ladder, then the total form of this is configured as 
+$$
+\psi_{n} A_{n} (\hat{a}_{+})^{n} \psi_{0}(x), \quad E_{n} = \left( n+\frac{1}{2} \right)\hbar \omega
+$$
+Where $A_{n}$ is the normalization constant at that specific wavefunction form. 
 
