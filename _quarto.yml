@@ -52,6 +52,9 @@ book:
         - book/content/qphys/qphys2.qmd
         - book/content/qphys/qphys2.1.qmd
         - book/content/qphys/qphys3.qmd
+    - part: "Electrical Engineering"
+      chapters: 
+        - book/e_engi/e_engi_1.qmd
     - book/references.qmd
 
 

@@ -1,12 +1,3 @@
----
-aliases:
-  - "/references.html"
-bibliography: ../references.bib
-nocite: |
-  @*
----
-
-
 # References
 
 Relevant materials are listed. 
