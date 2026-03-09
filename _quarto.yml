@@ -54,7 +54,11 @@ book:
         - book/content/qphys/qphys3.qmd
     - part: "Electrical Engineering"
       chapters: 
-        - book/e_engi/e_engi_1.qmd
+        - book/content/e_engi/e_engi_1.qmd
+    - part: "Statistical Physics"
+      chapters: 
+        - book/content/statphys/intro.qmd
+        - book/content/statphys/statphys1.qmd
     - book/references.qmd
 
 

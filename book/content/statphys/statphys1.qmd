@@ -1,0 +1,77 @@
+The beginning of statistical physics can be presented from a quartile of example, took place within thermodynamic equilibrium itself and the central problem toward describing such. Thereby, we take on the goal of returning to thermodynamics, and perhaps to analyse such in the due time. 
+
+# 1. Thermodynamic equilibrium
+
+It is rather observed that given a system, isolated, energy-persistent physical system under 'free' time, or which can be called as *relaxation time*, the system arrives at a state of macroscopic rest, or so called *thermodynamic equilibrium*. By then, a few macroscopic quantities, like volume $V$, pressure $p$ and temperature $T$ can be considered as stable enough representation of the system in its entirety. They can be called as the *state variable*. 
+
+The change of the system and external condition changes scope of the isolation, taking on a newer isolating frame, $I_{i}$. By then, we also adopt a new equilibrium state. If we change external conditions very slowly, the system is going respectively a series of equilibrium state, so *quasi-stationary process* in which we gradually fix the equilibrium after small enough deviation from the energy norm. Note that this is dependent on the *measurement unit for changes*, for which micro-steps can be considered macro under circumstances and reaction range suitable for ultra-fast processes. Even if a system is in macroscopic equilibrium, its constituents move on a microscopic level as long as temperature is finite, for example, for temperature is the average on the total kinetic energy,
+$$
+T\approx \sum^{N}_{{i=1}} \frac{m_{i}\mathbf{v}_{i}^{2}}{2} = \sum^{Q}_{k=1}\sum^{N}_{i=1} \frac{m_{i}}{2} \left( \frac{\partial v_{i}}{\partial q_{k}} \right)^{2}
+$$
+and of such, assuming we decouple inter-particle reactions and interactions. Therefore, at least under such framing and removal of factor idealisation, many microscopic states can correspond to the macroscopic state. The following will be stated as the assumption under *equilibrium statistical physics*:
+
+> **Assumption I.1.** (Retrieval of micro-macrostates)
+> We posit the availability and possibility to calculate the macroscopic properties of systems within their equilibrium states, and for our knowledge presupposed from models of the microscopic state to be aligned on interaction and dynamic evolution. As long as the system is *not completely at rest*, it will always explore as many microstate **as possible**. 
+
+The exposure of microstates can be considered, or rather said as to be within dynamic configuration. If the system is at rest, no motion can occur and no certain non-trivial combinatoric configuration of the system can be attained. Thereby, as long as a system is not completely at rest, the set of possible microstates would be posited in such case to be whatever directly capable of being observed, and thus the order is rather reverse, as for the constraining on system configuration would expose the *maximum microstate set* thereof.
+
+# 2. Micro and macrostates
+
+For a given dynamical system, under conjunction of object description, *microstate* describes the often considered, relatively, the numerous and large-scale, many-body subject of analysis. Talking about many particles, perhaps up to $\approx 10^{23}$ particles, is neither possible nor desirable of perhaps obsolete and bloated information on their kinetic trajectory, or energetic state occupation. Moreover, since the ergodic assumption above are mentioned, they are somewhat particularly troublesome to manage to get their initial condition but only their *relative initial condition* per time specification $t$, of which can, or cannot, under strong framing assumptions and thereof, to be stable and independent of each other. We might as well say that statistical mechanics works on the **chosen time frame**, where the choice includes choice of
+
+- Chosen time. 
+- Chosen observational scale. 
+- Chosen modelling assumptions. 
+
+All within time slice, or certain starting posture. Such will include the dissection and omissions of critical details, for example causal chain before such frame, or structure conditions cannot be meaningfully extracted afterward. Such would have to be kept in mind, because many of the above assumption stacks, and further that would be clarified can be **very strong**, and under the general information-theoretic framing (see in appendix book entries, which is also written by me and a few others), they discards many macroscopic information in the process. 
+
+Therefore, the statistical description aims at averaging or projecting the microstates onto the macrostates, again, relative to what scale that would be mentioned of, so is to reduce the phase-space discrete encoding size of all possible states and system description states. The solution, or partially that is, to this challenge is a central postulate of contemporary statistical mechanics, of which allow us to perform such on averaging. For the averaging procedure, we need a statement to cover the probability assignment $P_{i}$ that a certain microstate $I$ occurs. Let us present on how pluralism can be of such. 
+
+> **Example 1.** Spin $1/2$-particle. 
+> Consider a spin-$1/2$ particle with spin $\ket{\uparrow}$ and spin $\ket{\downarrow}$. Hence, to full describe this particle under such state framing, we have a two-state system, but handled by a single *state variable*, which indicates $\ket{\cdot}$ of the particle at any given time. For an electron we have the magnetic moment $\mu=e\hbar/2mc$, energy $E=-2\mu Hm_{z}$ and spin as stated above for $m_{z}$. $H$ is a *static component* for the external conditioned magnetic field, and how the system itself for an electron is derived between two *dynamically static states*, $E$ and $\mu$, for spin changeable without $H$ intervention, but of their internal microscopic field interaction. Under certain framing $Q_{\leq}$, then those fields can also be called external, so the issue is really in the frame itself.
+
+Here, we notice the framing between *dynamical state* and *dynamical static state*. This reflect, rather, what the framing indicts on the condition of the system. If, for example, the system condition something to be static, even though its effect can be dynamically incorporated, for example, $\mu$ is from quantum electrodynamics, and $H$ comes from fluctuation projection of external sources. In this frame, we aggregate their effect and leave them be. So, looking into the wider generality, they are also **macrostate** of another *miscrosystem*, which begs the question on what actually can be seen as *static and dynamic*? The question is, and still for now, eerily similar to the conjunctive problem of *frame-dependent problem* in specifying anything with dimension, or quantification and unclear depth traversal, for something to be considered static as to not be the case. Unless it is something measured of *universal constant*, but those constants are characteristic of correlation inter-model parameters, not the parameters themselves.  
+
+> **Example 2.** Particle in a box.
+> Consider a constrained box $L_{x},L_{y},L_{z}$. Then, for a particle living in such, the Schrodinger equation then is: 
+> $$
+> -\frac{\hbar^{2}}{2m} \Delta \Psi = E\psi  
+> $$
+> for the wavefunction by then to be 
+> $$
+> \Psi(t) = \sin{\frac{\pi n_{x}x}{L_{x}}}\cdot \sin{\frac{\pi n_{y}y}{L_{y}}}\cdot \sin{\frac{\pi n_{z}z}{L_{z}}}, \quad E = \frac{\pi^{2}\hbar^{2}}{2m} \left( \frac{n_{x}^{2}}{L_{x}^{2}} + \frac{n^{2}_{y}}{L_{y}^{2}} + \frac{n_{z}^{2}}{L_{z}^{2}}\right)
+> $$
+> Here, the state of the system contains the *system coordination state*, on axis $(x,y,z)$ for spatial space, and intrinsic object states being $(n_{x},n_{y},n_{z})$. For them themselves, Those three state variables have **infinitely many states**, thus their phase spaces is infinitely many, but discrete enough to be countable based on structural conditioning of the potential well inside the box. Thereby, Hilbert space is conditioned to be use as a *mathematical tool* best fitted for such *only*, for infinite state space. Not any more, not any less. 
+
+
+# Density of states
+
+We see that in quantum mechanics, we can easily count the number of states, from the state variables being finite and boundary or structural conditions enforcing discretization, or so the illusion thereof. The question is then for quantum state to get you the probability to obtain any, and relying on the phase space to get them under collapse or probabilistic interpretation in-between. For classical systems, we ought to figure out how to take the states of the physical classical system, of which are often considered to also within finite state variables, but *infinitely many uncountable states*. Before, however, a question to resolve later on is that, while discretization gives quantum countable states, would it mean that it does not really have variations, and thus rather than only discretized, we have *discretized packet* of variationally stationary state accumulation in phase space? For now, let us return to the classical picture. 
+
+In quantum mechanics, the energy level of the 1D harmonic oscillator is defined to be
+$$
+E_{n}= \hbar \omega \left( n+\frac{1}{2} \right)
+$$
+and within $E_{n}\leq E$, the obtained states can be computed as
+$$
+N_{E}\approx \frac{E}{h\omega}
+$$
+In the classical sense, it is smore complicated, as the equation given is
+$$
+m \ddot{x} + kx = 0 \implies \omega^{2}= \frac{k}{m}, \quad p = \dot{x}m , q=x
+$$
+And thus $$
+H(q,p) = \frac{1}{2} m\omega^{2}q^{2} + \frac{p^{2}}{2m} \equiv E
+$$
+Defining the quantities, 
+$$
+a:= \sqrt{ 2mE }, \quad b : = \sqrt{ \frac{2E}{m\omega^{2}} } \implies \left( \frac{p}{a} \right)^{2}+\left( \frac{q}{b} \right)^{2}= 1
+$$
+This is the equation of carving in phase space with area $A=\pi ab$ which represents the number of states with energy less than $E$. Thence, we have
+$$
+V_{E} = \pi ab = \frac{2\pi E}{\omega}
+$$
+Comparing this result with quantum mechanics, one gets $$
+N_{E} = \frac{V_{E}}{h}
+$$
+Hence, we see that the number of classical states is obtained by dividing the phase space volume through the Planck constant $h$. This suggests to count states in a classical system by dividing phase space into boxes of size $h$, for uncertainty factor also gives $\delta x=l$ of the wave packet size $l$. Uncertainty is the main factor especially for continuous phase spectrum, and thus at least in such, of which we admit the features pre-questioning that quantum systems are those cells specifically (countable), then statistical physics in classical sense operates in side a set of $h$-size volume, for one particle. 

@@ -1,3 +1,7 @@
 # Introduction to electrical engineering
 
+Well, let us begin with the contents in delivery here, as I am quite tired of the introduction. Since this class is about engineering principle, and well, the most used electronics nowadays are semiconductors and transistors, we would be mostly focusing on them. That is why the first 'lesson' would be diodes and semiconducting material, for all I care. 
 
+## Semiconducting devices
+
+For our purpose, **semiconductive materials** 
