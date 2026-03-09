@@ -11,7 +11,8 @@ book:
   cover-image: Figures/logo.png
   #downloads: [pdf]
   sidebar:
-    style: "floating"
+    style: "docked"
+    pinned: true
     collapse-level: 1
     border: true
     search: true
@@ -68,7 +69,7 @@ format:
   html:
     theme:
       light: [default, style/custom.scss]
-    fontsize: "15px"
+    fontsize: "14px"
     linestretch: 1.6
     mainfont: "Roboto"
     monofont: "Fira Mono"
@@ -84,7 +85,8 @@ format:
     reference-location: margin
     mermaid:
       theme: neutral
-
+    grid: 
+      body-width: 1000px
 
 latex-auto-install: true
 
