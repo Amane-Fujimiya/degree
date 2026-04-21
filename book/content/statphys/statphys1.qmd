@@ -1,6 +1,6 @@
 The beginning of statistical physics can be presented from a quartile of example, took place within thermodynamic equilibrium itself and the central problem toward describing such. Thereby, we take on the goal of returning to thermodynamics, and perhaps to analyse such in the due time. 
 
-# 1. Thermodynamic equilibrium
+## Thermodynamic equilibrium
 
 It is rather observed that given a system, isolated, energy-persistent physical system under 'free' time, or which can be called as *relaxation time*, the system arrives at a state of macroscopic rest, or so called *thermodynamic equilibrium*. By then, a few macroscopic quantities, like volume $V$, pressure $p$ and temperature $T$ can be considered as stable enough representation of the system in its entirety. They can be called as the *state variable*. 
 
@@ -15,7 +15,7 @@ and of such, assuming we decouple inter-particle reactions and interactions. The
 
 The exposure of microstates can be considered, or rather said as to be within dynamic configuration. If the system is at rest, no motion can occur and no certain non-trivial combinatoric configuration of the system can be attained. Thereby, as long as a system is not completely at rest, the set of possible microstates would be posited in such case to be whatever directly capable of being observed, and thus the order is rather reverse, as for the constraining on system configuration would expose the *maximum microstate set* thereof.
 
-# 2. Micro and macrostates
+## Micro and macrostates
 
 For a given dynamical system, under conjunction of object description, *microstate* describes the often considered, relatively, the numerous and large-scale, many-body subject of analysis. Talking about many particles, perhaps up to $\approx 10^{23}$ particles, is neither possible nor desirable of perhaps obsolete and bloated information on their kinetic trajectory, or energetic state occupation. Moreover, since the ergodic assumption above are mentioned, they are somewhat particularly troublesome to manage to get their initial condition but only their *relative initial condition* per time specification $t$, of which can, or cannot, under strong framing assumptions and thereof, to be stable and independent of each other. We might as well say that statistical mechanics works on the **chosen time frame**, where the choice includes choice of
 
@@ -44,7 +44,7 @@ Here, we notice the framing between *dynamical state* and *dynamical static stat
 > Here, the state of the system contains the *system coordination state*, on axis $(x,y,z)$ for spatial space, and intrinsic object states being $(n_{x},n_{y},n_{z})$. For them themselves, Those three state variables have **infinitely many states**, thus their phase spaces is infinitely many, but discrete enough to be countable based on structural conditioning of the potential well inside the box. Thereby, Hilbert space is conditioned to be use as a *mathematical tool* best fitted for such *only*, for infinite state space. Not any more, not any less. 
 
 
-# Density of states
+## Density of states
 
 We see that in quantum mechanics, we can easily count the number of states, from the state variables being finite and boundary or structural conditions enforcing discretization, or so the illusion thereof. The question is then for quantum state to get you the probability to obtain any, and relying on the phase space to get them under collapse or probabilistic interpretation in-between. For classical systems, we ought to figure out how to take the states of the physical classical system, of which are often considered to also within finite state variables, but *infinitely many uncountable states*. Before, however, a question to resolve later on is that, while discretization gives quantum countable states, would it mean that it does not really have variations, and thus rather than only discretized, we have *discretized packet* of variationally stationary state accumulation in phase space? For now, let us return to the classical picture. 
 

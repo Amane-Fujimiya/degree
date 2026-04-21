@@ -1,0 +1,6 @@
+# Introduction
+
+Organization for module on *optical physics*, circa semester 2, year 3. I will do this as a hybridization way of being, such is to say I will incorporate both. The current source that would be used here is **Fundamental of Optics, 4th Edition**. 
+
+
+

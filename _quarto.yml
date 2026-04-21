@@ -60,6 +60,12 @@ book:
       chapters: 
         - book/content/statphys/intro.qmd
         - book/content/statphys/statphys1.qmd
+    - part: "Optical Physics"
+      chapters: 
+        - book/content/optics/optical_physics_c1.qmd
+        - book/content/optics/optical_physics_c2.qmd
+        - book/content/optics/optical_physics_c3.qmd
+        - book/content/optics/optical_physics_c4.qmd
     - book/references.qmd
 
 

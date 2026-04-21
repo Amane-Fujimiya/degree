@@ -1,0 +1,47 @@
+# Wave optics and fundamentalism
+
+Most of the time, light, or electromagnetism and such can be considered, or often described in terms of single harmonic motion, or SHM of sort. Granted, the term does not have much relevance in many previous models or interaction specificity, but as we will soon see, despite its mechanical nature, the abstraction to abstracted field with propagation had been utilized since the founding section of wave optics. 
+
+Any motion that repeats itself in equal intervals of time can be considered and called *periodic motion*. The swinging of a clock of pendulum, the vibration of the prongs of a tuning fork, and a mass dancing from the lower end of a coiled spring are but three examples. We would be looking into them, however to prevent the action of simply paraphrasing without substance, let us only summarize what to know and what is known, and proceed quick with the wave periodicity analysis on itself. 
+
+## Simple Harmonic Motion
+
+Take two points $AB$. This defines the **diameter** of the *unit circle*, marking the reference rest point of the oscillatory mode. Starting from $A$ or $B$, the speed will increase until it reach $C=AB/2$. Then it decreases again until it reaches the other side down the other path. This is repeated successively. The displacement of an object undergoing SHM is defined as distance from its equilibrium position $C$ to specific point $P\in AB$ of the projection on the unit circle. 
+
+The maximum amplitude, rests either at $A$ or $B$, is the maximum displacement, for which $A=B=a$, and the **time** as the amount required to make one complete vibration on amplitude, or *period*. The *frequency* of vibration is defined as then, the number of complete vibrations per second, and thus can be computed in a derivative way from the period. 
+$$
+\text{frequency} = \frac{1}{\text{period}}, \quad \text{period} = \frac{1}{\text{frequency}}
+$$
+or $\nu=1/T$ and $T=1/\nu$, replacing $f$ with $\nu$ in standard physics. The unit is rather simple for $\mathrm{Hz}$ as the unit for frequency. With this, we have *barely enough* to start describing the motion itself. 
+
+### Theory of simple harmonic motion
+
+Now, we see that the theory of SHM can be derived rather simple, by the analysis of how $x$ moves on the $A$-amplitude circle itself. 
+
+![The acceleration $a_{x}$ of any mass moving with simple harmonic motion is toward a position of equilibrium $C$.](img/SHM_circ1.png)
+
+The displacement $x$ is given simply by $x=L\cos{(\theta)}$, where here we replace $a$ by $L$ because of overlapping notation. Then, as the graph point $p$ moves with constant speed $v$, the radius vector $L$ rotates with constant angular speed $\omega$, so that the angle $\theta$ changes at a constant rate, so
+$$
+x = a\cos{(\omega t)}, 
+$$ 
+so forth. The graph point $p$, moving with a speed $v$, travels once around the circle of reference as $2\pi L$, in the time of one period $T$. We now use the relation in mechanics that time equals distance divided by speed, and thus
+$$
+T = 1/\nu = \frac{2\pi L}{v}
+$$
+From here, if we want to obtain angular speed $\omega$ from the same motion, we simply get 
+$$
+T = \frac{2\pi}{\omega}, \quad \omega = \frac{2\pi}{T}
+$$
+An object moving in a circle with uniform speed $v$ has a *centripetal acceleration* toward the centre. This is given by $a_{c}=v^{2}/a$, and since this acceleration $a_{c}$ continually changes the direction of the motion, its component $a_{x}$ along the diameter, or $x$ axis, changes in magnitude and is given by $a_{x}=a_{c}\cos{\theta}$. Substituting in the centripetal acceleration, we find that
+$$
+a_{x} = \frac{v^{2}}{a}\cos{\theta}
+$$
+Using this, from the right triangle $CPp$, we have:
+$$
+\cos{\theta} = \frac{x}{a} , \quad a_{x} = \frac{v^{2}}{a} \frac{x}{a} = \frac{v^{2}}{a^{2}}x
+$$
+We can now multiply both side of the equation by $a^{2}/a_{x}v^{2}$, take the square root of both sides.
+
+
+
+
