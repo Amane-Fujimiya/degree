@@ -40,8 +40,26 @@ Using this, from the right triangle $CPp$, we have:
 $$
 \cos{\theta} = \frac{x}{a} , \quad a_{x} = \frac{v^{2}}{a} \frac{x}{a} = \frac{v^{2}}{a^{2}}x
 $$
-We can now multiply both side of the equation by $a^{2}/a_{x}v^{2}$, take the square root of both sides.
+We can now multiply both side of the equation by $a^{2}/a_{x}v^{2}$, take the square root of both sides. This obtains the form
+$$
+\frac{a^{2}}{v^{2}} = \frac{x}{a_{x}}, \quad \frac{a}{v} = \sqrt{\frac{x}{a_{x}}}
+$$
+From this of the term $a/v$, we can now substitute $\sqrt{x/a_x}$ and obtain for the period of any SHM the relation that
+$$
+T=2\pi \sqrt{\frac{x}{a_{x}}}
+$$
+If the displacement is to the right of $C$, its value is $+x$, and if it is left, then $-a_{x}$ being acceleration. By then, conversely when it is to the left of $C$, we have $-x$ and $+a_{x}$. This is also partly the reason for writing 
+$$
+T=2\pi \sqrt{-\frac{x}{a_{x}}}.
+$$
+Though, this is mostly convention in many cases. 
 
+#### The transverse waves
 
+All *light waves* are classified as *transverse waves*. Transverse waves are those in each small part of the wave vibrates along a line perpendicular to the direction of propagation and all parts are vibrating in the same plane. When a source vibrate with SHM and sends out transverse waves through a homogeneous medium, they have the general appearance of the waves shown in the following picture.
 
+![Diagram of a transverse wave, vibrating in the plane of the page, showing the wavelength $\lambda$, the amplitude $a$, the displacement $y$ and the speed $v$.](img/traverse_wave_1.png)
 
+The displacement $y$, of any given point along the wave, at any given instant in time, is given by the vertical distance of that point from its equilibrium position. The value is continually changing from $+$ to $-$ to $+$ again. The distance between two similar points of any two consecutive wave forms is called the *wavelength* $\lambda$, while the amplitude of any wave is given by $a$ or $L$ as the *maximum value of the displacement $y$*. The frequency of a train of waves is given by the number of waves passing by or arriving at any given point per second, so for frequency $\nu$ and $\lambda$, we can get $v=\lambda \nu$ as the speed of the waves. 
+
+It is fairly important here to note the disparity between the expression, and the actual physical realization of sort. 
