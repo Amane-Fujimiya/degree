@@ -36,4 +36,10 @@ This is done using trigonometric identities, squaring, adding and so on. The der
 ![Similarly, but a better presentation and more explicit of the ellipse formation. Notably, the unique case being that it is a circle.](img/ellipse_EM_2.png)
 :::
 :::
+Complex-projection speaking, we can have the equation written as
+$$
+\mathbf{E}(z,t) = \mathrm{Re}\left[ (A_{H}e^{i}\mathbf{i}+ A_{V}e^{i\phi}\mathbf{j})e^{ikz-i\omega t} \right]
+$$
+For the ellipse, it can be represented mostly by four quantities - the size of the minor axis amplitude, the size of the major axis amplitude, the orientation angle $\beta$, and the sense, which includes clockwise, or counterclockwise. Now, there are a few scenarios of polarization. If the wave has no amplitude in $x$, or $E_{0x}=0$, there is only one component, in $y$ i.e. the vertical direction. 
+
 
