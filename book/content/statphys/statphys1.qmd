@@ -60,7 +60,8 @@ In the classical sense, it is smore complicated, as the equation given is
 $$
 m \ddot{x} + kx = 0 \implies \omega^{2}= \frac{k}{m}, \quad p = \dot{x}m , q=x
 $$
-And thus $$
+And thus 
+$$
 H(q,p) = \frac{1}{2} m\omega^{2}q^{2} + \frac{p^{2}}{2m} \equiv E
 $$
 Defining the quantities, 
@@ -71,7 +72,8 @@ This is the equation of carving in phase space with area $A=\pi ab$ which repres
 $$
 V_{E} = \pi ab = \frac{2\pi E}{\omega}
 $$
-Comparing this result with quantum mechanics, one gets $$
+Comparing this result with quantum mechanics, one gets 
+$$
 N_{E} = \frac{V_{E}}{h}
 $$
 Hence, we see that the number of classical states is obtained by dividing the phase space volume through the Planck constant $h$. This suggests to count states in a classical system by dividing phase space into boxes of size $h$, for uncertainty factor also gives $\delta x=l$ of the wave packet size $l$. Uncertainty is the main factor especially for continuous phase spectrum, and thus at least in such, of which we admit the features pre-questioning that quantum systems are those cells specifically (countable), then statistical physics in classical sense operates in side a set of $h$-size volume, for one particle. 

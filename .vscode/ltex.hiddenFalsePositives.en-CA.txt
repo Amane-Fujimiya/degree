@@ -1,0 +1,1 @@
+{"rule":"BECAUSE_OF_THE_FACT_THAT","sentence":"^\\QBecause of the fact that we have\\E$"}

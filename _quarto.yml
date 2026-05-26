@@ -66,6 +66,9 @@ book:
         - book/content/optics/optical_physics_c2.qmd
         - book/content/optics/optical_physics_c3.qmd
         - book/content/optics/optical_physics_c4.qmd
+    - part: "Introduction of Relativity and Quantum"
+      chapters: 
+        - book/content/intro_rel_quant/relv1.qmd
     - book/references.qmd
 
 

@@ -1,0 +1,63 @@
+# Introduction to Relativity
+
+So, this one is fairly contest-based. Basically, I need exam preparation, so this one shall be it in the short time it exists before the deadline runs out. So it would seem. That said, we chill, so I would have no problem. Most of the contents here will be: 
+
+- Lorentz transformation. 
+- Relativistic kinematics and Doppler effects. 
+- Einsteins' postulate. 
+- Introductory quantum mechanics. 
+
+That much to be true, and most of the time similar to what we can see and would see of quantum kinematics instead. Another thing to note out of immediacy, is that *the lecture note really sucks*, so I have to essentially do everything myself otherwise. 
+
+## The relativity
+
+The relativity is not that much, however, we need to know the following: 
+
+### Lorentz transformation
+
+For the transformation between two inertial frame in relativistic domain, we have: 
+
+$$
+x' = \delta_{0}(x-vt), \quad t' = \delta_{v} \left( -\frac{v}{c^{2}} x + t \right) , \quad \delta_{0} = \frac{1}{\sqrt{1-v^{2}/c^{2}}}
+$$
+
+In general for three coordinates, we have: 
+$$
+\begin{cases}
+    x' = \gamma(x-vt)\\
+    y' = y \\
+    z' = z \\ 
+    t' = \delta \left( t - \dfrac{vx}{c^{2}} \right)
+\end{cases}
+$$
+for a moving frame on the $x$ axis. The transformation applies for also $y$ and respectively $z$ with only shift in consideration and no much. 
+
+### Einstein relativity statement
+
+The Einstein relativity in relevant context can be:
+$$
+c = \mathrm{const}, \quad \text{in any inertial frame of reference}
+$$
+From this, and the above frame transformation, we can get toward *simultaneity in relativity*, such is to say for $S,S'$ of two different frames, the time difference will be
+$$
+\Delta t' = t_{A}' - t_{B}' = \delta_{v} \left( \frac{v}{c^{2}} [x_{A}-x_{B}] + (t_{A}-t_{B}) \right) \neq 0
+$$
+There, with
+$$
+\begin{matrix}
+    S: (x_{A},t_{A}), \quad (x_{B},t_{B}) \\
+    S: (x_{A}',t_{A}'), \quad (x_{B}',t_{B}')
+\end{matrix}
+$$
+Because of the fact that we have $Delta t'\neq 0$, it means the time deviation in between can be non-zero, thus the time differential means it is relative to the observer on velocity and frame change. For example, if $x_{A}<x_{B}$, then $\Delta t'<0$ meaning relatively, $A$ is running slower than $B$. 
+
+
+
+
+
+
+
+
+
+
+
