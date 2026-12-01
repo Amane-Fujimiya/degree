@@ -679,6 +679,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#gradient-divergence-and-curl" id="toc-gradient-divergence-and-curl" class="nav-link active" data-scroll-target="#gradient-divergence-and-curl"><span class="header-section-number">23.1</span> Gradient, Divergence, and Curl</a></li>
+  <li><a href="#gauss-and-stoke-theorem" id="toc-gauss-and-stoke-theorem" class="nav-link" data-scroll-target="#gauss-and-stoke-theorem"><span class="header-section-number">23.2</span> Gauss and Stoke Theorem</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/edit/main/book/book/content/electrodynamics_intro/electrodynamics1.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/blob/main/book/book/content/electrodynamics_intro/electrodynamics1.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -718,6 +719,18 @@ window.Quarto = {
 \]</span> These are true, as we might as well proving them by multiplying them out and applying the same premise as above definitions. Similarly, <span class="math display">\[
 \begin{aligned} (1) \quad &amp; \vec{\nabla} \cdot (\vec{\nabla} \varphi) &amp;&amp;= \nabla^2 \varphi \\ (2) \quad &amp; \vec{\nabla} \times (\vec{\nabla} \varphi) &amp;&amp;= 0 \\ (3) \quad &amp; \vec{\nabla} \cdot (\vec{\nabla} \times \vec{A}) &amp;&amp;= 0 \\ (4) \quad &amp; \vec{\nabla} \times (\vec{\nabla} \times \vec{A}) &amp;&amp;= \vec{\nabla}(\vec{\nabla} \cdot \vec{A}) - \nabla^2 \vec{A} \\ (5) \quad &amp; \vec{\nabla}(\varphi \psi) &amp;&amp;= \psi \vec{\nabla} \varphi + \varphi \vec{\nabla} \psi \\ (6) \quad &amp; \vec{\nabla} \cdot (\varphi \vec{A}) &amp;&amp;= \varphi(\vec{\nabla} \cdot \vec{A}) + \vec{A} \cdot (\vec{\nabla} \varphi) \\ (7) \quad &amp; \vec{\nabla} \times (\varphi \vec{A}) &amp;&amp;= \varphi(\vec{\nabla} \times \vec{A}) + (\vec{\nabla} \varphi) \times \vec{A} \\ (8) \quad &amp; \vec{\nabla} \cdot (\vec{A} \times \vec{B}) &amp;&amp;= \vec{B} \cdot (\vec{\nabla} \times \vec{A}) - \vec{A} \cdot (\vec{\nabla} \times \vec{B}) \\ (9) \quad &amp; \vec{\nabla}(\vec{A} \cdot \vec{B}) &amp;&amp;= (\vec{B} \cdot \vec{\nabla})\vec{A} + (\vec{A} \cdot \vec{\nabla})\vec{B} + \vec{B} \times (\vec{\nabla} \times \vec{A}) + \vec{A} \times (\vec{\nabla} \times \vec{B}) \\ (10) \quad &amp; \vec{\nabla} \times (\vec{A} \times \vec{B}) &amp;&amp;= (\vec{B} \cdot \vec{\nabla})\vec{A} - (\vec{A} \cdot \vec{\nabla})\vec{B} + \vec{A}(\vec{\nabla} \cdot \vec{B}) - \vec{B}(\vec{\nabla} \cdot \vec{A}) \end{aligned}
 \]</span></p>
+</section>
+<section id="gauss-and-stoke-theorem" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="gauss-and-stoke-theorem"><span class="header-section-number">23.2</span> Gauss and Stoke Theorem</h2>
+<p>For integrals, and derivations of integral transfer, as for many parts of electrodynamics would use on either <em>surface flux</em> or <em>volumetric flux</em>, flow, and line integrals, there exists the <strong>Gauss’s theorem</strong> (the divergence theorem), and <strong>Stokes’s theorem</strong> (fundamental theorem for curls). Gauss’s theorem is in the form: <span class="math display">\[
+\iint_{\partial V} \mathbf{F} \cdot d\mathbf{S} = \iiint_{V} (\nabla \cdot \mathbf{F}) \, dV
+\]</span> Where <span class="math inline">\(\partial V\)</span> is the boundary of <span class="math inline">\(V\)</span>. If written in reduced form over entire volume <span class="math inline">\(V\)</span>, then: <span class="math display">\[
+\int_{V} \vec{\nabla}  \vec{v} \, dV = \oint_{S} \vec{v} d \vec{S}
+\]</span> In hindsight, they are similar: the net outward flow (or <em>flux</em>) through a closed boundary <span class="math inline">\(\partial V\)</span> (or surface <span class="math inline">\(S\)</span>) equals the sum of internal sources and sinks (or <em>divergence</em>) throughout volume <span class="math inline">\(V\)</span>. Similarly, we have Stoke’s theorem on curl, formulated of: <span class="math display">\[
+\oint_{\partial S} \mathbf{F} \cdot d\mathbf{r} = \iint_{S} (\nabla \times \mathbf{F}) \cdot d\mathbf{S}
+\]</span> where <span class="math inline">\(\partial S\)</span> is the surface boundary (or <em>line</em>). Written in reduced notation, we have: <span class="math display">\[
+\int _{S} \vec{\nabla}\times  \vec{v} \cdot d \vec{S} = \oint_{\ell} \vec{v} \cdot d \vec{\ell}
+\]</span> Stoke’s theorem points to the fact, that circulation around a closed loop <span class="math inline">\(\partial S\)</span> equals the total local rotation (or <em>curl</em>) passing through an oriented <em>surface</em> <span class="math inline">\(S\)</span> with boundary <span class="math inline">\(\partial S\)</span>.</p>
 
 
 <!-- -->
@@ -1803,7 +1816,26 @@ window.Quarto = {
 <span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>$$ </span>
 <span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>\begin{aligned} (1) \quad &amp; \vec{\nabla} \cdot (\vec{\nabla} \varphi) &amp;&amp;= \nabla^2 \varphi <span class="sc">\\</span> (2) \quad &amp; \vec{\nabla} \times (\vec{\nabla} \varphi) &amp;&amp;= 0 <span class="sc">\\</span> (3) \quad &amp; \vec{\nabla} \cdot (\vec{\nabla} \times \vec{A}) &amp;&amp;= 0 <span class="sc">\\</span> (4) \quad &amp; \vec{\nabla} \times (\vec{\nabla} \times \vec{A}) &amp;&amp;= \vec{\nabla}(\vec{\nabla} \cdot \vec{A}) - \nabla^2 \vec{A} <span class="sc">\\</span> (5) \quad &amp; \vec{\nabla}(\varphi \psi) &amp;&amp;= \psi \vec{\nabla} \varphi + \varphi \vec{\nabla} \psi <span class="sc">\\</span> (6) \quad &amp; \vec{\nabla} \cdot (\varphi \vec{A}) &amp;&amp;= \varphi(\vec{\nabla} \cdot \vec{A}) + \vec{A} \cdot (\vec{\nabla} \varphi) <span class="sc">\\</span> (7) \quad &amp; \vec{\nabla} \times (\varphi \vec{A}) &amp;&amp;= \varphi(\vec{\nabla} \times \vec{A}) + (\vec{\nabla} \varphi) \times \vec{A} <span class="sc">\\</span> (8) \quad &amp; \vec{\nabla} \cdot (\vec{A} \times \vec{B}) &amp;&amp;= \vec{B} \cdot (\vec{\nabla} \times \vec{A}) - \vec{A} \cdot (\vec{\nabla} \times \vec{B}) <span class="sc">\\</span> (9) \quad &amp; \vec{\nabla}(\vec{A} \cdot \vec{B}) &amp;&amp;= (\vec{B} \cdot \vec{\nabla})\vec{A} + (\vec{A} \cdot \vec{\nabla})\vec{B} + \vec{B} \times (\vec{\nabla} \times \vec{A}) + \vec{A} \times (\vec{\nabla} \times \vec{B}) <span class="sc">\\</span> (10) \quad &amp; \vec{\nabla} \times (\vec{A} \times \vec{B}) &amp;&amp;= (\vec{B} \cdot \vec{\nabla})\vec{A} - (\vec{A} \cdot \vec{\nabla})\vec{B} + \vec{A}(\vec{\nabla} \cdot \vec{B}) - \vec{B}(\vec{\nabla} \cdot \vec{A}) \end{aligned} </span>
 <span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="fu">## Gauss and Stoke Theorem</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>For integrals, and derivations of integral transfer, as for many parts of electrodynamics would use on either *surface flux* or *volumetric flux*, flow, and line integrals, there exists the **Gauss's theorem** (the divergence theorem), and **Stokes's theorem** (fundamental theorem for curls). Gauss's theorem is in the form: </span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>\iint_{\partial V} \mathbf{F} \cdot d\mathbf{S} = \iiint_{V} (\nabla \cdot \mathbf{F}) \, dV</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>Where $\partial V$ is the boundary of $V$. If written in reduced form over entire volume $V$, then:</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>\int_{V} \vec{\nabla}  \vec{v} \, dV = \oint_{S} \vec{v} d \vec{S} </span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>In hindsight, they are similar: the net outward flow (or *flux*) through a closed boundary $\partial V$ (or surface $S$) equals the sum of internal sources and sinks (or *divergence*) throughout volume $V$. Similarly, we have Stoke's theorem on curl, formulated of:</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>\oint_{\partial S} \mathbf{F} \cdot d\mathbf{r} = \iint_{S} (\nabla \times \mathbf{F}) \cdot d\mathbf{S}</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>where $\partial S$ is the surface boundary (or *line*). Written in reduced notation, we have:</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>\int _{S} \vec{\nabla}\times  \vec{v} \cdot d \vec{S} = \oint_{\ell} \vec{v} \cdot d \vec{\ell} </span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>Stoke's theorem points to the fact, that circulation around a closed loop $\partial S$ equals the total local rotation (or *curl*) passing through an oriented *surface* $S$ with boundary $\partial S$.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
