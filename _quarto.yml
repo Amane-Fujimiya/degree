@@ -11,7 +11,7 @@ book:
   cover-image: Figures/logo.png
   #downloads: [pdf]
   sidebar:
-    style: "docked"
+    style: "floating"
     pinned: true
     collapse-level: 1
     border: true
@@ -60,6 +60,9 @@ book:
       chapters: 
         - book/content/statphys/intro.qmd
         - book/content/statphys/statphys1.qmd
+    - part: "Introductory Electrodynamics"
+      chapters:
+        - book/content/electrodynamics_intro/electrodynamics1.qmd
     - part: "Optical Physics"
       chapters: 
         - book/content/optics/optical_physics_c1.qmd
@@ -75,27 +78,47 @@ book:
 bibliography: references.bib
 
 format:
-  html:
-    theme:
-      light: [default, style/custom.scss]
+  rhinelab-html:
     fontsize: "14px"
-    linestretch: 1.6
-    mainfont: "Roboto"
-    monofont: "Fira Mono"
+    number-sections: true
     smooth-scroll: true
+    number-depth: 3
     toc-depth: 3
     code-link: true
     code-tools:
       toggle: true
     code-fold: false
-    highlight-style: printing
-    code-block-bg: true
     code-overflow: wrap
     reference-location: margin
+    highlight-style: printing
+    code-block-bg: true
     mermaid:
       theme: neutral
     grid: 
       body-width: 1000px
+
+#format:
+#  html:
+#    theme:
+#      light: [default, style/custom.scss]
+#    fontsize: "14px"
+#    linestretch: 1.6
+#    mainfont: "Roboto"
+#    monofont: "Fira Mono"
+#    smooth-scroll: true
+#    toc-depth: 3
+#    code-link: true
+#    code-tools:
+#      toggle: true
+#    code-fold: false
+#    highlight-style: printing
+#    code-block-bg: true
+#    code-overflow: wrap
+#    reference-location: margin
+#    mermaid:
+#      theme: neutral
+#    grid: 
+#      body-width: 1000px
 
 latex-auto-install: true
 

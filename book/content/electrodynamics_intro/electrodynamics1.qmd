@@ -1,0 +1,54 @@
+---
+title: Introduction to Electrodynamics
+title-block-banner: true
+subtitle: Introduction to the mathematical apparatus
+author: Bui Gia Khanh
+---
+When someone got introduced to electrodynamics, the first thing they would encounter, is the reintroduction of *gradient, divergence, and curl*. Barring such, let us introduce or at least go over what they are and of the preliminary knowledge on the mathematical tools and language that electrodynamics would eventually use. 
+
+## Gradient, Divergence, and Curl
+
+**Gradient** is a vector quantity. Sufficiently speaking of, gradient as denoted by $\nabla$ or to specify on its vector-input and what it operates on, as $\vec{\nabla}$, can be computed as:
+$$
+\nabla(\mathbf{T}) = \frac{\partial \mathbf{T}}{\partial x} \hat{x} + \frac{\partial \mathbf{T}}{\partial x} \hat{y} + \frac{\partial \mathbf{T}}{\partial x} \hat{z} 
+$$
+The output here is strictly, vector, in which indicates the direction of steepest change. Other than that, not much can be said about it. **Divergence**, is in the same stretch, and one can think of it as the dot product between the gradient and the vector themselves. Formulatively speaking as $\vec{\nabla}\cdot$, this is an *operator* acting on other vector. The formula for divergence is simply: 
+$$
+\vec{\nabla}\cdot \vec{v} = \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z}
+$$
+The meaning of divergence (or called `div`), is rather simple from a perspective. It basically measure the *degree of spread or variations* in which you can see of the vector $\vec{v}$ in any points in the point of interest, assuming the vector has a functional form you can already diagnose. If the vector does not touch anywhere, then it would not have any divergence at that point. Lastly, **curl**, denoted by $\vec{\nabla}\times \vec{v}$, and is a **vector cross product**, is computed into: 
+$$
+\vec{\nabla} \times \vec{v} = 
+\det
+\begin{bmatrix}
+    \hat{x} & \hat{y} & \hat{z} \\
+    \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\
+    v_{x} & v_{y} & v_{z}
+\end{bmatrix}
+$$
+In another word, the expansion of the determinant here gives the explicit forms as a vector itself, in:
+$$
+\vec{\nabla} \times \vec{v}
+=
+\hat{x}\left( \frac{\partial}{\partial y}v_{z}- \frac{\partial}{\partial z}v_{y}  \right) - \hat{y} \left( \frac{\partial}{\partial x}v_{z} - \frac{\partial}{\partial z}v_{x} \right) + \hat{z} \left( \frac{\partial}{\partial x}v_{y} - \frac{\partial}{\partial y}v_{x} \right).
+$$
+As in similarity toward the divergence of a vector or its field at any particular point, curl measures the *curling rotational motion and tendency* going around a given point of interest. 
+## The Laplacian
+From what we can get of the above, we can form the **Laplacian**. Denoted $\nabla^{2}$, the formulation over a given functional form of a scalar function $T$ can be written as: 
+$$
+\nabla^{2}(T) = \vec{\nabla} \cdot  \vec{\nabla} T = \frac{\partial}{\partial x} \left( \frac{\partial T}{\partial x} \right) + \frac{\partial}{\partial y} \left( \frac{\partial T}{\partial y} \right) + \frac{\partial}{\partial z} \left( \frac{\partial T}{\partial z} \right)
+$$
+Or, as one can take it in a simpler form, to be:
+$$
+\nabla^{2}(T) = \frac{\partial^{2}T}{\partial x^{2}} + \frac{\partial^{2}T}{\partial y^{2}} + \frac{\partial^{2}z}{\partial z^{2}}
+$$
+Certain properties now can be of concerns. More specifically, consider of the following two identities:
+$$
+\vec{\nabla}\times(\vec{\nabla}T)=0, \quad \vec{\nabla}\cdot(\vec{\nabla}\times\vec{v})=0
+$$
+These are true, as we might as well proving them by multiplying them out and applying the same premise as above definitions. Similarly, 
+$$ 
+\begin{aligned} (1) \quad & \vec{\nabla} \cdot (\vec{\nabla} \varphi) &&= \nabla^2 \varphi \\ (2) \quad & \vec{\nabla} \times (\vec{\nabla} \varphi) &&= 0 \\ (3) \quad & \vec{\nabla} \cdot (\vec{\nabla} \times \vec{A}) &&= 0 \\ (4) \quad & \vec{\nabla} \times (\vec{\nabla} \times \vec{A}) &&= \vec{\nabla}(\vec{\nabla} \cdot \vec{A}) - \nabla^2 \vec{A} \\ (5) \quad & \vec{\nabla}(\varphi \psi) &&= \psi \vec{\nabla} \varphi + \varphi \vec{\nabla} \psi \\ (6) \quad & \vec{\nabla} \cdot (\varphi \vec{A}) &&= \varphi(\vec{\nabla} \cdot \vec{A}) + \vec{A} \cdot (\vec{\nabla} \varphi) \\ (7) \quad & \vec{\nabla} \times (\varphi \vec{A}) &&= \varphi(\vec{\nabla} \times \vec{A}) + (\vec{\nabla} \varphi) \times \vec{A} \\ (8) \quad & \vec{\nabla} \cdot (\vec{A} \times \vec{B}) &&= \vec{B} \cdot (\vec{\nabla} \times \vec{A}) - \vec{A} \cdot (\vec{\nabla} \times \vec{B}) \\ (9) \quad & \vec{\nabla}(\vec{A} \cdot \vec{B}) &&= (\vec{B} \cdot \vec{\nabla})\vec{A} + (\vec{A} \cdot \vec{\nabla})\vec{B} + \vec{B} \times (\vec{\nabla} \times \vec{A}) + \vec{A} \times (\vec{\nabla} \times \vec{B}) \\ (10) \quad & \vec{\nabla} \times (\vec{A} \times \vec{B}) &&= (\vec{B} \cdot \vec{\nabla})\vec{A} - (\vec{A} \cdot \vec{\nabla})\vec{B} + \vec{A}(\vec{\nabla} \cdot \vec{B}) - \vec{B}(\vec{\nabla} \cdot \vec{A}) \end{aligned} 
+$$
+
+

@@ -15,5 +15,16 @@ For now, we are migrating to this website which means more contents are to be ad
 6. *Optical physics* (introductory, 3rd year).
 7. *Statistical physics* (3rd year).
 8. *Electronic engineering* (3rd year).
+9. *Electrodynamics* (3rd year). 
 
 Note that the most troublesome thing that we can use here is the quantum mechanics. It is messy, disorganized, and totally unattainable of knowledge from that kind of low-quality lecture note of the professor. So, it will survive. Just that is enough for its existence. This comes around for almost *all lectures* and materials from Hanoi University of Science. 
+
+::: {.callout-note}
+
+If you notice and can see from what is delivered, lecture notes in this series are of lower quality than the canonical of what-I-want-to-write lecture notes when I study this subject or that subject. Insofar, this is a personal experience in which would be rather deliberate because, as said, I want to document and fulfill the note in its own merit, as this one is fully just for the purpose of being written down for the degree itself, no more no less. The true one might be Cambridge-tier, this one, just verbatim is enough. 
+
+:::
+
+## Additional purpose
+
+Beside from just that, the degree site here also functions as a deliberate way of forming and rigorizing my own *foundational knowledge*, lecture note, and much of the later-to-be used as teaching materials and guidance materials for later courses, or to my own laboratory using any of the intended courses specified here. It would not, however, close in and tangle upon the material and sourcing of the laboratories of interest other than *RINALAB*, which is my own private lab. 
